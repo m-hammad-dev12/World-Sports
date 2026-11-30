@@ -1,0 +1,238 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import {
+  ChevronDown,
+  ClipboardList,
+  Heart,
+  MessageCircle,
+  X,
+} from 'lucide-react'
+import { BUSINESS } from '../data/business.js'
+import { SPORTSWEAR_GROUPS } from '../data/navigation.js'
+import { buildWhatsAppUrl } from '../utils/whatsapp.js'
+import { useShop } from '../store/ShopContext.jsx'
+
+const NAV_LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/custom-kits', label: 'Custom Kits' },
+  { to: '/teamwear', label: 'Teamwear' },
+  { to: '/manufacturing', label: 'Manufacturing' },
+  { to: '/about', label: 'About Us' },
+  { to: '/contact', label: 'Contact' },
+]
+
+const SOCIALS = [
+  { label: 'Instagram', href: BUSINESS.socials.instagram },
+  { label: 'TikTok', href: BUSINESS.socials.tiktok },
+  { label: 'Threads', href: BUSINESS.socials.threads },
+  { label: 'X', href: BUSINESS.socials.x },
+]
+
+function MobileDrawer({ open, onClose }) {
+  const { wishlist, quoteCart } = useShop()
+  const [expanded, setExpanded] = useState(null)
+
+  // Escape closes the drawer while it is open; whenever it closes, any
+  // expanded mega-menu group is reset so it doesn't reopen stale.
+  useEffect(() => {
+    if (!open) {
+      setExpanded(null)
+      return
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  const toggleGroup = (label) =>
+    setExpanded((current) => (current === label ? null : label))
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-black/70 lg:hidden"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+          <motion.aside
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
+            className="fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-sm flex-col bg-brand text-white shadow-2xl shadow-black/60 lg:hidden"
+            role="dialog"
+            aria-label="Menu"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <Link
+                to="/"
+                onClick={onClose}
+                className="font-display text-xl font-bold tracking-wide"
+              >
+                AR <span className="text-brand-red">SPORTS</span>
+              </Link>
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={onClose}
+                className="rounded-full p-2 transition-colors hover:bg-white/10"
+              >
+                <X size={22} />
+              </button>
+            </div>
+
+            <nav
+              className="flex-1 overflow-y-auto px-5 py-4"
+              aria-label="Mobile navigation"
+            >
+              <Link
+                to="/"
+                onClick={onClose}
+                className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+              >
+                Home
+              </Link>
+
+              {/* Expandable Sportswear groups */}
+              <div className="border-y border-white/10 py-1">
+                {SPORTSWEAR_GROUPS.map((group) => {
+                  const isOpen = expanded === group.label
+                  return (
+                    <div key={group.label}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleGroup(group.label)}
+                        className="flex w-full items-center justify-between py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                      >
+                        {group.label}
+                        <ChevronDown
+                          size={18}
+                          className={`transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.ul
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden"
+                          >
+                            {group.links.map((link) => (
+                              <li key={link.label}>
+                                <Link
+                                  to={link.to}
+                                  onClick={onClose}
+                                  className="block py-2 pl-3 text-sm text-white/75 hover:text-white"
+                                >
+                                  {link.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  )
+                })}
+              </div>
+
+              {NAV_LINKS.slice(1).map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={onClose}
+                  className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                >
+                  {link.label}
+                </Link>
+              ))}
+
+              <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
+                <Link
+                  to="/wishlist"
+                  onClick={onClose}
+                  className="flex items-center justify-between py-2 text-sm font-medium hover:text-brand-red"
+                >
+                  <span className="flex items-center gap-2">
+                    <Heart size={18} /> Wishlist
+                  </span>
+                  {wishlist.length > 0 && (
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red px-1.5 text-[11px] font-bold">
+                      {wishlist.length}
+                    </span>
+                  )}
+                </Link>
+                <Link
+                  to="/quote-cart"
+                  onClick={onClose}
+                  className="flex items-center justify-between py-2 text-sm font-medium hover:text-brand-red"
+                >
+                  <span className="flex items-center gap-2">
+                    <ClipboardList size={18} /> Quote Cart
+                  </span>
+                  {quoteCart.length > 0 && (
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red px-1.5 text-[11px] font-bold">
+                      {quoteCart.length}
+                    </span>
+                  )}
+                </Link>
+              </div>
+            </nav>
+
+            <div className="border-t border-white/10 px-5 py-4">
+              <a
+                href={buildWhatsAppUrl(
+                  "Hi AR Sports Islamabad! I'd like a quote for custom sportswear / teamwear. Please share the details.",
+                )}
+                target="_blank"
+                rel="noreferrer"
+                onClick={onClose}
+                className="block rounded-sm bg-brand-red py-3 text-center font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#9c0f20]"
+              >
+                Get a Quote
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  'Hi AR Sports Islamabad! I have a question about your sportswear.',
+                )}
+                target="_blank"
+                rel="noreferrer"
+                onClick={onClose}
+                className="mt-2 flex items-center justify-center gap-2 rounded-sm border border-white/25 py-3 text-center font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:border-brand-red hover:text-brand-red"
+              >
+                <MessageCircle size={17} /> WhatsApp Us
+              </a>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {SOCIALS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/70 transition-colors hover:border-brand-red hover:text-white"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </motion.aside>
+        </>
+      )}
+    </AnimatePresence>
+  )
+}
+
+export default MobileDrawer

@@ -1,0 +1,173 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { ChevronDown, Clock } from 'lucide-react'
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+}
+
+const item = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
+}
+
+function Hero() {
+  const [videoStatus, setVideoStatus] = useState('checking')
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/videos/hero-sports.mp4', { method: 'HEAD' })
+      .then((res) => {
+        // NOTE: under SPA fallback (Vite preview / Vercel rewrites) a missing
+        // file returns index.html with HTTP 200, so status alone is NOT proof
+        // the footage exists — only trust it when the content is a real video.
+        const type = res.headers.get('content-type') || ''
+        if (!cancelled)
+          setVideoStatus(res.ok && type.startsWith('video/') ? 'available' : 'unavailable')
+      })
+      .catch(() => {
+        if (!cancelled) setVideoStatus('unavailable')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  return (
+    <section className="relative flex min-h-[85vh] items-center overflow-hidden bg-brand lg:min-h-screen">
+      <style>{`
+        @keyframes hero-kenburns {
+          from { transform: scale(1); }
+          to { transform: scale(1.08); }
+        }
+        .hero-kenburns {
+          animation: hero-kenburns 20s ease-out forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-kenburns { animation: none; }
+          .hero-scroll-chevron { animation: none !important; }
+        }
+        @keyframes hero-chevron {
+          0%, 100% { transform: translateY(0); opacity: 1; }
+          50% { transform: translateY(6px); opacity: 0.6; }
+        }
+        .hero-scroll-chevron {
+          animation: hero-chevron 1.8s ease-in-out infinite;
+        }
+      `}</style>
+
+      {/* Poster still with slow Ken Burns zoom */}
+      <img
+        src="/videos/hero-poster.jpg"
+        alt=""
+        aria-hidden="true"
+        className="hero-kenburns absolute inset-0 h-full w-full object-cover"
+      />
+
+      {/* Video replaces the still only when real footage exists.
+          onError is the second line of defence: if the file turns out not
+          to be playable video, fall back to the poster + coming-soon badge. */}
+      {videoStatus === 'available' && (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src="/videos/hero-sports.mp4"
+          poster="/videos/hero-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          onError={() => setVideoStatus('unavailable')}
+        />
+      )}
+
+      {/* Dark overlay for readable text */}
+      <div
+        className="absolute inset-0 bg-black/60"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40"
+        aria-hidden="true"
+      />
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8"
+      >
+        <motion.p
+          variants={item}
+          className="text-xs font-bold uppercase tracking-[0.3em] text-white/80 sm:text-sm"
+        >
+          AR Sports Islamabad <span className="mx-2 text-brand-red">|</span> Since 2018
+        </motion.p>
+
+        <motion.h1
+          variants={item}
+          className="mt-5 max-w-4xl font-display text-4xl font-bold uppercase leading-[1.05] tracking-wide text-white sm:text-6xl lg:text-7xl"
+        >
+          Built for your team.
+          <br />
+          Designed for your game.
+        </motion.h1>
+
+        <motion.p
+          variants={item}
+          className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
+        >
+          Premium custom sportswear, sublimation jerseys and team uniforms
+          designed to represent your identity.
+        </motion.p>
+
+        <motion.div
+          variants={item}
+          className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4"
+        >
+          <Link
+            to="/shop"
+            className="inline-flex items-center justify-center rounded-sm bg-brand-red px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#93101f]"
+          >
+            Explore Collection
+          </Link>
+          <Link
+            to="/customizer"
+            className="inline-flex items-center justify-center rounded-sm border border-white px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand"
+          >
+            Customize Your Kit
+          </Link>
+        </motion.div>
+
+        <motion.p
+          variants={item}
+          className="mt-10 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/60 sm:text-xs"
+        >
+          Custom Sportswear <span className="mx-1 text-brand-red">|</span> Teamwear{' '}
+          <span className="mx-1 text-brand-red">|</span> Performance
+        </motion.p>
+      </motion.div>
+
+      {/* Honest badge — the poster is a still until footage exists */}
+      {videoStatus === 'unavailable' && (
+        <p className="absolute bottom-5 left-4 z-10 inline-flex items-center gap-2 rounded-sm bg-black/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/85 sm:left-6 lg:left-8">
+          <Clock size={13} className="text-brand-red" />
+          Video footage coming soon
+        </p>
+      )}
+
+      {/* Scroll indicator */}
+      <a
+        href="#categories"
+        aria-label="Scroll to categories"
+        className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-white/80 transition-colors hover:text-white"
+      >
+        <ChevronDown size={28} className="hero-scroll-chevron" />
+      </a>
+    </section>
+  )
+}
+
+export default Hero
