@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Palette } from 'lucide-react'
-import { SPORTSWEAR_GROUPS } from '../data/navigation.js'
+import { MORE_LINKS, SPORTSWEAR_GROUPS } from '../data/navigation.js'
 
 function MegaMenu() {
   return (
@@ -54,6 +54,31 @@ function MegaMenu() {
             />
           </span>
         </Link>
+      </div>
+
+      {/* More — pages that left the top nav but stay reachable */}
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4">
+          <p className="font-display text-xs font-semibold uppercase tracking-widest text-brand-red">
+            More
+          </p>
+          {MORE_LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="inline-block py-1 text-sm text-white/80 transition-colors hover:text-white"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-white transition-colors hover:text-brand-red"
+          >
+            Shop All Products
+            <ArrowRight size={15} />
+          </Link>
+        </div>
       </div>
     </motion.div>
   )

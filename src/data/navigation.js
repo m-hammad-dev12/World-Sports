@@ -1,5 +1,6 @@
 // Shared Sportswear navigation groups — used by both the desktop
-// MegaMenu and the MobileDrawer so the two stay in sync.
+// MegaMenu ("Categories" dropdown) and the MobileDrawer so the two
+// stay in sync.
 
 export const SPORTSWEAR_GROUPS = [
   {
@@ -38,4 +39,11 @@ export const SPORTSWEAR_GROUPS = [
       { label: 'Training Wear', to: '/custom-kits' },
     ],
   },
+]
+
+// Pages that left the top nav but stay reachable — shown in the mega
+// menu's "More" strip, the mobile drawer, and the footer.
+export const MORE_LINKS = [
+  { label: 'Teamwear', to: '/teamwear' },
+  { label: 'Manufacturing', to: '/manufacturing' },
 ]

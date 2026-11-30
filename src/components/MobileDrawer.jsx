@@ -8,25 +8,20 @@ import {
   MessageCircle,
   X,
 } from 'lucide-react'
-import { BUSINESS } from '../data/business.js'
-import { SPORTSWEAR_GROUPS } from '../data/navigation.js'
+import { MORE_LINKS, SPORTSWEAR_GROUPS } from '../data/navigation.js'
 import { buildWhatsAppUrl } from '../utils/whatsapp.js'
 import { useShop } from '../store/ShopContext.jsx'
+import SocialLinks from './SocialLinks.jsx'
 
+// Mirrors the desktop top nav (Home, Shop, Categories, Custom Kits,
+// About Us, Contact). Teamwear and Manufacturing live in MORE_LINKS
+// below so they stay reachable without crowding the nav.
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
+  { to: '/shop', label: 'Shop' },
   { to: '/custom-kits', label: 'Custom Kits' },
-  { to: '/teamwear', label: 'Teamwear' },
-  { to: '/manufacturing', label: 'Manufacturing' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
-]
-
-const SOCIALS = [
-  { label: 'Instagram', href: BUSINESS.socials.instagram },
-  { label: 'TikTok', href: BUSINESS.socials.tiktok },
-  { label: 'Threads', href: BUSINESS.socials.threads },
-  { label: 'X', href: BUSINESS.socials.x },
 ]
 
 function MobileDrawer({ open, onClose }) {
@@ -147,8 +142,19 @@ function MobileDrawer({ open, onClose }) {
                 Home
               </Link>
 
-              {/* Expandable Sportswear groups */}
+              <Link
+                to="/shop"
+                onClick={onClose}
+                className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+              >
+                Shop
+              </Link>
+
+              {/* Expandable Categories groups */}
               <div className="border-y border-white/10 py-1">
+                <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-brand-red">
+                  Categories
+                </p>
                 {SPORTSWEAR_GROUPS.map((group) => {
                   const isOpen = expanded === group.label
                   return (
@@ -193,7 +199,7 @@ function MobileDrawer({ open, onClose }) {
                 })}
               </div>
 
-              {NAV_LINKS.slice(1).map((link) => (
+              {NAV_LINKS.slice(2).map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
@@ -203,6 +209,23 @@ function MobileDrawer({ open, onClose }) {
                   {link.label}
                 </Link>
               ))}
+
+              {/* More — Teamwear & Manufacturing, off the top nav */}
+              <div className="border-t border-white/10 pt-1">
+                <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-brand-red">
+                  More
+                </p>
+                {MORE_LINKS.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    onClick={onClose}
+                    className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
 
               <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
                 <Link
@@ -259,19 +282,7 @@ function MobileDrawer({ open, onClose }) {
               >
                 <MessageCircle size={17} /> WhatsApp Us
               </a>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                {SOCIALS.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full border border-white/20 px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-white/70 transition-colors hover:border-brand-red hover:text-white"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-              </div>
+              <SocialLinks variant="dark" className="mt-4 justify-center" />
             </div>
           </motion.aside>
         </>

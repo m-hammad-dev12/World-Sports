@@ -166,6 +166,27 @@ function ProductDetails() {
             </p>
           )}
 
+          {/* Material & specifications — the store has not provided these yet.
+              This states the absence honestly; no material or spec is invented. */}
+          <div className="mt-8 border border-neutral-200 bg-brand-mist p-4 sm:p-5">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-brand">
+              Material &amp; specifications
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+              Material and specifications for this product have not been
+              provided by the store yet. Ask on WhatsApp and the store will
+              confirm them before your quotation.
+            </p>
+            <a
+              href={inquiryUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-brand-red hover:underline"
+            >
+              <MessageCircle size={15} /> Ask about material &amp; specifications on WhatsApp
+            </a>
+          </div>
+
           {/* Sizes — only for products that genuinely offer selectable sizes */}
           {product.sizes && (
             <fieldset className="mt-8">
@@ -263,6 +284,19 @@ function ProductDetails() {
               <Palette size={15} /> Customize this product
             </Link>
           )}
+
+          {/* Ordering — verified facts only. No prices, stock or delivery
+              claims exist in the catalogue, so none are made here. */}
+          <div className="mt-6 border border-neutral-200 p-4 sm:p-5">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-brand">
+              Ordering
+            </h2>
+            <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-neutral-600">
+              <li>Price on Request — no fixed price is listed for this product.</li>
+              <li>Quotations are given via WhatsApp.</li>
+              <li>Sizes you select are the sizes you are requesting in your quotation — not a stock claim.</li>
+            </ul>
+          </div>
         </div>
       </motion.div>
 

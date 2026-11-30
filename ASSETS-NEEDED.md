@@ -69,6 +69,11 @@ supports them):
   field in `src/data/products.js` (currently `null`).
 - **Do NOT use:** AI-generated images as product photos, stock photos
   presented as AR Sports products, or photos of other brands' products.
+- **Cards (2026-11-30):** the product cards now show key-info chips
+  only where the data has them (Customizable / Sizes available) and the
+  detail pages have an honest "Material & specifications" block stating
+  nothing has been provided yet. Photos are still the only missing
+  visual; nothing else on the cards was faked to compensate.
 
 ## 3. Owner portraits
 
@@ -106,8 +111,14 @@ supports them):
 
 - Facebook and LinkedIn are **omitted** from the site: no verified profile
   URL could be found (the live site's footer text fetch showed no Facebook
-  or LinkedIn profile link). Supply the exact profile URLs and they will be
-  added. Do not guess them.
+  or LinkedIn profile link, and `src/data/business.js` notes them as
+  unverified). Supply the exact profile URLs and they will be added.
+  Do not guess them.
+- **Wiring (2026-11-30):** socials now render through a shared
+  `src/components/SocialLinks.jsx` driven only by `BUSINESS.socials`.
+  Adding a verified Facebook URL there makes it appear automatically in
+  the footer, the Contact page, and the mobile drawer — no other file
+  changes needed.
 
 ## 6. Email address (confirm before adding)
 
@@ -129,6 +140,15 @@ supports them):
   before relying on them.
 - **Sizes offered:** sizes are shown only for 5 apparel/footwear products
   (see `src/data/products.js` `sizes` field). Confirm the size ranges.
+  The other 17 products have no size data at all.
+- **Material & specifications (2026-11-30):** none exist for any of the
+  22 products. The product detail pages now carry an honest
+  "Material & specifications" block stating this and routing the question
+  to WhatsApp — supply real material/spec text per product to fill it.
+- **Descriptions (2026-11-30):** the one-sentence descriptions on file
+  are thin (e.g. "Graphite tennis racket."). Richer real descriptions
+  would improve the product cards; none were invented. Supply a 1–2
+  sentence real description per product to replace the thin ones.
 
 ## 8. Shipping & returns policy (if a page is ever wanted)
 

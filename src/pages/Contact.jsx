@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, Clock, MapPin, MessageCircle } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
+import SocialLinks from '../components/SocialLinks.jsx'
 import { BUSINESS } from '../data/business.js'
 import { buildWhatsAppUrl, contactMessage } from '../utils/whatsapp.js'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
@@ -297,25 +298,7 @@ function Contact() {
           Follow us
         </h2>
         <span className="mt-3 red-rule" aria-hidden="true" />
-        <ul className="mt-6 flex flex-wrap gap-3">
-          {[
-            { label: 'Instagram', url: BUSINESS.socials.instagram },
-            { label: 'TikTok', url: BUSINESS.socials.tiktok },
-            { label: 'Threads', url: BUSINESS.socials.threads },
-            { label: 'X', url: BUSINESS.socials.x },
-          ].map((s) => (
-            <li key={s.label}>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-block rounded-sm border border-brand px-5 py-3 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white"
-              >
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <SocialLinks variant="light" className="mt-6" />
       </div>
     </section>
   )

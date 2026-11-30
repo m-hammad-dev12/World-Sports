@@ -15,11 +15,13 @@ import { useShop } from '../store/ShopContext.jsx'
 import MegaMenu from './MegaMenu.jsx'
 import MobileDrawer from './MobileDrawer.jsx'
 
+// Primary top nav — the brief's six items. Teamwear and Manufacturing
+// left the top nav but stay reachable via the mega menu "More" strip,
+// the mobile drawer, and the footer.
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
+  { to: '/shop', label: 'Shop' },
   { to: '/custom-kits', label: 'Custom Kits' },
-  { to: '/teamwear', label: 'Teamwear' },
-  { to: '/manufacturing', label: 'Manufacturing' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -98,7 +100,7 @@ function Header() {
     setSearchOpen(false)
   }
 
-  const sportswearActive =
+  const categoriesActive =
     location.pathname.startsWith('/shop') ||
     location.pathname.startsWith('/product')
 
@@ -129,7 +131,7 @@ function Header() {
           className="shrink-0"
           aria-label="AR Sports — home"
         >
-          <span className="inline-flex items-center rounded-md bg-white px-2 py-1 shadow-md shadow-black/40">
+          <span className="inline-flex items-center rounded-md bg-white px-2 py-1 shadow-md shadow-black/40 transition-shadow hover:shadow-lg hover:shadow-black/50">
             <img
               src="/images/ar-sports-logo.jpg"
               alt="AR Sports Islamabad"
@@ -148,6 +150,10 @@ function Header() {
             Home
           </NavLink>
 
+          <NavLink to="/shop" className={linkClass}>
+            Shop
+          </NavLink>
+
           <div
             className="relative"
             onMouseEnter={() => setMegaOpen(true)}
@@ -158,10 +164,10 @@ function Header() {
               aria-haspopup="true"
               onClick={() => setMegaOpen((v) => !v)}
               className={`flex items-center gap-1 text-sm font-medium uppercase tracking-wide transition-colors hover:text-brand-red ${
-                sportswearActive ? 'text-brand-red' : 'text-white'
+                categoriesActive ? 'text-brand-red' : 'text-white'
               }`}
             >
-              Sportswear
+              Categories
               <ChevronDown
                 size={15}
                 className={`transition-transform ${megaOpen ? 'rotate-180' : ''}`}
@@ -169,7 +175,7 @@ function Header() {
             </button>
           </div>
 
-          {NAV_LINKS.slice(1).map((link) => (
+          {NAV_LINKS.slice(2).map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
             </NavLink>
