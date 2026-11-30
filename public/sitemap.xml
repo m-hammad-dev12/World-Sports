@@ -1,21 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- NOTE: this sitemap references the EXISTING live domain
-     https://ar-sports-islamabad.vercel.app/ . The new site will get its own
-     Vercel URL later — update the domain in this file on deploy. -->
+<!-- Sitemap for the live domain https://world-sports-islamabad.vercel.app/ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ar-sports-islamabad.vercel.app/</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/shop</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/shop/cricket</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/shop/football</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/shop/badminton</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/shop/tennis</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/shop/padel</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/customizer</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/custom-kits</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/teamwear</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/manufacturing</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/about</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/contact</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/wishlist</loc></url>
-  <url><loc>https://ar-sports-islamabad.vercel.app/quote-cart</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/shop</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/shop/cricket</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/shop/football</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/shop/badminton</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/shop/tennis</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/shop/padel</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/customizer</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/custom-kits</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/teamwear</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/manufacturing</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/about</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/contact</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/wishlist</loc></url>
+  <url><loc>https://world-sports-islamabad.vercel.app/quote-cart</loc></url>
 </urlset>

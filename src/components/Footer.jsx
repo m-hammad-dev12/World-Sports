@@ -8,7 +8,7 @@ const SPORTSWEAR_LINKS = [
   { label: 'Cricket', to: '/shop/cricket' },
   { label: 'Badminton', to: '/shop/badminton' },
   { label: 'Custom Kits', to: '/custom-kits' },
-  { label: 'Tracksuits', to: '/custom-kits' },
+  { label: 'Tracksuits', to: '/teamwear' },
 ]
 
 const COMPANY_LINKS = [
@@ -35,13 +35,17 @@ function Footer() {
     <footer className="bg-brand text-white">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
+          {/* Brand — official logo in a white rounded chip on the black
+              footer (white-background JPEG; no transparency claimed). */}
           <div>
-            <Link
-              to="/"
-              className="font-display text-2xl font-bold tracking-wide"
-            >
-              AR <span className="text-brand-red">SPORTS</span>
+            <Link to="/" className="inline-block" aria-label="AR Sports — home">
+              <span className="inline-flex items-center rounded-md bg-white p-2 shadow-md shadow-black/40">
+                <img
+                  src="/images/ar-sports-logo.jpg"
+                  alt="AR Sports Islamabad"
+                  className="h-20 w-auto"
+                />
+              </span>
             </Link>
             <p className="mt-3 font-display text-sm font-semibold uppercase tracking-widest text-brand-red">
               {BUSINESS.tagline}
@@ -76,7 +80,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className="inline-block text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -96,7 +100,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className="inline-block text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -131,7 +135,7 @@ function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin size={17} className="mt-0.5 shrink-0 text-brand-red" />
                 <span>
-                  Jmal Plaza, Shop #3, High Court Road, Near Car Chowk, Rawalpindi
+                  {BUSINESS.address}
                   <a
                     href={directionsUrl}
                     target="_blank"
@@ -144,7 +148,7 @@ function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock size={17} className="mt-0.5 shrink-0 text-brand-red" />
-                <span>Mon–Sat 10:00 AM–10:00 PM</span>
+                <span>{BUSINESS.hours}</span>
               </li>
             </ul>
           </div>

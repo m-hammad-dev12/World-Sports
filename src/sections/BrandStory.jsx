@@ -33,7 +33,7 @@ function BrandStory() {
           </p>
           <Link
             to="/about"
-            className="mt-8 inline-flex items-center justify-center rounded-sm bg-brand-red px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#93101f]"
+            className="btn-red mt-8"
           >
             Our Story
           </Link>

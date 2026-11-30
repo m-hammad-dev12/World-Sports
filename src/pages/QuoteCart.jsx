@@ -41,7 +41,7 @@ function QuoteCart() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
           Review the products you added for quotation. Prices are confirmed on WhatsApp — no payment here.
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {items.length === 0 ? (
@@ -135,7 +135,7 @@ function QuoteCart() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 flex items-center justify-center gap-2 rounded-sm bg-brand-red px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+              className="btn-red mt-6 gap-2 px-6"
             >
               <MessageCircle size={16} /> Request Quote on WhatsApp
             </a>

@@ -13,7 +13,7 @@ function OwnerCard({ name }) {
     .slice(0, 2)
     .join('')
   return (
-    <article className="border border-neutral-200 bg-white p-6 text-center">
+    <article className="card-service group text-center">
       {/* Monogram tile — real owner portraits do not exist; never a generated face. */}
       <div className="mx-auto flex h-28 w-28 items-center justify-center bg-brand">
         <span className="font-display text-4xl font-bold uppercase tracking-wide text-white" aria-hidden="true">
@@ -49,7 +49,7 @@ function About() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
           Custom sportswear and teamwear, made for the game — from our store in Rawalpindi.
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {/* Brand introduction */}
@@ -59,10 +59,17 @@ function About() {
         transition={{ duration: 0.4, delay: 0.1 }}
         className="mt-10 max-w-3xl"
       >
+        {/* Official logo — the About page is a light surface, so the
+            white-background JPEG sits directly on white, no chip needed. */}
+        <img
+          src="/images/ar-sports-logo.jpg"
+          alt="AR Sports Islamabad — official logo"
+          className="mb-6 h-28 w-auto border border-neutral-200 bg-white p-3"
+        />
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           Our story
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <p className="mt-5 leading-relaxed text-neutral-600">
           AR Sports Islamabad is a custom sportswear and teamwear business based in
           Rawalpindi, serving teams since 2018. We make custom kits with sublimation
@@ -80,7 +87,7 @@ function About() {
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           What we do
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { title: 'Custom Kits', text: 'Football, cricket, basketball and volleyball kits made for your team.' },
@@ -88,7 +95,7 @@ function About() {
             { title: 'Teamwear', text: 'Matching tracksuits and training wear for whole squads.' },
             { title: 'Bulk Orders', text: 'One quotation for your full team order, for clubs and organizations.' },
           ].map((item) => (
-            <div key={item.title} className="border border-neutral-200 bg-white p-6">
+            <div key={item.title} className="card-service group">
               <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-brand">
                 {item.title}
               </h3>
@@ -103,7 +110,7 @@ function About() {
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           Meet the owners
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
           {BUSINESS.owners.map((owner) => (
             <OwnerCard key={owner} name={owner} />
@@ -116,7 +123,7 @@ function About() {
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           Our commitment
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <ul className="mt-8 max-w-3xl space-y-3 text-neutral-600">
           <li className="flex gap-3">
             <MessageCircle size={18} className="mt-1 shrink-0 text-brand-red" />
@@ -134,11 +141,11 @@ function About() {
       </div>
 
       {/* Visit the store */}
-      <div className="mt-14 border border-neutral-200 bg-neutral-50 p-6 sm:p-8">
+      <div className="mt-14 border border-neutral-200 bg-neutral-50 p-6 transition-shadow duration-300 hover:shadow-lg hover:shadow-black/10 sm:p-8">
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           Visit the store
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <div>
             <p className="flex items-start gap-2 text-neutral-600">
@@ -155,13 +162,13 @@ function About() {
               href={DIRECTIONS_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm bg-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red"
+              className="btn-black gap-2 px-6 py-3"
             >
               <MapPin size={16} /> Get Directions
             </a>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-sm border border-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white"
+              className="btn-outline-dark gap-2 px-6 py-3"
             >
               Contact Us
             </Link>

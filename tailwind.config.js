@@ -14,6 +14,8 @@ export default {
           red: "#B51224",
         },
         "brand-red": "#B51224",
+        "brand-red-dark": "#93101f",
+        "brand-mist": "#F5F5F5",
       },
       fontFamily: {
         display: ["Oswald", "sans-serif"],

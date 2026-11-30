@@ -45,11 +45,11 @@ function HowItWorks() {
             <Link
               key={step.number}
               to="/customizer"
-              className="group relative flex flex-col border border-neutral-200 bg-white p-7 transition-shadow hover:shadow-lg hover:shadow-black/10"
+              className="card-service group relative"
               aria-label={`Step ${step.number}: ${step.title} — open the kit designer`}
             >
               <span className="flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center bg-brand text-white transition-colors group-hover:bg-brand-red">
+                <span className="icon-tile">
                   <Icon size={24} strokeWidth={1.75} />
                 </span>
                 <span className="font-display text-5xl font-bold text-neutral-200 transition-colors group-hover:text-brand-red/25">

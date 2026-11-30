@@ -24,14 +24,14 @@ function ProductCard({ product }) {
   }
 
   return (
-    <article className="group flex flex-col overflow-hidden border border-neutral-200 bg-white transition-shadow hover:shadow-lg hover:shadow-black/10">
+    <article className="group flex flex-col overflow-hidden border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg hover:shadow-black/10">
       {/* Placeholder visual — clearly not a real product photo */}
       <Link
         to={`/product/${product.id}`}
-        className="relative flex aspect-[4/3] items-center justify-center bg-[#1a1a1a]"
+        className="relative flex aspect-[4/3] items-center justify-center bg-brand"
         aria-label={`View details for ${product.name}`}
       >
-        <Shirt size={64} className="text-white/25" strokeWidth={1.25} />
+        <Shirt size={64} className="text-white/25 transition-transform duration-500 group-hover:scale-110" strokeWidth={1.25} />
         <span className="absolute bottom-3 left-3 rounded-sm bg-black/70 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90">
           Product photo coming soon
         </span>

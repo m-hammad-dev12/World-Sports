@@ -61,7 +61,7 @@ function LogoUploader({ label, value, onChange }) {
   }
 
   return (
-    <div className="rounded-lg border border-neutral-200 p-4">
+    <div className="rounded-sm border border-neutral-200 p-4">
       <p className="text-sm font-semibold text-brand">{label}</p>
       <p className="mt-1 text-xs text-neutral-500">
         PNG or JPG, max 2 MB. The logo stays in your browser — it is not
@@ -85,7 +85,7 @@ function LogoUploader({ label, value, onChange }) {
           <img
             src={value}
             alt={`${label} preview`}
-            className="h-14 w-14 rounded-md border border-neutral-200 object-contain bg-white"
+            className="h-14 w-14 rounded-sm border border-neutral-200 object-contain bg-white"
           />
           <span className="min-w-0 flex-1 truncate text-sm text-neutral-600">
             {fileName || 'Uploaded logo'}

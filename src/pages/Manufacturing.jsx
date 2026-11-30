@@ -76,7 +76,7 @@ function Manufacturing() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
           How a custom AR Sports order moves from your first message to the finished kit in your hands.
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {/* Vertical timeline */}
@@ -96,7 +96,7 @@ function Manufacturing() {
             >
               <step.icon size={18} />
             </span>
-            <div className="border border-neutral-200 bg-white p-6">
+            <div className="border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10">
               <p className="font-display text-sm font-bold tracking-[0.25em] text-brand-red">
                 Step {step.n}
               </p>
@@ -115,7 +115,7 @@ function Manufacturing() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="mt-16 bg-brand px-6 py-12 text-center sm:px-12"
+        className="cta-banner"
       >
         <h2 className="font-display text-3xl font-semibold uppercase tracking-wide text-white sm:text-4xl">
           Start your order today
@@ -128,13 +128,13 @@ function Manufacturing() {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand"
+            className="btn-red-inverse"
           >
             <MessageCircle size={16} /> WhatsApp Us — {BUSINESS.whatsappDisplay}
           </a>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-sm border border-white px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand"
+            className="btn-outline-light px-8"
           >
             Contact Us <ArrowRight size={16} />
           </Link>

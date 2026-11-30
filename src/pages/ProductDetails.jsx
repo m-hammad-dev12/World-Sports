@@ -51,7 +51,7 @@ function ProductDetails() {
   if (!product) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-16 text-center sm:py-24">
-        <h1 className="font-display text-4xl font-bold uppercase">Product not found</h1>
+        <h1 className="font-display text-3xl font-semibold uppercase tracking-wide text-brand sm:text-4xl">Product not found</h1>
         <p className="mx-auto mt-4 max-w-xl text-neutral-600">
           This product could not be found in the catalogue. It may have been
           removed, or the link may be incorrect.
@@ -102,7 +102,7 @@ function ProductDetails() {
             type="button"
             onClick={() => setZoomOpen(true)}
             aria-label={`Enlarge product photo placeholder for ${product.name}`}
-            className="relative flex aspect-[4/3] w-full items-center justify-center bg-[#1a1a1a] transition-opacity hover:opacity-95"
+            className="relative flex aspect-[4/3] w-full items-center justify-center bg-brand transition-opacity hover:opacity-95"
           >
             <Shirt size={96} className="text-white/25" strokeWidth={1} />
             <span className="absolute bottom-4 left-4 rounded-sm bg-black/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90">
@@ -120,7 +120,7 @@ function ProductDetails() {
                 onClick={() => setActivePhoto(i)}
                 aria-pressed={activePhoto === i}
                 aria-label={`Photo ${i + 1} — coming soon`}
-                className={`flex aspect-[4/3] flex-col items-center justify-center gap-1 border bg-[#1a1a1a] text-white/70 transition-colors ${
+                className={`flex aspect-[4/3] flex-col items-center justify-center gap-1 border bg-brand text-white/70 transition-colors ${
                   activePhoto === i ? 'border-brand-red ring-2 ring-brand-red' : 'border-neutral-300 hover:border-brand'
                 }`}
               >
@@ -242,7 +242,7 @@ function ProductDetails() {
               href={quoteUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-center gap-2 rounded-sm bg-brand-red px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+              className="btn-red gap-2 px-6 py-3"
             >
               <MessageCircle size={16} /> Request a Quote
             </a>
@@ -276,7 +276,7 @@ function ProductDetails() {
           onClick={() => setZoomOpen(false)}
         >
           <div
-            className="w-full max-w-2xl bg-[#1a1a1a] p-6 text-center"
+            className="w-full max-w-2xl bg-brand p-6 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -309,7 +309,7 @@ function ProductDetails() {
             ? 'Related products'
             : 'You may also like'}
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         {related.length > 0 ? (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => (

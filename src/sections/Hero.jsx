@@ -129,13 +129,13 @@ function Hero() {
         >
           <Link
             to="/shop"
-            className="inline-flex items-center justify-center rounded-sm bg-brand-red px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#93101f]"
+            className="btn-red"
           >
             Explore Collection
           </Link>
           <Link
             to="/customizer"
-            className="inline-flex items-center justify-center rounded-sm border border-white px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand"
+            className="btn-outline-light"
           >
             Customize Your Kit
           </Link>

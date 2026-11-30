@@ -31,7 +31,7 @@ function Wishlist() {
             ? `${items.length} ${items.length === 1 ? 'product' : 'products'} saved for later.`
             : 'Products you save will appear here.'}
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {items.length === 0 ? (

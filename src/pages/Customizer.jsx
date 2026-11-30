@@ -219,8 +219,8 @@ function Customizer() {
     design.playerNumber === '' ? '' : String(design.playerNumber)
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:py-16">
-      <h1 className="font-display text-4xl font-bold uppercase tracking-wide text-brand sm:text-5xl">
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+      <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
         Design Your Kit
       </h1>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
@@ -244,7 +244,7 @@ function Customizer() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => handleSportChange(sport)}
-                    className={`rounded-lg border-2 px-4 py-3 font-display text-base font-semibold uppercase tracking-wide transition ${
+                    className={`rounded-sm border-2 px-4 py-3 font-display text-base font-semibold uppercase tracking-wide transition ${
                       selected
                         ? 'border-brand-red bg-brand-red text-white'
                         : 'border-neutral-200 bg-white text-brand hover:border-brand'
@@ -273,7 +273,7 @@ function Customizer() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => update({ template })}
-                    className={`rounded-lg border-2 px-3 py-3 text-center transition ${
+                    className={`rounded-sm border-2 px-3 py-3 text-center transition ${
                       selected
                         ? 'border-brand-red bg-brand-red/5'
                         : 'border-neutral-200 bg-white hover:border-brand'
@@ -323,7 +323,7 @@ function Customizer() {
           {/* 3 — Colours */}
           <div>
             <StepHeading number="3" title="Customize Colors" />
-            <div className="space-y-5 rounded-lg border border-neutral-200 p-5">
+            <div className="space-y-5 rounded-sm border border-neutral-200 p-5">
               {COLOR_LABELS.map(([key, label]) => (
                 <ColorPicker
                   key={key}
@@ -358,7 +358,7 @@ function Customizer() {
                     update({ teamName: e.target.value.slice(0, 16) })
                   }
                   placeholder="AR SPORTS"
-                  className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
                 />
               </label>
               <label className="block">
@@ -371,7 +371,7 @@ function Customizer() {
                   maxLength={12}
                   onChange={(e) => update({ playerName: e.target.value })}
                   placeholder="e.g. KHAN"
-                  className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
                 />
                 <span className="mt-1 block text-xs text-neutral-500">
                   Max 12 characters
@@ -392,7 +392,7 @@ function Customizer() {
                     const n = Math.max(0, Math.min(99, Number(raw)))
                     update({ playerNumber: Number.isNaN(n) ? '' : n })
                   }}
-                  className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
                 />
                 <span className="mt-1 block text-xs text-neutral-500">
                   0–99
@@ -440,7 +440,7 @@ function Customizer() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => toggleSize(size)}
-                    className={`h-12 w-12 rounded-lg border-2 font-display text-lg font-semibold transition ${
+                    className={`h-12 w-12 rounded-sm border-2 font-display text-lg font-semibold transition ${
                       selected
                         ? 'border-brand-red bg-brand-red text-white'
                         : 'border-neutral-300 bg-white text-brand hover:border-brand'
@@ -465,7 +465,7 @@ function Customizer() {
                     quantity: Math.max(1, Math.min(999, Number(e.target.value) || 1)),
                   })
                 }
-                className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
               />
             </label>
           </div>
@@ -473,7 +473,7 @@ function Customizer() {
           {/* 7 — Summary + send */}
           <div>
             <StepHeading number="7" title="Send Design Request" />
-            <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-5">
+            <div className="rounded-sm border border-neutral-200 bg-neutral-50 p-5">
               <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-brand">
                 Your Design
               </h3>
@@ -551,7 +551,7 @@ function Customizer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 block rounded-lg bg-brand-red px-6 py-4 text-center font-display text-lg font-semibold uppercase tracking-wide text-white transition hover:bg-brand"
+                className="btn-red mt-5 w-full px-6 py-4 text-lg"
               >
                 Send Design Request on WhatsApp
               </a>
@@ -562,7 +562,7 @@ function Customizer() {
               <button
                 type="button"
                 onClick={startOver}
-                className="mt-3 w-full rounded-lg border border-neutral-300 px-4 py-2 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
+                className="mt-3 w-full rounded-sm border border-neutral-300 px-4 py-2 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
               >
                 Start Over
               </button>
@@ -573,7 +573,7 @@ function Customizer() {
         {/* Sticky preview */}
         <div className="lg:sticky lg:top-24">
           <StepHeading number="8" title="Preview" />
-          <div className="rounded-lg border border-neutral-200 bg-white p-4">
+          <div className="rounded-sm border border-neutral-200 bg-white p-4">
             <div className="mb-3 flex gap-2" role="group" aria-label="Preview view">
               {['front', 'back'].map((v) => (
                 <button
@@ -581,7 +581,7 @@ function Customizer() {
                   type="button"
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
-                  className={`flex-1 rounded-lg border-2 px-4 py-2 font-display text-base font-semibold uppercase tracking-wide transition ${
+                  className={`flex-1 rounded-sm border-2 px-4 py-2 font-display text-base font-semibold uppercase tracking-wide transition ${
                     view === v
                       ? 'border-brand-red bg-brand-red text-white'
                       : 'border-neutral-200 bg-white text-brand hover:border-brand'
@@ -607,7 +607,7 @@ function Customizer() {
             <button
               type="button"
               onClick={downloadPreview}
-              className="mt-4 w-full rounded-lg bg-brand px-4 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition hover:bg-brand-red"
+              className="btn-black mt-4 w-full px-4 py-3"
             >
               Download Preview (PNG)
             </button>

@@ -76,9 +76,16 @@ function MobileDrawer({ open, onClose }) {
               <Link
                 to="/"
                 onClick={onClose}
-                className="font-display text-xl font-bold tracking-wide"
+                aria-label="AR Sports — home"
+                className="shrink-0"
               >
-                AR <span className="text-brand-red">SPORTS</span>
+                <span className="inline-flex items-center rounded-md bg-white px-2 py-1 shadow-md shadow-black/40">
+                  <img
+                    src="/images/ar-sports-logo.jpg"
+                    alt="AR Sports Islamabad"
+                    className="h-10 w-auto"
+                  />
+                </span>
               </Link>
               <button
                 type="button"
@@ -199,7 +206,7 @@ function MobileDrawer({ open, onClose }) {
                 target="_blank"
                 rel="noreferrer"
                 onClick={onClose}
-                className="block rounded-sm bg-brand-red py-3 text-center font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#9c0f20]"
+                className="btn-red w-full py-3"
               >
                 Get a Quote
               </a>

@@ -73,13 +73,13 @@ function Contact() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
           Message us on WhatsApp, visit the store, or send an enquiry below — every enquiry is answered on WhatsApp.
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {/* Contact cards */}
       <div className="mt-10 grid gap-6 md:grid-cols-3">
-        <article className="border border-neutral-200 bg-white p-6">
-          <span className="flex h-12 w-12 items-center justify-center bg-brand text-white">
+        <article className="card-service group">
+          <span className="icon-tile">
             <MessageCircle size={22} />
           </span>
           <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
@@ -90,14 +90,14 @@ function Contact() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-block rounded-sm bg-brand-red px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+            className="btn-red mt-4 px-5 py-2.5 text-xs"
           >
             Chat on WhatsApp
           </a>
         </article>
 
-        <article className="border border-neutral-200 bg-white p-6">
-          <span className="flex h-12 w-12 items-center justify-center bg-brand text-white">
+        <article className="card-service group">
+          <span className="icon-tile">
             <MapPin size={22} />
           </span>
           <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
@@ -114,8 +114,8 @@ function Contact() {
           </a>
         </article>
 
-        <article className="border border-neutral-200 bg-white p-6">
-          <span className="flex h-12 w-12 items-center justify-center bg-brand text-white">
+        <article className="card-service group">
+          <span className="icon-tile">
             <Clock size={22} />
           </span>
           <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
@@ -130,7 +130,7 @@ function Contact() {
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           Find us
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <div className="mt-6 border border-neutral-200">
           <iframe
             title="AR Sports Islamabad location"
@@ -145,7 +145,7 @@ function Contact() {
           href={DIRECTIONS_URL}
           target="_blank"
           rel="noreferrer"
-          className="mt-4 inline-flex items-center gap-2 rounded-sm bg-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red"
+          className="btn-black mt-4 gap-2 px-6 py-3"
         >
           <MapPin size={16} /> Get Directions
         </a>
@@ -176,7 +176,7 @@ function Contact() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+              className="btn-red mt-8 gap-2 px-8"
             >
               <MessageCircle size={16} /> Send on WhatsApp
             </a>
@@ -270,7 +270,7 @@ function Contact() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+                className="btn-red px-8"
               >
                 Prepare WhatsApp Message
               </button>
@@ -287,7 +287,7 @@ function Contact() {
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           Follow us
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <ul className="mt-6 flex flex-wrap gap-3">
           {[
             { label: 'Instagram', url: BUSINESS.socials.instagram },

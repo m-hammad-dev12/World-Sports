@@ -49,8 +49,8 @@ World-Sports/
 ├── public/
 │   ├── images/            # 14 generated category/collection images (illustrative, not product photos)
 │   ├── videos/
-│   │   └── hero-poster.jpg # cinematic hero still (video footage is still needed — see ASSETS-NEEDED.md)
-│   ├── favicon.svg  robots.txt  sitemap.xml
+│   │   └── hero-poster.jpg # cinematic hero still (hero video hero-sports.mp4 now in place — see ASSETS-NEEDED.md §1)
+│   ├── favicon.ico  apple-touch-icon.png  robots.txt  sitemap.xml
 ├── src/
 │   ├── components/  Header, Footer, MegaMenu, MobileDrawer, ProductCard,
 │   │                CategoryCard, SectionHeading, WhatsAppButton

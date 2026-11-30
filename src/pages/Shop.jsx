@@ -133,7 +133,7 @@ function Shop() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
           Browse the AR Sports catalogue. Every product is Price on Request — ask on WhatsApp for a quotation.
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {/* Custom-only sport: dedicated empty state */}
@@ -154,7 +154,7 @@ function Shop() {
           </p>
           <Link
             to={`/customizer?sport=${sportKey}`}
-            className="mt-6 inline-block rounded-sm bg-brand-red px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+            className="btn-red mt-6 px-6 py-3"
           >
             Design a custom {customOnlyLabel.toLowerCase()} kit
           </Link>

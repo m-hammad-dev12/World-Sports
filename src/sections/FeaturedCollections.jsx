@@ -44,7 +44,7 @@ const COLLECTIONS = [
 
 function FeaturedCollections() {
   return (
-    <section className="bg-[#f5f5f5]">
+    <section className="bg-brand-mist">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <SectionHeading eyebrow="Collections" title="Featured Collections" />
         <motion.div
@@ -58,7 +58,7 @@ function FeaturedCollections() {
             <Link
               key={collection.title}
               to={collection.link}
-              className={`group relative block overflow-hidden bg-brand ${
+              className={`group relative block overflow-hidden bg-brand transition-shadow duration-300 hover:shadow-xl hover:shadow-black/20 ${
                 collection.featured ? 'sm:col-span-2 lg:row-span-1' : ''
               }`}
               aria-label={`View ${collection.title}`}
@@ -79,7 +79,7 @@ function FeaturedCollections() {
                 <h3 className="font-display text-2xl font-semibold uppercase tracking-wide text-white sm:text-3xl">
                   {collection.title}
                 </h3>
-                <span className="mt-3 inline-flex items-center gap-2 rounded-sm bg-brand-red px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors group-hover:bg-[#93101f]">
+                <span className="btn-red mt-3 gap-2 px-4 py-2 text-xs group-hover:bg-brand-red-dark">
                   View Collection
                   <ArrowRight size={15} />
                 </span>

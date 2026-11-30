@@ -24,7 +24,7 @@ function FeaturedProducts() {
       <div className="mt-10 text-center">
         <Link
           to="/shop"
-          className="inline-flex items-center justify-center rounded-sm bg-brand px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red"
+          className="btn-black"
         >
           View All Products
         </Link>

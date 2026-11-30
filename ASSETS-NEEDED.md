@@ -1,26 +1,36 @@
 # ASSETS NEEDED — AR Sports Premium
 
 Everything below is still missing and is shown on the site as a clearly
-labelled placeholder (or omitted entirely). Nothing here has been invented
+labelled placeholder (or omitted entirely), except §1 (hero video) and
+§4 (official logo), which have been received. Nothing here has been invented
 or faked. Supply the real asset and it can be dropped in with no code
 changes except where noted.
 
-## 1. Hero video footage (highest impact)
+## 1. Hero video footage — ✅ RECEIVED (no longer needed)
 
-- **File:** `public/videos/hero-sports.mp4` (the site already looks for this
-  exact path — drop the file in and the hero video activates automatically;
-  the "Video footage coming soon" badge disappears on its own)
+- **File:** `public/videos/hero-sports.mp4` — the user's own brand video,
+  wired into the hero. The site looks for this exact path; the
+  "Video footage coming soon" badge now hides automatically because the
+  file exists and serves as real video (see `src/sections/Hero.jsx`).
+- **Final file (verified 2026-11-30):** 1280×720, 16:9, H.264, 24 fps,
+  **exactly 25.000000 s**, **no audio track**, 5,134,282 bytes (~4.9 MB).
+- **Source:** the user's vertical 720×1280 original, 30.04 s,
+  18,187,940 bytes — it stays in the user's media library only and is
+  not in this repo. The hero file is a 16:9 blurred-fill transcode of it
+  (sharp vertical picture in the centre, blurred fill at the sides).
+- **End card trimmed by the user's decision:** the last 5 seconds of the
+  source (the closing card with the big centred "AR SPORTS" logo and
+  "YOUR GAME. YOUR PASSION." text, which sat behind the hero heading
+  and CTAs) were cut. The last frame (~24 s, verified by sight) is the
+  stadium-at-dusk shot with floodlights and Pakistan flags — no logo,
+  no tagline text. No video text ever sits behind the hero heading now.
+- **Loop point:** the loop now cuts from the ~25 s stadium-dusk shot
+  back to the 0 s sewing close-up — a visible but clean cut.
 - **Poster (already done):** `public/videos/hero-poster.jpg` is in place
-- **Spec:** 16:9 landscape, 1920×1080 or higher, H.264 MP4, ideally under
-  ~8–10 MB for fast loading; 15–30 seconds, loopable
-- **Content:** football players in jerseys, cricket players in action,
-  athletes training, team formations, close-ups of sportswear fabric and
-  sublimation jersey details, players walking into a stadium
-- **Source:** legally licensed footage, or original AR Sports footage.
-  Do NOT use competitor promotional videos.
-- **Why it doesn't exist yet:** video generation is region-blocked for this
-  account (HTTP 403 `video_not_available`), so no footage could be generated
-  here. It was not retried and must not be faked with a slideshow.
+  and is also the video's `poster` fallback.
+- **Background:** video generation is region-blocked for this account
+  (HTTP 403 `video_not_available`), which is why no footage could be
+  generated here — this video is the user's own footage, not generated.
 
 ## 2. Genuine product photos (22 products)
 
@@ -68,11 +78,29 @@ supports them):
   turned out to be byte-identical copies of the logo, not portraits.
 - Square crop, good light, plain background preferred.
 
-## 4. Official logo (optional — text wordmark is used now)
+## 4. Official logo — ✅ RECEIVED (no longer needed)
 
-- The header/footer currently use a styled text wordmark ("AR SPORTS").
-  If an official logo file exists (SVG preferred, transparent background),
-  it can replace the wordmark.
+- **File:** `public/images/ar-sports-logo.jpg` — the official logo, wired
+  into the header, footer and About page, and used for the favicon /
+  apple-touch-icon (see below).
+- **What it is:** 1024×1024 JPEG, white background, **no transparency**.
+  Stylised "AR" mark (blue A, red slash, yellow/green P) + globe, with
+  "SPORTS" in blue and "ISLAMABAD" in red underneath.
+- **Limitation:** because it is a white-background JPEG, on the black
+  header/footer it is displayed inside a clean white rounded chip (white
+  background, rounded corners, padding, subtle shadow) so it looks
+  intentional. On light surfaces (About page) it sits directly on white.
+  No transparency is claimed and no blend modes are used. A transparent
+  PNG/SVG version would remove the need for the chip — supply one if it
+  ever exists.
+- **Favicon (derived from the same logo — not a replacement):**
+  `public/favicon.ico` (16/32/48) and `public/apple-touch-icon.png`
+  (180×180) were generated from the logo file with Python PIL. At icon
+  sizes the full square logo is unreadable, so both use a tight crop of
+  the AR + globe mark only: source crop box (140, 175)–(875, 552) in
+  1024×1024 coordinates, white-padded to square, LANCZOS downscale.
+  (A bottom of 560 left faint blue slivers of the "SPORTS" tops; 552
+  removes them while clipping only ~10 px of the globe tip.)
 
 ## 5. Facebook & LinkedIn profile URLs (only if genuine)
 
@@ -113,9 +141,9 @@ supports them):
   design. Only add genuine ones supplied by real customers, with their
   permission.
 
-## 10. Domain update on deploy
+## 10. Domain update on deploy — ✅ DONE
 
 - `public/sitemap.xml`, `public/robots.txt`, and the `og:url` in
-  `index.html` currently reference the existing live domain
-  `https://ar-sports-islamabad.vercel.app/` as a placeholder. Replace with
-  the new Vercel URL after the first deploy of this project.
+  `index.html` now reference the live domain
+  `https://world-sports-islamabad.vercel.app/`. No further change needed
+  unless the live domain itself changes.

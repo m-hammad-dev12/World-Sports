@@ -61,8 +61,8 @@ function Manufacturing() {
           aria-hidden="true"
         />
         {STEPS.map((step) => (
-          <li key={step.number} className="relative flex gap-4 lg:flex-col lg:gap-0">
-            <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold tracking-wider text-white">
+          <li key={step.number} className="group relative flex gap-4 lg:flex-col lg:gap-0">
+            <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold tracking-wider text-white transition-colors duration-300 group-hover:bg-brand-red">
               {step.number}
             </span>
             <div className="lg:mt-4">

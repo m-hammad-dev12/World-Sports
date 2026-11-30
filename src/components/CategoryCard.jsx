@@ -5,7 +5,7 @@ function CategoryCard({ image, title, description, link }) {
   return (
     <Link
       to={link}
-      className="group relative block overflow-hidden bg-[#1a1a1a]"
+      className="group relative block overflow-hidden bg-brand transition-shadow duration-300 hover:shadow-xl hover:shadow-black/20"
       aria-label={`Explore ${title}`}
     >
       {image ? (

@@ -73,7 +73,7 @@ const SERVICES = [
 
 function CustomSportswear() {
   return (
-    <section className="bg-[#f5f5f5]">
+    <section className="bg-brand-mist">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <SectionHeading
           eyebrow="Custom Sportswear"
@@ -93,10 +93,10 @@ function CustomSportswear() {
               <Link
                 key={service.title}
                 to={service.link}
-                className="group flex flex-col border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-lg hover:shadow-black/10"
+                className="card-service group"
                 aria-label={`${service.title} — open the kit designer`}
               >
-                <span className="flex h-12 w-12 items-center justify-center bg-brand text-white transition-colors group-hover:bg-brand-red">
+                <span className="icon-tile">
                   <Icon size={24} strokeWidth={1.75} />
                 </span>
                 <h3 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">

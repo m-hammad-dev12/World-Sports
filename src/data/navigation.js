@@ -8,7 +8,6 @@ export const SPORTSWEAR_GROUPS = [
       { label: 'Football Jerseys', to: '/shop/football?subcategory=Football Kits' },
       { label: 'Football Shorts', to: '/shop/football?q=Shorts' },
       { label: 'Football Kits', to: '/shop/football' },
-      { label: 'Training Wear', to: '/custom-kits' },
     ],
   },
   {

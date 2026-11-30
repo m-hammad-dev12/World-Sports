@@ -104,7 +104,9 @@ function Header() {
 
   const linkClass = ({ isActive }) =>
     `text-sm font-medium uppercase tracking-wide transition-colors hover:text-brand-red ${
-      isActive ? 'text-brand-red' : 'text-white'
+      isActive
+        ? 'text-brand-red underline decoration-brand-red decoration-2 underline-offset-8'
+        : 'text-white'
     }`
 
   return (
@@ -119,13 +121,21 @@ function Header() {
           scrolled ? 'py-2.5' : 'py-4'
         }`}
       >
-        {/* Wordmark */}
+        {/* Official logo — white-background JPEG, so it sits in a white
+            rounded chip on the black header (never a raw img on black,
+            no transparency claimed, no blend modes). */}
         <Link
           to="/"
-          className="shrink-0 font-display text-2xl font-bold tracking-wide"
+          className="shrink-0"
           aria-label="AR Sports — home"
         >
-          AR <span className="text-brand-red">SPORTS</span>
+          <span className="inline-flex items-center rounded-md bg-white px-2 py-1 shadow-md shadow-black/40">
+            <img
+              src="/images/ar-sports-logo.jpg"
+              alt="AR Sports Islamabad"
+              className="h-10 w-auto"
+            />
+          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -207,7 +217,7 @@ function Header() {
             href={buildWhatsAppUrl(QUOTE_MESSAGE)}
             target="_blank"
             rel="noreferrer"
-            className="ml-1 hidden rounded-sm bg-brand-red px-4 py-2 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#9c0f20] sm:inline-block"
+            className="btn-red ml-1 hidden px-4 py-2 sm:inline-block"
           >
             Get a Quote
           </a>
@@ -275,7 +285,7 @@ function Header() {
                           <Link
                             to={`/product/${product.id}`}
                             onClick={() => setSearchOpen(false)}
-                            className="flex items-center justify-between gap-4 rounded px-2 py-2.5 transition-colors hover:bg-white/5"
+                            className="flex items-center justify-between gap-4 rounded-sm px-2 py-2.5 transition-colors hover:bg-white/5"
                           >
                             <span>
                               <span className="block text-sm font-medium text-white">

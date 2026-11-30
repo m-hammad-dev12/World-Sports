@@ -36,7 +36,7 @@ function MegaMenu() {
         {/* Featured panel — Design your kit */}
         <Link
           to="/customizer"
-          className="group relative flex flex-col justify-end overflow-hidden bg-[#1a1a1a] p-5"
+          className="group relative flex flex-col justify-end overflow-hidden border border-white/10 bg-white/5 p-5 transition-colors hover:bg-white/10"
         >
           <span className="absolute inset-x-0 top-0 h-0.5 bg-brand-red" aria-hidden="true" />
           <Palette size={28} className="text-brand-red" />

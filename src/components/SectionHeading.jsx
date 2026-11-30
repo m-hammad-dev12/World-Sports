@@ -21,7 +21,7 @@ function SectionHeading({ eyebrow, title, description, align = 'left' }) {
         </p>
       )}
       <span
-        className={`mt-4 block h-0.5 w-12 bg-brand-red ${
+        className={`mt-4 red-rule ${
           align === 'center' ? 'mx-auto' : ''
         }`}
         aria-hidden="true"

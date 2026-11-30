@@ -2,6 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Shared presentation classes — single source of truth for the repeated
+   buttons, red underline bar, service cards, icon tiles and CTA banners.
+   Radius/shadow scale (see tailwind tokens): structural cards are sharp
+   (no radius); buttons/inputs/panels use rounded-sm; the white logo chip
+   alone uses rounded-md; circular icon buttons and badges use rounded-full.
+   Hover lift on cards: -translate-y-1 + shadow-lg. One dark-red hover:
+   brand-red-dark #93101f. */
+@layer components {
+  .btn-red {
+    @apply inline-flex items-center justify-center rounded-sm bg-brand-red px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red-dark;
+  }
+  .btn-black {
+    @apply inline-flex items-center justify-center rounded-sm bg-brand px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red;
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center rounded-sm border border-white px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand;
+  }
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center rounded-sm border border-brand px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white;
+  }
+  /* Red CTA on a dark banner — inverts to white on hover instead of darkening. */
+  .btn-red-inverse {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand;
+  }
+  .red-rule {
+    @apply block h-0.5 w-12 bg-brand-red;
+  }
+  .card-service {
+    @apply flex flex-col border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg hover:shadow-black/10;
+  }
+  .icon-tile {
+    @apply flex h-12 w-12 items-center justify-center bg-brand text-white transition-colors group-hover:bg-brand-red;
+  }
+  .cta-banner {
+    @apply mt-16 border-t-2 border-brand-red bg-brand px-6 py-12 text-center sm:px-12;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -227,10 +227,10 @@ function Teamwear() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
           Matching kits and teamwear for whole squads — clubs, academies, schools and organizations. Request one bulk quotation for your full order on WhatsApp.
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
         <a
           href="#bulk-quote-form"
-          className="mt-8 inline-flex items-center gap-2 rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+          className="btn-red mt-8 gap-2 px-8"
         >
           Request a Bulk Quotation <ArrowDown size={16} />
         </a>
@@ -241,7 +241,7 @@ function Teamwear() {
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
           Who we supply
         </h2>
-        <span className="mt-3 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-3 red-rule" aria-hidden="true" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {AUDIENCES.map((a) => (
             <div
@@ -285,7 +285,7 @@ function Teamwear() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand"
+              className="btn-red mt-8 gap-2 px-8"
             >
               <MessageCircle size={16} /> Send on WhatsApp
             </a>
@@ -455,7 +455,7 @@ function Teamwear() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="w-full rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand sm:w-auto"
+                className="btn-red w-full sm:w-auto"
               >
                 Prepare WhatsApp Enquiry
               </button>

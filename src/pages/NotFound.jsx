@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="text-sm font-bold uppercase tracking-[0.3em] text-brand-red">
         404 — Page not found
       </p>
-      <h1 className="mt-4 font-display text-4xl font-bold uppercase tracking-wide text-brand sm:text-5xl">
+      <h1 className="mt-4 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
         This page doesn&apos;t exist
       </h1>
       <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-neutral-600">
@@ -18,19 +18,19 @@ export default function NotFound() {
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Link
           to="/"
-          className="inline-flex items-center justify-center rounded-sm bg-brand-red px-7 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#93101f]"
+          className="btn-red px-7 py-3"
         >
           Back to Home
         </Link>
         <Link
           to="/shop"
-          className="inline-flex items-center justify-center rounded-sm border border-brand px-7 py-3 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white"
+          className="btn-outline-dark px-7 py-3"
         >
           Browse Sportswear
         </Link>
         <Link
           to="/customizer"
-          className="inline-flex items-center justify-center rounded-sm border border-brand px-7 py-3 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white"
+          className="btn-outline-dark px-7 py-3"
         >
           Customize Your Kit
         </Link>

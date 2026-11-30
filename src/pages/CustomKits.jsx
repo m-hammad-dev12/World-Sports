@@ -96,7 +96,7 @@ function CustomKits() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
           Custom sportswear made for your team — your colours, your names, your logo. Every order is quoted on WhatsApp.
         </p>
-        <span className="mt-4 block h-0.5 w-12 bg-brand-red" aria-hidden="true" />
+        <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {/* 9 service cards */}
@@ -107,9 +107,9 @@ function CustomKits() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: Math.min(i, 8) * 0.05 }}
-            className="flex flex-col border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-lg hover:shadow-black/10"
+            className="card-service group"
           >
-            <span className="flex h-12 w-12 items-center justify-center bg-brand text-white">
+            <span className="icon-tile">
               <service.icon size={22} />
             </span>
             <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
@@ -139,7 +139,7 @@ function CustomKits() {
           {STEPS.map((step) => (
             <li
               key={step.n}
-              className="relative border border-neutral-200 bg-neutral-50 p-6"
+              className="relative border border-neutral-200 bg-neutral-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10"
             >
               <span className="font-display text-4xl font-bold text-brand-red">
                 {step.n}
@@ -159,7 +159,7 @@ function CustomKits() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="mt-16 bg-brand px-6 py-12 text-center sm:px-12"
+        className="cta-banner"
       >
         <h2 className="font-display text-3xl font-semibold uppercase tracking-wide text-white sm:text-4xl">
           Ready to design your team kit?
@@ -169,7 +169,7 @@ function CustomKits() {
         </p>
         <Link
           to="/customizer"
-          className="mt-8 inline-flex items-center gap-2 rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand"
+          className="btn-red-inverse mt-8"
         >
           Design your kit <ArrowRight size={16} />
         </Link>
