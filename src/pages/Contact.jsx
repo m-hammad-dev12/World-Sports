@@ -16,7 +16,10 @@ const SUBJECTS = ['Custom Kit', 'Bulk Order', 'Product Enquiry', 'Other']
 const EMPTY_FORM = { name: '', contact: '', subject: '', message: '' }
 
 function Contact() {
-  useDocumentTitle('Contact Us | AR Sports Islamabad')
+  useDocumentTitle(
+    'Contact Us | AR Sports Islamabad',
+    'Contact AR Sports Islamabad — visit our Rawalpindi store, Jmal Plaza Shop #3, High Court Road, or WhatsApp +92 318 5052449.',
+  )
   const [form, setForm] = useState(EMPTY_FORM)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
@@ -29,7 +32,15 @@ function Contact() {
   const validate = () => {
     const next = {}
     if (!form.name.trim()) next.name = 'Please enter your name.'
-    if (!form.contact.trim()) next.contact = 'Please enter your WhatsApp number or email address so we can reply to you.'
+    // Contact must be a reachable address: a valid email or a valid
+    // phone/WhatsApp number — same patterns as the Teamwear bulk form.
+    const contact = form.contact.trim()
+    if (!contact) next.contact = 'Please enter your WhatsApp number or email address so we can reply to you.'
+    else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) &&
+      !/^\+?[0-9\s-]{7,}$/.test(contact)
+    )
+      next.contact = 'Please enter a valid WhatsApp number or email address so we can reply to you.'
     if (!form.subject) next.subject = 'Please choose a subject for your enquiry.'
     if (!form.message.trim()) next.message = 'Please write your message before sending.'
     return next
@@ -54,7 +65,7 @@ function Contact() {
   const whatsappUrl = buildWhatsAppUrl(contactMessage(form))
 
   const inputClass = (hasError) =>
-    `w-full rounded-sm border bg-white px-3 py-3 text-base text-heading outline-none placeholder:text-slate-500 focus:border-primary ${
+    `w-full rounded-sm border bg-white px-3 py-3 text-base text-heading outline-none placeholder:text-muted focus:border-primary ${
       hasError ? 'border-brand-red' : 'border-borderline'
     }`
 
@@ -162,10 +173,10 @@ function Contact() {
 
         {submitted ? (
           <div
-            className="mt-10 border border-brand-red bg-white p-8 text-center sm:p-12"
+            className="mt-10 rounded-md border border-success bg-white p-8 text-center sm:p-12"
             role="status"
           >
-            <CheckCircle2 size={44} className="mx-auto text-brand-red" />
+            <CheckCircle2 size={44} className="mx-auto text-success" />
             <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
               Your enquiry is ready — press Send in WhatsApp to deliver it.
             </h2>
@@ -181,7 +192,7 @@ function Contact() {
             >
               <MessageCircle size={16} /> Send on WhatsApp
             </a>
-            <p className="mt-6 text-sm text-slate-500">
+            <p className="mt-6 text-sm text-muted">
               This form opens WhatsApp — nothing is stored on a server.
             </p>
             <button
@@ -284,7 +295,7 @@ function Contact() {
               >
                 Prepare WhatsApp Message
               </button>
-              <p className="mt-4 text-sm text-slate-500">
+              <p className="mt-4 text-sm text-muted">
                 This form opens WhatsApp — nothing is stored on a server.
               </p>
             </div>

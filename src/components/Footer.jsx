@@ -39,6 +39,8 @@ function Footer() {
               <img
                 src="/images/ar-sports-logo.jpg"
                 alt="AR Sports Islamabad"
+                width="1024"
+                height="1024"
                 className="h-20 w-auto"
               />
             </Link>
@@ -62,7 +64,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-2 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
+                    className="inline-block py-3 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -82,7 +84,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-2 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
+                    className="inline-block py-3 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -102,7 +104,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-2 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
+                    className="inline-block py-3 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -142,7 +144,7 @@ function Footer() {
                     href={directionsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 inline-block py-2 font-semibold text-heading underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
+                    className="mt-1 inline-block py-3 font-semibold text-heading underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
                   >
                     Get Directions
                   </a>
@@ -157,8 +159,8 @@ function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-borderline pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© AR Sports Islamabad. All Rights Reserved.</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-borderline pt-6 text-xs text-muted sm:flex-row">
+          <p>© 2026 AR Sports Islamabad. All Rights Reserved.</p>
           <p>Price on Request — quotations via WhatsApp</p>
         </div>
       </div>

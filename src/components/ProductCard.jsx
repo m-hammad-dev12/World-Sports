@@ -30,7 +30,7 @@ function ProductCard({ product }) {
   const hasKeyInfo = product.customizable || hasSizes
 
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden border border-borderline bg-white transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-black/10">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-borderline bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg">
       {/* Placeholder visual — clearly not a real product photo.
           Fixed 4/3 area; the icon zooms subtly on hover without distortion. */}
       <Link
@@ -38,7 +38,7 @@ function ProductCard({ product }) {
         className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden bg-brand-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         aria-label={`View details for ${product.name}`}
       >
-        <Shirt size={64} className="text-slate-400 transition-transform duration-500 ease-out group-hover:scale-110" strokeWidth={1.25} />
+        <Shirt size={64} className="text-muted transition-transform duration-500 ease-out group-hover:scale-110" strokeWidth={1.25} />
         <span className="absolute bottom-3 left-3 rounded-sm border border-borderline bg-white/90 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-heading">
           Product photo coming soon
         </span>
@@ -50,7 +50,7 @@ function ProductCard({ product }) {
       </Link>
 
       <div className="flex min-w-0 flex-1 flex-col p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted">
           {product.category}
           {product.subcategory ? ` · ${product.subcategory}` : ''}
         </p>

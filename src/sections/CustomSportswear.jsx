@@ -1,75 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import {
-  ArrowRight,
-  Layers,
-  Package,
-  PenTool,
-  Printer,
-  Shirt,
-  Tag,
-  Trophy,
-  Users,
-  Volleyball,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
-
-const SERVICES = [
-  {
-    title: 'Custom Sublimation Printing',
-    description: 'Full-colour sublimation printing on teamwear.',
-    icon: Printer,
-    link: '/customizer',
-  },
-  {
-    title: 'Custom Football Kits',
-    description: 'Match jerseys and shorts made for your club.',
-    icon: Shirt,
-    link: '/customizer',
-  },
-  {
-    title: 'Custom Cricket Kits',
-    description: 'Sublimation shirts, trousers and complete club kits.',
-    icon: Trophy,
-    link: '/customizer',
-  },
-  {
-    title: 'Basketball Uniforms',
-    description: 'Custom uniforms designed for your squad.',
-    icon: Users,
-    link: '/customizer',
-  },
-  {
-    title: 'Volleyball Uniforms',
-    description: 'Custom teamwear for your volleyball squad.',
-    icon: Volleyball,
-    link: '/customizer',
-  },
-  {
-    title: 'Team Tracksuits',
-    description: 'Matching tracksuits for the whole team.',
-    icon: Layers,
-    link: '/customizer',
-  },
-  {
-    title: 'Custom Logos',
-    description: 'Your club crest and logos on your kit.',
-    icon: PenTool,
-    link: '/customizer',
-  },
-  {
-    title: 'Sportswear Branding',
-    description: 'Names, numbers and branding on your teamwear.',
-    icon: Tag,
-    link: '/customizer',
-  },
-  {
-    title: 'Bulk Team Orders',
-    description: 'Team orders for clubs and organizations.',
-    icon: Package,
-    link: '/teamwear',
-  },
-]
+import { SERVICES } from '../data/services.js'
 
 function CustomSportswear() {
   return (

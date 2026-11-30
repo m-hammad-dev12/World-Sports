@@ -7,8 +7,10 @@ import {
   FileUp,
   Globe,
   GraduationCap,
+  Landmark,
   MessageCircle,
   School,
+  Shield,
   Target,
   Trophy,
   Users,
@@ -24,9 +26,9 @@ const AUDIENCES = [
   { icon: Users, label: 'Sports Academies' },
   { icon: School, label: 'Schools' },
   { icon: GraduationCap, label: 'Colleges' },
-  { icon: GraduationCap, label: 'Universities' },
+  { icon: Landmark, label: 'Universities' },
   { icon: Building2, label: 'Corporate Teams' },
-  { icon: Users, label: 'Sports Organizations' },
+  { icon: Shield, label: 'Sports Organizations' },
   { icon: Globe, label: 'International Buyers' },
 ]
 
@@ -91,11 +93,11 @@ function FileUpload({ label, file, onChange, onRemove, error }) {
         {label}
       </span>
       {file && preview ? (
-        <div className="flex items-start gap-3 border border-borderline bg-brand-mist p-3">
+        <div className="flex items-start gap-3 rounded-md border border-borderline bg-brand-mist p-3">
           <img src={preview} alt={`${label} preview`} className="h-16 w-16 object-cover" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-heading">{file.name}</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted">
               {(file.size / 1024).toFixed(0)} KB — image only, under 2 MB
             </p>
           </div>
@@ -103,14 +105,14 @@ function FileUpload({ label, file, onChange, onRemove, error }) {
             type="button"
             onClick={handleRemove}
             aria-label={`Remove ${label}`}
-            className="rounded-sm border border-borderline p-3.5 text-slate-500 transition-colors hover:border-primary hover:text-primary"
+            className="rounded-sm border border-borderline p-3.5 text-muted transition-colors hover:border-primary hover:text-primary"
           >
             <X size={16} />
           </button>
         </div>
       ) : (
         <label className="flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-borderline bg-white px-4 py-6 text-center transition-colors hover:border-primary">
-          <FileUp size={22} className="text-slate-500" />
+          <FileUp size={22} className="text-muted" />
           <span className="text-sm text-bodytext">
             Click to upload an image (JPG/PNG, under 2 MB)
           </span>
@@ -129,7 +131,10 @@ function FileUpload({ label, file, onChange, onRemove, error }) {
 }
 
 function Teamwear() {
-  useDocumentTitle('Teamwear & Bulk Orders | AR Sports Islamabad')
+  useDocumentTitle(
+    'Teamwear & Bulk Orders | AR Sports Islamabad',
+    'Teamwear and bulk orders from AR Sports Islamabad — custom kits for clubs, schools, academies and organisations. Request a bulk quote on WhatsApp.',
+  )
   const [form, setForm] = useState(EMPTY_FORM)
   const [errors, setErrors] = useState({})
   const [logo, setLogo] = useState(null)
@@ -192,7 +197,7 @@ function Teamwear() {
   )
 
   const inputClass = (hasError) =>
-    `w-full rounded-sm border bg-white px-3 py-3 text-base text-heading outline-none placeholder:text-slate-500 focus:border-primary ${
+    `w-full rounded-sm border bg-white px-3 py-3 text-base text-heading outline-none placeholder:text-muted focus:border-primary ${
       hasError ? 'border-brand-red' : 'border-borderline'
     }`
 
@@ -246,9 +251,9 @@ function Teamwear() {
           {AUDIENCES.map((a) => (
             <div
               key={a.label}
-              className="flex items-center gap-3 border border-borderline bg-white p-5"
+              className="flex items-center gap-3 rounded-md border border-borderline bg-white p-5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-brand text-white">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-scrim text-white">
                 <a.icon size={20} />
               </span>
               <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-heading">
@@ -270,10 +275,10 @@ function Teamwear() {
         {submitted ? (
           <div
             id="bulk-success"
-            className="mt-10 border border-brand-red bg-white p-8 text-center sm:p-12"
+            className="mt-10 rounded-md border border-success bg-white p-8 text-center sm:p-12"
             role="status"
           >
-            <CheckCircle2 size={44} className="mx-auto text-brand-red" />
+            <CheckCircle2 size={44} className="mx-auto text-success" />
             <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
               Your enquiry is ready — press Send in WhatsApp to deliver it.
             </h2>
@@ -289,7 +294,7 @@ function Teamwear() {
             >
               <MessageCircle size={16} /> Send on WhatsApp
             </a>
-            <p className="mt-6 text-sm text-slate-500">
+            <p className="mt-6 text-sm text-muted">
               This form opens WhatsApp — nothing is stored on a server.
             </p>
             {(logo || design) && (
@@ -465,7 +470,7 @@ function Teamwear() {
               >
                 Prepare WhatsApp Enquiry
               </button>
-              <p className="mt-4 text-sm text-slate-500">
+              <p className="mt-4 text-sm text-muted">
                 This form opens WhatsApp — nothing is stored on a server.
               </p>
             </div>

@@ -7,48 +7,72 @@ const CATEGORIES = [
     title: 'Football',
     link: '/shop/football',
     image: '/images/category-football.jpg',
+    width: 2352,
+    height: 1008,
+    objectPosition: '60% 50%',
     description: 'Match jerseys, kits and training wear — custom made for your club.',
   },
   {
     title: 'Cricket',
     link: '/shop/cricket',
     image: '/images/category-cricket.jpg',
+    width: 1920,
+    height: 1280,
+    objectPosition: 'center',
     description: 'Sublimation shirts, trousers and complete club kits.',
   },
   {
     title: 'Basketball',
     link: '/customizer?sport=basketball',
     image: '/images/category-basketball.jpg',
+    width: 1920,
+    height: 1280,
+    objectPosition: 'center',
     description: 'Custom uniforms designed for your squad — start in the kit designer.',
   },
   {
     title: 'Volleyball',
     link: '/customizer?sport=volleyball',
     image: '/images/category-volleyball.jpg',
+    width: 1920,
+    height: 1280,
+    objectPosition: 'center',
     description: 'Custom teamwear for your volleyball squad.',
   },
   {
     title: 'Badminton',
     link: '/shop/badminton',
     image: '/images/category-badminton.jpg',
+    width: 1920,
+    height: 1280,
+    objectPosition: 'center',
     description: 'Rackets, shuttles and court shoes.',
   },
   {
     title: 'Baseball',
     link: '/customizer?sport=baseball',
     image: '/images/category-baseball.jpg',
+    width: 2736,
+    height: 912,
+    objectPosition: 'center',
     description: 'Custom baseball teamwear — design your kit.',
   },
   {
     title: 'Tracksuits',
     link: '/custom-kits',
     image: '/images/category-tracksuits.jpg',
+    width: 1920,
+    height: 1280,
+    objectPosition: 'center',
     description: 'Matching tracksuits for the whole team.',
   },
   {
     title: 'Custom Teamwear',
     link: '/customizer',
     image: '/images/category-custom-teamwear.jpg',
+    width: 2352,
+    height: 1008,
+    objectPosition: 'center',
     description: 'Your colours, your crest, your identity.',
   },
 ]
@@ -74,6 +98,9 @@ function Categories() {
             title={category.title}
             link={category.link}
             image={category.image}
+            width={category.width}
+            height={category.height}
+            objectPosition={category.objectPosition}
             description={category.description}
           />
         ))}

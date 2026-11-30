@@ -14,18 +14,26 @@ const SPORTS = [
   'Volleyball',
   'Baseball',
   'Martial Arts',
+  'Tennis',
+  'Padel',
 ]
+
+// Sports whose custom kit is a jersey/shirt (the 2D preview above) —
+// rackets are products sold in the shop, not customised here.
+const RACKET_SPORTS = ['Tennis', 'Padel']
 
 const TEMPLATES = ['Classic', 'Modern', 'Performance', 'Striped', 'Geometric']
 
 const SIZES = ['S', 'M', 'L', 'XL', 'XXL']
 
+// Brand tokens from :root (src/index.css) — the default jersey a visitor
+// sees is brand blue/red, not black/red.
 const DEFAULT_COLORS = {
-  primary: '#111111',
+  primary: '#1675D1',
   secondary: '#FFFFFF',
-  accent: '#B51224',
-  sleeve: '#111111',
-  collar: '#B51224',
+  accent: '#E52E26',
+  sleeve: '#1675D1',
+  collar: '#E52E26',
 }
 
 const COLOR_LABELS = [
@@ -45,6 +53,20 @@ function sportFromParam(value) {
   return match || null
 }
 
+// The raw ?sport= value when it names no sport we customise — returned
+// so the page can say so out loud instead of silently falling back.
+function unknownSportParam(searchParams) {
+  const productId = searchParams.get('product')
+  const product = productId
+    ? PRODUCTS.find((p) => p.id === productId)
+    : null
+  // A valid product decides the sport, so a stray ?sport= is irrelevant.
+  if (product && sportFromParam(product.sport)) return null
+  const raw = searchParams.get('sport')
+  if (!raw) return null
+  return sportFromParam(raw) ? null : raw.trim()
+}
+
 function slugifySport(sport) {
   return (sport || '').toLowerCase().replace(/\s+/g, '-').trim()
 }
@@ -55,8 +77,11 @@ function initialDesign(searchParams) {
     ? PRODUCTS.find((p) => p.id === productId)
     : null
   const productSport = product ? sportFromParam(product.sport) : null
+  // An unknown ?sport= falls back to the first sport — but the page
+  // surfaces that with a visible notice (see unknownSportParam), so the
+  // fallback is never silent.
   const sport =
-    productSport || sportFromParam(searchParams.get('sport')) || 'Football'
+    productSport || sportFromParam(searchParams.get('sport')) || SPORTS[0]
   return {
     sport,
     template: 'Classic',
@@ -75,23 +100,29 @@ function initialDesign(searchParams) {
 function StepHeading({ number, title, hint }) {
   return (
     <div className="mb-4 flex items-start gap-3">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand font-display text-base font-semibold text-white">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-scrim font-display text-base font-semibold text-white">
         {number}
       </span>
       <div>
         <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-heading">
           {title}
         </h2>
-        {hint && <p className="mt-0.5 text-sm text-slate-500">{hint}</p>}
+        {hint && <p className="mt-0.5 text-sm text-muted">{hint}</p>}
       </div>
     </div>
   )
 }
 
 function Customizer() {
-  useDocumentTitle('Design Your Kit — Jersey Customizer | AR Sports Islamabad')
+  useDocumentTitle(
+    'Design Your Kit — Jersey Customizer | AR Sports Islamabad',
+    'Design your own custom sublimation jersey — pick your sport, colours, name and number with the AR Sports Islamabad customizer, then send it on WhatsApp for a quote.',
+  )
   const [searchParams] = useSearchParams()
   const [design, setDesign] = useState(() => initialDesign(searchParams))
+  const [unknownSport, setUnknownSport] = useState(() =>
+    unknownSportParam(searchParams),
+  )
   const [view, setView] = useState('front')
   const [downloadError, setDownloadError] = useState('')
   const [resetKey, setResetKey] = useState(0)
@@ -101,6 +132,7 @@ function Customizer() {
   // page (e.g. a "Customize this product" link from another product).
   useEffect(() => {
     setDesign(initialDesign(searchParams))
+    setUnknownSport(unknownSportParam(searchParams))
     setView('front')
   }, [searchParams])
 
@@ -110,8 +142,11 @@ function Customizer() {
 
   // A manual sport change invalidates "Based on" — the based-on product
   // belongs to a different sport, so clear it rather than show a stale one.
-  const handleSportChange = (sport) =>
+  // It also clears the unknown-sport notice: the visitor has now chosen.
+  const handleSportChange = (sport) => {
     setDesign((d) => ({ ...d, sport, basedOn: null }))
+    setUnknownSport(null)
+  }
 
   const toggleSize = (size) =>
     setDesign((d) => ({
@@ -235,6 +270,12 @@ function Customizer() {
           {/* 1 — Sport */}
           <div>
             <StepHeading number="1" title="Choose Sport" />
+            {unknownSport && (
+              <p role="alert" className="mb-3 rounded-md border border-borderline bg-brand-mist px-4 py-3 text-sm text-bodytext">
+                We don&apos;t customise &ldquo;{unknownSport}&rdquo; yet — showing{' '}
+                {design.sport} instead. Pick a sport below.
+              </p>
+            )}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {SPORTS.map((sport) => {
                 const selected = design.sport === sport
@@ -255,6 +296,13 @@ function Customizer() {
                 )
               })}
             </div>
+            {RACKET_SPORTS.includes(design.sport) && (
+              <p className="mt-3 text-sm text-muted">
+                {design.sport} kits are custom jerseys and shirts. Rackets
+                themselves are sold as products in the shop — they aren&apos;t
+                customised here.
+              </p>
+            )}
           </div>
 
           {/* 2 — Template */}
@@ -284,21 +332,21 @@ function Customizer() {
                       viewBox="0 0 48 64"
                       className="mx-auto block h-16 w-12"
                     >
-                      <rect x="4" y="6" width="40" height="54" rx="4" fill="#111111" />
+                      <rect x="4" y="6" width="40" height="54" rx="4" fill={DEFAULT_COLORS.primary} />
                       {template === 'Classic' && (
-                        <rect x="4" y="52" width="40" height="8" rx="2" fill="#FFFFFF" />
+                        <rect x="4" y="52" width="40" height="8" rx="2" fill={DEFAULT_COLORS.secondary} />
                       )}
                       {template === 'Modern' && (
-                        <polygon points="4,34 44,14 44,30 4,50" fill="#FFFFFF" />
+                        <polygon points="4,34 44,14 44,30 4,50" fill={DEFAULT_COLORS.secondary} />
                       )}
                       {template === 'Performance' && (
                         <g>
-                          <rect x="4" y="6" width="7" height="54" fill="#B51224" />
-                          <rect x="37" y="6" width="7" height="54" fill="#B51224" />
+                          <rect x="4" y="6" width="7" height="54" fill={DEFAULT_COLORS.accent} />
+                          <rect x="37" y="6" width="7" height="54" fill={DEFAULT_COLORS.accent} />
                         </g>
                       )}
                       {template === 'Striped' && (
-                        <g fill="#FFFFFF">
+                        <g fill={DEFAULT_COLORS.secondary}>
                           <rect x="14" y="6" width="5" height="54" />
                           <rect x="24" y="6" width="5" height="54" />
                           <rect x="34" y="6" width="5" height="54" />
@@ -306,8 +354,8 @@ function Customizer() {
                       )}
                       {template === 'Geometric' && (
                         <g>
-                          <polygon points="4,26 24,14 44,26 44,34 24,22 4,34" fill="#FFFFFF" />
-                          <polygon points="4,44 44,38 44,46 4,52" fill="#B51224" />
+                          <polygon points="4,26 24,14 44,26 44,34 24,22 4,34" fill={DEFAULT_COLORS.secondary} />
+                          <polygon points="4,44 44,38 44,46 4,52" fill={DEFAULT_COLORS.accent} />
                         </g>
                       )}
                     </svg>
@@ -323,7 +371,7 @@ function Customizer() {
           {/* 3 — Colours */}
           <div>
             <StepHeading number="3" title="Customize Colors" />
-            <div className="space-y-5 rounded-sm border border-borderline p-5">
+            <div className="space-y-5 rounded-md border border-borderline p-5">
               {COLOR_LABELS.map(([key, label]) => (
                 <ColorPicker
                   key={key}
@@ -373,7 +421,7 @@ function Customizer() {
                   placeholder="e.g. KHAN"
                   className="w-full rounded-sm border border-borderline bg-white px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
-                <span className="mt-1 block text-xs text-slate-500">
+                <span className="mt-1 block text-xs text-muted">
                   Max 12 characters
                 </span>
               </label>
@@ -395,7 +443,7 @@ function Customizer() {
                   }}
                   className="w-full rounded-sm border border-borderline bg-white px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
-                <span className="mt-1 block text-xs text-slate-500">
+                <span className="mt-1 block text-xs text-muted">
                   0–99
                 </span>
               </label>
@@ -475,7 +523,7 @@ function Customizer() {
           {/* 7 — Summary + send */}
           <div>
             <StepHeading number="7" title="Send Design Request" />
-            <div className="rounded-sm border border-borderline bg-brand-mist p-5">
+            <div className="rounded-md border border-borderline bg-brand-mist p-5">
               <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-heading">
                 Your Design
               </h3>
@@ -557,7 +605,7 @@ function Customizer() {
               >
                 Send Design Request on WhatsApp
               </a>
-              <p className="mt-3 text-center text-xs text-slate-500">
+              <p className="mt-3 text-center text-xs text-muted">
                 Opens WhatsApp — review and press Send. Nothing is saved to a
                 server.
               </p>
@@ -575,8 +623,14 @@ function Customizer() {
         {/* Sticky preview — first on mobile so every change is visible
             while designing; controls follow below with a jump link back. */}
         <div className="order-first lg:order-none lg:sticky lg:top-24">
-          <StepHeading number="8" title="Preview" />
-          <div className="rounded-sm border border-borderline bg-white p-4">
+          {/* The preview is a parallel panel, not an eighth step — so it
+              carries the "Preview" label with no step number. */}
+          <div className="mb-4">
+            <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-heading">
+              Preview
+            </h2>
+          </div>
+          <div className="rounded-md border border-borderline bg-white p-4">
             <div className="mb-3 flex gap-2" role="group" aria-label="Preview view">
               {['front', 'back'].map((v) => (
                 <button
@@ -619,7 +673,7 @@ function Customizer() {
                 {downloadError}
               </p>
             )}
-            <p className="mt-3 text-center text-xs text-slate-500">
+            <p className="mt-3 text-center text-xs text-muted">
               {design.sport} · {design.template} template ·{' '}
               {view === 'front' ? 'Front view' : 'Back view'}
             </p>

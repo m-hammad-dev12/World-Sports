@@ -1,39 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SectionHeading from '../components/SectionHeading.jsx'
-
-const STEPS = [
-  {
-    number: '01',
-    title: 'Share Your Requirements',
-    description: 'Tell us your sport, quantity, sizes and design preferences.',
-  },
-  {
-    number: '02',
-    title: 'Design and Quotation',
-    description: 'We discuss design specifications and quotation with you on WhatsApp.',
-  },
-  {
-    number: '03',
-    title: 'Sample Approval',
-    description: 'Sample approval where applicable.',
-  },
-  {
-    number: '04',
-    title: 'Production',
-    description: 'Custom sportswear production according to approved requirements.',
-  },
-  {
-    number: '05',
-    title: 'Quality Inspection',
-    description: 'Quality checking before dispatch.',
-  },
-  {
-    number: '06',
-    title: 'Packaging and Delivery',
-    description: 'Your completed order prepared and delivered.',
-  },
-]
+import { MANUFACTURING_STEPS } from '../data/manufacturing.js'
 
 function Manufacturing() {
   return (
@@ -53,16 +21,17 @@ function Manufacturing() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5"
+        className="relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5 xl:grid-cols-6"
       >
-        {/* Connecting line on desktop */}
+        {/* Connecting line on desktop — only at xl, where all six steps
+            sit in one row; at lg (3 columns) it would overshoot the row. */}
         <span
-          className="absolute left-0 right-0 top-6 hidden h-0.5 bg-borderline lg:block"
+          className="absolute left-0 right-0 top-6 hidden h-0.5 bg-borderline xl:block"
           aria-hidden="true"
         />
-        {STEPS.map((step) => (
+        {MANUFACTURING_STEPS.map((step) => (
           <li key={step.number} className="group relative flex gap-4 lg:flex-col lg:gap-0">
-            <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold tracking-wider text-white transition-colors duration-300 group-hover:bg-primary">
+            <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-scrim font-display text-sm font-bold tracking-wider text-white transition-colors duration-300 group-hover:bg-primary">
               {step.number}
             </span>
             <div className="lg:mt-4">

@@ -16,33 +16,50 @@ const item = {
 function Hero() {
   const [videoStatus, setVideoStatus] = useState('checking')
 
+  // m19: the mobile/desktop choice is re-run whenever the viewport
+  // crosses 640px (debounced matchMedia listener), not just once on
+  // mount — resizing afterwards no longer serves the wrong file.
   useEffect(() => {
     let cancelled = false
-    // Below `sm` the hero serves the portrait mobile rendition; desktop
-    // keeps the 16:9 file. Check whichever file this viewport will use.
-    const isMobile = window.matchMedia('(max-width: 639px)').matches
-    const url = isMobile
-      ? '/videos/hero-sports-mobile.mp4'
-      : '/videos/hero-sports.mp4'
-    fetch(url, { method: 'HEAD' })
-      .then((res) => {
-        // NOTE: under SPA fallback (Vite preview / Vercel rewrites) a missing
-        // file returns index.html with HTTP 200, so status alone is NOT proof
-        // the footage exists — only trust it when the content is a real video.
-        const type = res.headers.get('content-type') || ''
-        if (!cancelled)
-          setVideoStatus(res.ok && type.startsWith('video/') ? 'available' : 'unavailable')
-      })
-      .catch(() => {
-        if (!cancelled) setVideoStatus('unavailable')
-      })
+    let timer = null
+    const check = () => {
+      // Below `sm` the hero serves the portrait mobile rendition;
+      // desktop keeps the 16:9 file. Check whichever file this
+      // viewport will use.
+      const isMobile = window.matchMedia('(max-width: 639px)').matches
+      const url = isMobile
+        ? '/videos/hero-sports-mobile.mp4'
+        : '/videos/hero-sports.mp4'
+      fetch(url, { method: 'HEAD' })
+        .then((res) => {
+          // NOTE: under SPA fallback (Vite preview / Vercel rewrites) a
+          // missing file returns index.html with HTTP 200, so status
+          // alone is NOT proof the footage exists — only trust it when
+          // the content is a real video.
+          const type = res.headers.get('content-type') || ''
+          if (!cancelled)
+            setVideoStatus(res.ok && type.startsWith('video/') ? 'available' : 'unavailable')
+        })
+        .catch(() => {
+          if (!cancelled) setVideoStatus('unavailable')
+        })
+    }
+    check()
+    const mq = window.matchMedia('(max-width: 639px)')
+    const onChange = () => {
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(check, 200)
+    }
+    mq.addEventListener('change', onChange)
     return () => {
       cancelled = true
+      if (timer) clearTimeout(timer)
+      mq.removeEventListener('change', onChange)
     }
   }, [])
 
   return (
-    <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-brand lg:min-h-svh">
+    <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-scrim lg:min-h-svh">
       <style>{`
         @keyframes hero-kenburns {
           from { transform: scale(1); }
@@ -64,13 +81,23 @@ function Hero() {
         }
       `}</style>
 
-      {/* Poster still with slow Ken Burns zoom */}
-      <img
-        src="/videos/hero-poster.jpg"
-        alt=""
-        aria-hidden="true"
-        className="hero-kenburns absolute inset-0 h-full w-full object-cover"
-      />
+      {/* Poster still with slow Ken Burns zoom — WebP first (M10),
+          JPEG fallback. */}
+      <picture className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <source
+          type="image/webp"
+          srcSet="/videos/hero-poster-800.webp 800w, /videos/hero-poster.webp 1920w"
+          sizes="100vw"
+        />
+        <img
+          src="/videos/hero-poster.jpg"
+          alt=""
+          aria-hidden="true"
+          width="1920"
+          height="1280"
+          className="hero-kenburns absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
 
       {/* Video replaces the still only when real footage exists.
           onError is the second line of defence: if the file turns out not
@@ -102,11 +129,11 @@ function Hero() {
 
       {/* Navy overlay for readable text */}
       <div
-        className="absolute inset-0 bg-brand/60"
+        className="absolute inset-0 bg-scrim/60"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-brand/80 via-brand/20 to-brand/40"
+        className="absolute inset-0 bg-gradient-to-t from-scrim/80 via-scrim/20 to-scrim/40"
         aria-hidden="true"
       />
 
@@ -160,16 +187,18 @@ function Hero() {
 
         <motion.p
           variants={item}
-          className="mt-10 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/60 sm:text-xs"
+          className="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-white/80"
         >
           Custom Sportswear <span className="mx-1 text-brand-red">|</span> Teamwear{' '}
           <span className="mx-1 text-brand-red">|</span> Performance
         </motion.p>
       </motion.div>
 
-      {/* Honest badge — the poster is a still until footage exists */}
+      {/* Honest badge — the poster is a still until footage exists.
+          Anchored to the top (m19) so it can never collide with the
+          scroll chevron at the bottom on a 320px screen. */}
       {videoStatus === 'unavailable' && (
-        <p className="absolute bottom-5 left-4 z-10 inline-flex items-center gap-2 rounded-sm bg-black/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/85 sm:left-6 lg:left-8">
+        <p className="absolute left-4 top-5 z-10 inline-flex items-center gap-2 rounded-sm bg-black/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/85 sm:left-6 lg:left-8">
           <Clock size={13} className="text-brand-red" />
           Video footage coming soon
         </p>

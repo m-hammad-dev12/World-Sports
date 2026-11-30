@@ -61,9 +61,9 @@ function LogoUploader({ label, value, onChange }) {
   }
 
   return (
-    <div className="rounded-sm border border-borderline p-4">
+    <div className="rounded-md border border-borderline p-4">
       <p className="text-sm font-semibold text-heading">{label}</p>
-      <p className="mt-1 text-xs text-slate-500">
+      <p className="mt-1 text-xs text-muted">
         PNG or JPG, max 2 MB. The logo stays in your browser — it is not
         uploaded to a server.
       </p>

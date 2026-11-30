@@ -15,12 +15,12 @@ function OwnerCard({ name }) {
   return (
     <article className="card-service group text-center">
       {/* Monogram tile — real owner portraits do not exist; never a generated face. */}
-      <div className="mx-auto flex h-28 w-28 items-center justify-center bg-brand">
+      <div className="mx-auto flex h-28 w-28 items-center justify-center bg-scrim">
         <span className="font-display text-4xl font-bold uppercase tracking-wide text-white" aria-hidden="true">
           {initials}
         </span>
       </div>
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">
         Owner portrait coming soon
       </p>
       <h3 className="mt-2 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
@@ -32,7 +32,10 @@ function OwnerCard({ name }) {
 }
 
 function About() {
-  useDocumentTitle('About Us | AR Sports Islamabad')
+  useDocumentTitle(
+    'About Us | AR Sports Islamabad',
+    'About AR Sports Islamabad — custom sportswear and teamwear in Islamabad and Rawalpindi since 2018, run by Riaz Hussain Khan and Adnan Wahab.',
+  )
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
       <motion.div
@@ -59,12 +62,15 @@ function About() {
         transition={{ duration: 0.4, delay: 0.1 }}
         className="mt-10 max-w-3xl"
       >
-        {/* Official logo — the About page is a light surface, so the
-            white-background JPEG sits directly on white, no chip needed. */}
+        {/* Official logo — shown bare, the same treatment as the header,
+            footer and drawer: the white-background JPEG sits directly on
+            the white surface, no border or padding box. */}
         <img
           src="/images/ar-sports-logo.jpg"
           alt="AR Sports Islamabad — official logo"
-          className="mb-6 h-28 w-auto border border-borderline bg-white p-3"
+          width="1024"
+          height="1024"
+          className="mb-6 h-28 w-auto"
         />
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-heading sm:text-3xl">
           Our story
@@ -141,7 +147,7 @@ function About() {
       </div>
 
       {/* Visit the store */}
-      <div className="mt-14 border border-borderline bg-brand-mist p-6 transition-shadow duration-300 hover:shadow-lg hover:shadow-black/10 sm:p-8">
+      <div className="mt-14 rounded-md border border-borderline bg-brand-mist p-6 transition-shadow duration-300 hover:shadow-lg sm:p-8">
         <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-heading sm:text-3xl">
           Visit the store
         </h2>

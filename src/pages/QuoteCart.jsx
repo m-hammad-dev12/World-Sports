@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { MessageCircle, Minus, Plus, Trash2 } from 'lucide-react'
@@ -7,8 +8,15 @@ import { buildWhatsAppUrl, quoteCartMessage } from '../utils/whatsapp.js'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 function QuoteCart() {
-  useDocumentTitle('Request a Quote | AR Sports Islamabad')
+  useDocumentTitle(
+    'Request a Quote | AR Sports Islamabad',
+    'Request a quote from AR Sports Islamabad — review your selected products and send your quote request on WhatsApp. Price on Request.',
+  )
   const { quoteCart, updateQty, removeFromQuoteCart, clearQuoteCart } = useShop()
+  // Inline two-step clear: first tap arms the confirm, second tap clears.
+  // No native browser confirm dialog — the prompt is styled like the
+  // rest of the page.
+  const [confirmClear, setConfirmClear] = useState(false)
 
   const items = quoteCart
     .map((item) => {
@@ -45,7 +53,7 @@ function QuoteCart() {
       </motion.div>
 
       {items.length === 0 ? (
-        <div className="mt-10 border border-borderline bg-brand-mist p-8 text-center sm:p-12">
+        <div className="mt-10 rounded-md border border-borderline bg-brand-mist p-8 text-center sm:p-12">
           <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
             Your quote list is empty.
           </h2>
@@ -66,7 +74,7 @@ function QuoteCart() {
             {items.map((item) => (
               <li
                 key={`${item.id}-${item.size || 'nosize'}`}
-                className="flex flex-col gap-4 border border-borderline bg-white p-4 sm:flex-row sm:items-center"
+                className="flex flex-col gap-4 rounded-md border border-borderline bg-white p-4 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0 flex-1">
                   <Link
@@ -75,7 +83,7 @@ function QuoteCart() {
                   >
                     {item.product.name}
                   </Link>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">
                     {item.product.category}
                     {item.product.subcategory ? ` · ${item.product.subcategory}` : ''}
                   </p>
@@ -114,7 +122,7 @@ function QuoteCart() {
                     type="button"
                     onClick={() => removeFromQuoteCart(item.id, item.size)}
                     aria-label={`Remove ${item.product.name} from quote list`}
-                    className="rounded-sm border border-borderline p-3.5 text-slate-500 transition-colors hover:border-primary hover:text-primary"
+                    className="rounded-sm border border-borderline p-3.5 text-muted transition-colors hover:border-primary hover:text-primary"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -124,7 +132,7 @@ function QuoteCart() {
           </ul>
 
           {/* Summary */}
-          <aside className="h-fit border border-borderline bg-brand-mist p-6 lg:sticky lg:top-24">
+          <aside className="h-fit rounded-md border border-borderline bg-brand-mist p-6 lg:sticky lg:top-24">
             <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-heading">
               Summary
             </h2>
@@ -139,18 +147,44 @@ function QuoteCart() {
             >
               <MessageCircle size={16} /> Request Quote on WhatsApp
             </a>
-            <button
-              type="button"
-              onClick={() => {
-                if (window.confirm('Remove all items from your quote?')) {
-                  clearQuoteCart()
-                }
-              }}
-              className="mt-3 w-full rounded-sm border border-primary-dark px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:bg-primary-dark hover:text-white"
-            >
-              Clear Quote
-            </button>
-            <p className="mt-5 text-sm text-slate-500">
+            {confirmClear ? (
+              <div
+                className="mt-3 rounded-md border border-brand-red bg-white p-4"
+                role="alert"
+              >
+                <p className="text-sm font-semibold text-heading">
+                  Remove all items from your quote?
+                </p>
+                <div className="mt-3 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearQuoteCart()
+                      setConfirmClear(false)
+                    }}
+                    className="flex-1 rounded-sm bg-brand-red px-4 py-3 font-display text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-dark"
+                  >
+                    Yes, clear all
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClear(false)}
+                    className="flex-1 rounded-sm border border-borderline px-4 py-3 font-display text-xs font-semibold uppercase tracking-wider text-heading transition-colors hover:border-primary hover:text-primary"
+                  >
+                    Keep items
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmClear(true)}
+                className="mt-3 w-full rounded-sm border border-primary-dark px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:bg-primary-dark hover:text-white"
+              >
+                Clear Quote
+              </button>
+            )}
+            <p className="mt-5 text-sm text-muted">
               No payment here — quotations only, confirmed on WhatsApp.
             </p>
           </aside>

@@ -1,75 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import {
-  ArrowRight,
-  Layers,
-  Package,
-  Palette,
-  Printer,
-  Shirt,
-  Tag,
-  Trophy,
-  Users,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
+import { SERVICES } from '../data/services.js'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
-
-const SERVICES = [
-  {
-    icon: Printer,
-    title: 'Custom Sublimation Printing',
-    line: 'Your team design printed onto sportswear — share your artwork and we will quote on WhatsApp.',
-    to: '/customizer',
-  },
-  {
-    icon: Shirt,
-    title: 'Custom Football Kits',
-    line: 'Match football jerseys and shorts made for your club, with your colours and names.',
-    to: '/customizer',
-  },
-  {
-    icon: Trophy,
-    title: 'Custom Cricket Kits',
-    line: 'Cricket shirts and full club kits made for your team, in your colours.',
-    to: '/customizer',
-  },
-  {
-    icon: Users,
-    title: 'Basketball Uniforms',
-    line: 'Basketball uniforms made to order for your team — design and quote on WhatsApp.',
-    to: '/customizer',
-  },
-  {
-    icon: Layers,
-    title: 'Volleyball Uniforms',
-    line: 'Volleyball uniforms made to order for your team — design and quote on WhatsApp.',
-    to: '/customizer',
-  },
-  {
-    icon: Package,
-    title: 'Team Tracksuits',
-    line: 'Matching team tracksuits for squads travelling and training together.',
-    to: '/customizer',
-  },
-  {
-    icon: Palette,
-    title: 'Custom Logos',
-    line: 'Your club or team logo added to kits and sportswear — send your logo file with your enquiry.',
-    to: '/customizer',
-  },
-  {
-    icon: Tag,
-    title: 'Sportswear Branding',
-    line: 'Team names, player names and sponsor-style branding on your sportswear.',
-    to: '/customizer',
-  },
-  {
-    icon: Users,
-    title: 'Bulk Team Orders',
-    line: 'Matching kits for whole squads, clubs and academies — one quotation for the full order.',
-    to: '/teamwear',
-  },
-]
 
 const STEPS = [
   { n: '1', title: 'Share your requirements', text: 'Tell us your sport, quantities, sizes and design ideas on WhatsApp.' },
@@ -79,7 +13,10 @@ const STEPS = [
 ]
 
 function CustomKits() {
-  useDocumentTitle('Custom Kits | AR Sports Islamabad')
+  useDocumentTitle(
+    'Custom Kits | AR Sports Islamabad',
+    'Custom kits and teamwear from AR Sports Islamabad — sublimation jerseys, tracksuits and bulk team orders for clubs, schools and academies in Islamabad and Rawalpindi. Price on Request.',
+  )
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
       <motion.div
@@ -116,10 +53,10 @@ function CustomKits() {
               {service.title}
             </h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-bodytext">
-              {service.line}
+              {service.description}
             </p>
             <Link
-              to={service.to}
+              to={service.link}
               className="mt-5 inline-flex items-center gap-1.5 py-2 font-display text-xs font-semibold uppercase tracking-wider text-primary hover:underline"
             >
               Start your order <ArrowRight size={14} />
@@ -139,7 +76,7 @@ function CustomKits() {
           {STEPS.map((step) => (
             <li
               key={step.n}
-              className="relative border border-borderline bg-brand-mist p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10"
+              className="relative rounded-md border border-borderline bg-brand-mist p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="font-display text-4xl font-bold text-brand-red">
                 {step.n}

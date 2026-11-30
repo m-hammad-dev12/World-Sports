@@ -7,7 +7,10 @@ import ProductCard from '../components/ProductCard.jsx'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 function Wishlist() {
-  useDocumentTitle('Your Wishlist | AR Sports Islamabad')
+  useDocumentTitle(
+    'Your Wishlist | AR Sports Islamabad',
+    'Your saved products at AR Sports Islamabad — keep the gear and custom kits you like and request a quote on WhatsApp when ready.',
+  )
   const { wishlist } = useShop()
   const items = wishlist
     .map((id) => PRODUCTS.find((p) => p.id === id))
@@ -35,7 +38,7 @@ function Wishlist() {
       </motion.div>
 
       {items.length === 0 ? (
-        <div className="mt-10 border border-borderline bg-brand-mist p-8 text-center sm:p-12">
+        <div className="mt-10 rounded-md border border-borderline bg-brand-mist p-8 text-center sm:p-12">
           <Heart size={40} className="mx-auto text-brand-red" />
           <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
             Your wishlist is empty.

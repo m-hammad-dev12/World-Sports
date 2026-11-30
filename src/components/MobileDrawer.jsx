@@ -114,6 +114,8 @@ function MobileDrawer({ open, onClose }) {
                 <img
                   src="/images/ar-sports-logo.jpg"
                   alt="AR Sports Islamabad"
+                  width="1024"
+                  height="1024"
                   className="h-10 w-auto"
                 />
               </Link>

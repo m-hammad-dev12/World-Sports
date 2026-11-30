@@ -34,6 +34,7 @@ export const PRODUCTS = [
     description: 'English willow hard-ball cricket bat.',
     customizable: false,
     featured: true,
+    isBestSeller: true,
     image: null,
   },
   {
@@ -90,6 +91,7 @@ export const PRODUCTS = [
     customizable: true,
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     featured: true,
+    isBestSeller: true,
     image: null,
   },
   {
@@ -148,6 +150,7 @@ export const PRODUCTS = [
     customizable: true,
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     featured: true,
+    isBestSeller: true,
     image: null,
   },
   {
@@ -181,6 +184,7 @@ export const PRODUCTS = [
     description: 'Carbon nanotube high-tension badminton racket.',
     customizable: false,
     featured: true,
+    isBestSeller: true,
     image: null,
   },
   {

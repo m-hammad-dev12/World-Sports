@@ -18,8 +18,9 @@ const SPORT_LABELS = Object.fromEntries(
   CATEGORIES.map((c) => [c.sport, c.label]),
 )
 
+const SORT_OPTIONS = ['featured', 'newest', 'alphabetical']
+
 function Shop() {
-  useDocumentTitle('Shop Sportswear | AR Sports Islamabad')
   const { sport: sportParam } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
@@ -27,13 +28,36 @@ function Shop() {
   const q = searchParams.get('q') || ''
   const subcategoryParam = searchParams.get('subcategory') || ''
   const customizableParam = searchParams.get('customizable') || ''
-  const [sort, setSort] = useState('featured')
+  // m3: sort lives in the URL like q/subcategory/customizable, so a
+  // refresh or a shared link preserves it. 'featured' is the default
+  // and is not written to the URL.
+  const sortParam = searchParams.get('sort') || ''
+  const sort = SORT_OPTIONS.includes(sortParam) ? sortParam : 'featured'
 
   const sportKey = (sportParam || '').toLowerCase()
   const knownSport = SPORT_LABELS[sportKey]
   // Unknown sport param: show all products.
   const activeSport = knownSport ? sportKey : null
   const customOnlyLabel = CUSTOM_ONLY_SPORTS[sportKey]
+
+  // m4: the title names the sport when one is selected, so
+  // /shop/cricket and /shop/badminton are distinguishable.
+  const shopTitle = customOnlyLabel
+    ? `${customOnlyLabel} Custom Kits | AR Sports Islamabad`
+    : activeSport
+      ? `Shop ${SPORT_LABELS[activeSport]} | AR Sports Islamabad`
+      : 'Shop Sportswear | AR Sports Islamabad'
+  useDocumentTitle(
+    shopTitle,
+    // m4-adjacent: the description names the sport too, so each
+    // /shop/:sport route has its own meta description, not just its
+    // own title. All wording is from verified catalogue facts.
+    customOnlyLabel
+      ? `${customOnlyLabel} custom kits from AR Sports Islamabad — design your own team kit and request a quote on WhatsApp. Price on Request.`
+      : activeSport
+        ? `Shop ${SPORT_LABELS[activeSport]} gear from AR Sports Islamabad — equipment, apparel and custom kits. Price on Request.`
+        : 'Shop cricket, football, badminton, tennis and padel gear from AR Sports Islamabad — equipment, apparel and custom kits. Price on Request.',
+  )
 
   const categories = useMemo(() => {
     const pool = activeSport
@@ -102,9 +126,9 @@ function Shop() {
 
   const clearFilters = () => {
     setCategory('all')
-    setSort('featured')
     // Navigate (not just clear the query string) so the :sport route
     // param is cleared too — otherwise "Clear Filters" leaves the sport.
+    // The sort param is cleared with it (it lives in the URL now).
     navigate('/shop', { replace: true })
   }
 
@@ -204,20 +228,20 @@ function Shop() {
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <label className="relative block">
                 <span className="sr-only">Search products</span>
-                <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input
                   type="search"
                   value={q}
                   onChange={(e) => updateParams({ q: e.target.value })}
                   placeholder="Search products…"
-                  className="w-full rounded-sm border border-borderline py-3 pl-10 pr-12 text-base text-heading outline-none placeholder:text-slate-500 focus:border-primary"
+                  className="w-full rounded-sm border border-borderline py-3 pl-10 pr-12 text-base text-heading outline-none placeholder:text-muted focus:border-primary"
                 />
                 {q && (
                   <button
                     type="button"
                     onClick={() => updateParams({ q: '' })}
                     aria-label="Clear search"
-                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-sm p-2.5 text-slate-500 hover:text-primary"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-sm p-3 text-muted hover:text-primary"
                   >
                     <X size={16} />
                   </button>
@@ -261,7 +285,9 @@ function Shop() {
                 <span className="sr-only">Sort products</span>
                 <select
                   value={sort}
-                  onChange={(e) => setSort(e.target.value)}
+                  onChange={(e) =>
+                    updateParams({ sort: e.target.value === 'featured' ? '' : e.target.value })
+                  }
                   className="w-full rounded-sm border border-borderline bg-white px-3 py-3 text-base text-heading outline-none focus:border-primary"
                 >
                   <option value="featured">Sort: Featured</option>

@@ -52,7 +52,7 @@ function HowItWorks() {
                 <span className="icon-tile">
                   <Icon size={24} strokeWidth={1.75} />
                 </span>
-                <span className="font-display text-5xl font-bold text-slate-200 transition-colors group-hover:text-primary/25">
+                <span className="font-display text-5xl font-bold text-muted/40 transition-colors group-hover:text-primary/25">
                   {step.number}
                 </span>
               </span>

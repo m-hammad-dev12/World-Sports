@@ -3,7 +3,7 @@
 // Text is real SVG <text> so it scales cleanly.
 
 function luminance(hex) {
-  const h = (hex || '#111111').replace('#', '')
+  const h = (hex || '#1675D1').replace('#', '')
   const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
   const r = parseInt(full.slice(0, 2), 16) / 255
   const g = parseInt(full.slice(2, 4), 16) / 255
@@ -11,9 +11,11 @@ function luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-// Readable text colour for a given fill: white on dark, black on light.
-export function textOn(hex) {
-  return luminance(hex) > 0.5 ? '#111111' : '#FFFFFF'
+// Readable text colour for a given fill: white on dark, dark (the
+// text-primary token #102A43) on light. Black/white here is contrast
+// logic for arbitrary user-chosen fills, not a brand colour choice.
+function textOn(hex) {
+  return luminance(hex) > 0.5 ? '#102A43' : '#FFFFFF'
 }
 
 // Jersey silhouette: body + short sleeves + neck dip. Used both as the
@@ -22,7 +24,7 @@ const SILHOUETTE =
   'M145 42 L108 56 L58 92 L76 170 L120 152 L120 402 L280 402 L280 152 L324 170 L342 92 L292 56 L255 42 Q200 80 145 42 Z'
 
 function TemplatePanels({ template, colors }) {
-  const { primary, secondary, accent } = colors
+  const { secondary, accent } = colors
   switch (template) {
     case 'modern':
       return (
@@ -142,8 +144,8 @@ function JerseyPreview({
         strokeWidth="3"
       />
 
-      {/* Outline */}
-      <path d={SILHOUETTE} fill="none" stroke="#111111" strokeWidth="2" />
+      {/* Outline — text-primary token, not a hardcoded black */}
+      <path d={SILHOUETTE} fill="none" stroke="#102A43" strokeWidth="2" />
 
       {view === 'front' ? (
         <g fontFamily="Oswald, sans-serif" textAnchor="middle">

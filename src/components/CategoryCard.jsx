@@ -1,20 +1,41 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ImageOff } from 'lucide-react'
 
-function CategoryCard({ image, title, description, link }) {
+// WebP-first image with a JPEG fallback (M10). `image` is the JPEG path;
+// the matching `.webp` and `-800.webp` derivatives live beside it in
+// public/images. `width`/`height` are the source dimensions (CLS guard).
+// `objectPosition` is the per-image crop anchor for the portrait 3:4
+// crop on `sm`+ — the 7:3 / 3:1 sources lose most of the frame there,
+// so the anchor keeps the subject in view (chosen from the photo:
+// football's ball and players sit right of centre; baseball's pitcher
+// and the teamwear group are centred; 3:2 sources use centre).
+function CategoryCard({ image, title, description, link, width, height, objectPosition }) {
+  const webp = image.replace(/\.jpg$/, '.webp')
+  const webp800 = image.replace(/\.jpg$/, '-800.webp')
+  const position = objectPosition || 'center'
   return (
     <Link
       to={link}
-      className="group relative block overflow-hidden bg-brand-mist transition-shadow duration-300 hover:shadow-xl hover:shadow-black/20"
+      className="group relative block overflow-hidden rounded-md bg-brand-mist shadow-sm transition-shadow duration-300 hover:shadow-lg"
       aria-label={`Explore ${title}`}
     >
       {image ? (
-        <img
-          src={image}
-          alt={title}
-          loading="lazy"
-          className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[3/4]"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={`${webp800} 800w, ${webp} ${width}w`}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+          />
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            width={width}
+            height={height}
+            style={{ objectPosition: position }}
+            className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[3/4]"
+          />
+        </picture>
       ) : (
         <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 text-white/40 sm:aspect-[3/4]">
           <ImageOff size={40} strokeWidth={1.25} />

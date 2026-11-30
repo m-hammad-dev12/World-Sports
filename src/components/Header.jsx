@@ -114,9 +114,17 @@ function Header() {
   return (
     <header
       className={`sticky top-0 z-50 border-b border-borderline bg-white text-heading transition-shadow ${
-        scrolled ? 'shadow-lg shadow-black/10' : ''
+        scrolled ? 'shadow-lg' : ''
       }`}
       onMouseLeave={() => setMegaOpen(false)}
+      // Close the mega menu when keyboard focus leaves the header
+      // (m11): tabbing out of the nav/mega-menu region closes it,
+      // alongside the existing Escape / outside-click / route-change
+      // behaviour. Focus moving within the header (nav links, mega-menu
+      // links, search) keeps it open.
+      onFocusOut={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setMegaOpen(false)
+      }}
     >
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all ${
@@ -133,6 +141,8 @@ function Header() {
           <img
             src="/images/ar-sports-logo.jpg"
             alt="AR Sports Islamabad"
+            width="1024"
+            height="1024"
             className="h-10 w-auto"
           />
         </Link>
@@ -266,7 +276,7 @@ function Header() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search jerseys, bats, rackets, kits…"
                     aria-label="Search products"
-                    className="w-full bg-transparent text-base text-heading placeholder:text-slate-500 focus:outline-none"
+                    className="w-full bg-transparent text-base text-heading placeholder:text-muted focus:outline-none"
                   />
                   <button
                     type="button"
@@ -294,7 +304,7 @@ function Header() {
                               <span className="block text-sm font-medium text-heading">
                                 {product.name}
                               </span>
-                              <span className="block text-xs text-slate-500">
+                              <span className="block text-xs text-muted">
                                 {product.category}
                                 {product.subcategory ? ` · ${product.subcategory}` : ''}
                               </span>
@@ -311,7 +321,7 @@ function Header() {
                       No products match &ldquo;{query.trim()}&rdquo;.
                     </p>
                   )}
-                  <p className="mt-2 px-2 text-xs text-slate-500">
+                  <p className="mt-2 px-2 text-xs text-muted">
                     Press Enter to search the full shop for &ldquo;{query.trim()}&rdquo;.
                   </p>
                 </div>

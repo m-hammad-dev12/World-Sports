@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Check, MessageCircle, Minus, Palette, Plus, Shirt, X } from 'lucide-react'
+import { Check, MessageCircle, Minus, Palette, Plus, Shirt } from 'lucide-react'
 import { PRODUCTS } from '../data/products.js'
 import { useShop } from '../store/ShopContext.jsx'
 import { buildWhatsAppUrl, productQuoteMessage } from '../utils/whatsapp.js'
@@ -14,10 +14,11 @@ function ProductDetails() {
   const { addToQuoteCart } = useShop()
   useDocumentTitle(
     product ? `${product.name} | AR Sports Islamabad` : 'Product Not Found | AR Sports Islamabad',
+    product
+      ? `${product.name} — ${product.description} Price on Request from AR Sports Islamabad. Request a quote on WhatsApp.`
+      : 'This product could not be found in the AR Sports Islamabad catalogue. Browse the full shop instead.',
   )
 
-  const [activePhoto, setActivePhoto] = useState(0)
-  const [zoomOpen, setZoomOpen] = useState(false)
   const [sizes, setSizes] = useState([])
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
@@ -28,16 +29,6 @@ function ProductDetails() {
       if (timerRef.current) clearTimeout(timerRef.current)
     }
   }, [])
-
-  // Zoom Escape listener is only attached while the zoom modal is open.
-  useEffect(() => {
-    if (!zoomOpen) return
-    const onKey = (e) => {
-      if (e.key === 'Escape') setZoomOpen(false)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [zoomOpen])
 
   const related = useMemo(() => {
     if (!product) return []
@@ -96,40 +87,22 @@ function ProductDetails() {
         transition={{ duration: 0.4 }}
         className="grid gap-10 lg:grid-cols-2"
       >
-        {/* Gallery */}
+        {/* Gallery (M3) — a single honest placeholder while no real
+            photos exist. The fake 3-thumbnail gallery and the zoom
+            modal over an icon were removed: there is nothing
+            photographic to switch or enlarge yet. When the owner
+            supplies real photos, `product.image` (an array of photo
+            URLs) will drive this block: the first photo renders here,
+            the rest render as thumbnails that switch the active photo,
+            and the zoom modal returns showing the active photo.
+            Removing the modal also resolves m10 (no focus trap needed
+            when no modal exists). */}
         <div>
-          <button
-            type="button"
-            onClick={() => setZoomOpen(true)}
-            aria-label={`Enlarge product photo placeholder for ${product.name}`}
-            className="relative flex aspect-[4/3] w-full items-center justify-center bg-brand-mist transition-opacity hover:opacity-95"
-          >
-            <Shirt size={96} className="text-slate-400" strokeWidth={1} />
+          <div className="relative flex aspect-[4/3] w-full items-center justify-center rounded-md bg-brand-mist">
+            <Shirt size={96} className="text-muted" strokeWidth={1} />
             <span className="absolute bottom-4 left-4 rounded-sm border border-borderline bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-heading">
-              Product photo coming soon — Photo {activePhoto + 1} of 3
+              Product photo coming soon
             </span>
-            <span className="absolute right-4 top-4 rounded-sm border border-borderline bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-heading">
-              Click to enlarge
-            </span>
-          </button>
-          <div className="mt-3 grid grid-cols-3 gap-3" role="group" aria-label="Product photos">
-            {[0, 1, 2].map((i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setActivePhoto(i)}
-                aria-pressed={activePhoto === i}
-                aria-label={`Photo ${i + 1} — coming soon`}
-                className={`flex aspect-[4/3] flex-col items-center justify-center gap-1 border bg-brand-mist text-bodytext transition-colors ${
-                  activePhoto === i ? 'border-primary ring-2 ring-primary' : 'border-borderline hover:border-primary-dark'
-                }`}
-              >
-                <Shirt size={28} className="text-slate-400" strokeWidth={1.25} />
-                <span className="px-1 text-center text-xs font-semibold uppercase tracking-wider">
-                  Photo {i + 1} — coming soon
-                </span>
-              </button>
-            ))}
           </div>
         </div>
 
@@ -213,7 +186,7 @@ function ProductDetails() {
                   </label>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-muted">
                 Sizes are your requested sizes for the quotation — not a stock claim.
               </p>
             </fieldset>
@@ -299,42 +272,6 @@ function ProductDetails() {
           </div>
         </div>
       </motion.div>
-
-      {/* Zoom modal */}
-      {zoomOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Enlarged view of ${product.name}`}
-          onClick={() => setZoomOpen(false)}
-        >
-          <div
-            className="w-full max-w-2xl border border-borderline bg-white p-6 text-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-heading">
-                {product.name}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setZoomOpen(false)}
-                aria-label="Close enlarged view"
-                className="rounded-sm border border-borderline p-3.5 text-heading transition-colors hover:border-primary hover:text-primary"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className="mt-6 flex aspect-[4/3] items-center justify-center bg-brand-mist">
-              <Shirt size={140} className="text-slate-400" strokeWidth={1} />
-            </div>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-bodytext">
-              Product photo coming soon — Photo {activePhoto + 1} of 3
-            </p>
-          </div>
-        </div>
-      )}
 
       {/* Related products */}
       <div className="mt-16">

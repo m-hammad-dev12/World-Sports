@@ -23,7 +23,7 @@ function MegaMenu() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-1 text-sm text-bodytext transition-colors hover:text-heading"
+                    className="inline-block py-3 text-sm text-bodytext transition-colors hover:text-heading"
                   >
                     {link.label}
                   </Link>
@@ -66,14 +66,14 @@ function MegaMenu() {
             <Link
               key={link.to}
               to={link.to}
-              className="inline-block py-1 text-sm text-bodytext transition-colors hover:text-heading"
+              className="inline-block py-3 text-sm text-bodytext transition-colors hover:text-heading"
             >
               {link.label}
             </Link>
           ))}
           <Link
             to="/shop"
-            className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-heading transition-colors hover:text-primary"
+            className="inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-heading transition-colors hover:text-primary"
           >
             Shop All Products
             <ArrowRight size={15} />

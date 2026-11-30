@@ -51,14 +51,6 @@ export function ShopProvider({ children }) {
     save(QUOTE_CART_KEY, quoteCart)
   }, [quoteCart])
 
-  function addToWishlist(id) {
-    setWishlist((prev) => (prev.includes(id) ? prev : [...prev, id]))
-  }
-
-  function removeFromWishlist(id) {
-    setWishlist((prev) => prev.filter((item) => item !== id))
-  }
-
   function toggleWishlist(id) {
     setWishlist((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
@@ -103,8 +95,6 @@ export function ShopProvider({ children }) {
   const value = {
     wishlist,
     quoteCart,
-    addToWishlist,
-    removeFromWishlist,
     toggleWishlist,
     addToQuoteCart,
     removeFromQuoteCart,

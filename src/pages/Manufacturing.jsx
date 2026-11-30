@@ -1,61 +1,16 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import {
-  ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
-  Factory,
-  MessageCircle,
-  PackageCheck,
-  PenTool,
-} from 'lucide-react'
+import { ArrowRight, MessageCircle } from 'lucide-react'
 import { BUSINESS } from '../data/business.js'
+import { MANUFACTURING_STEPS } from '../data/manufacturing.js'
 import { buildWhatsAppUrl } from '../utils/whatsapp.js'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
-// Step descriptions restate the step itself only — no invented factory
-// capabilities, certifications, capacity or turnaround claims.
-const STEPS = [
-  {
-    n: '01',
-    icon: MessageCircle,
-    title: 'Share Your Requirements',
-    text: 'Tell us what your team needs — sport, quantities, sizes and design ideas — on WhatsApp or at the store.',
-  },
-  {
-    n: '02',
-    icon: PenTool,
-    title: 'Design and Quotation',
-    text: 'We prepare your design and a quotation, and share both with you on WhatsApp for your review.',
-  },
-  {
-    n: '03',
-    icon: CheckCircle2,
-    title: 'Sample Approval',
-    text: 'Where a sample applies, you approve it before production goes ahead.',
-  },
-  {
-    n: '04',
-    icon: Factory,
-    title: 'Production',
-    text: 'Your kits are produced as per the approved design and the agreed order.',
-  },
-  {
-    n: '05',
-    icon: ClipboardCheck,
-    title: 'Quality Inspection',
-    text: 'Each order is checked before it is packed, so what you receive matches what was approved.',
-  },
-  {
-    n: '06',
-    icon: PackageCheck,
-    title: 'Packaging and Delivery',
-    text: 'Your order is packed and delivered as agreed on WhatsApp.',
-  },
-]
-
 function Manufacturing() {
-  useDocumentTitle('Manufacturing — From Design to Delivery | AR Sports Islamabad')
+  useDocumentTitle(
+    'Manufacturing — From Design to Delivery | AR Sports Islamabad',
+    'See how AR Sports Islamabad turns your design into a finished custom kit — design, sublimation printing, stitching and delivery. Custom sportswear since 2018.',
+  )
   const whatsappUrl = buildWhatsAppUrl(
     'Hi AR Sports Islamabad! I would like to know more about how custom orders are made. Please share details.',
   )
@@ -81,9 +36,9 @@ function Manufacturing() {
 
       {/* Vertical timeline */}
       <ol className="relative ml-5 mt-12 space-y-8 border-l-2 border-borderline pl-8 sm:pl-12">
-        {STEPS.map((step, i) => (
+        {MANUFACTURING_STEPS.map((step, i) => (
           <motion.li
-            key={step.n}
+            key={step.number}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
@@ -91,19 +46,19 @@ function Manufacturing() {
             className="relative"
           >
             <span
-              className="absolute -left-8 top-0 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-brand text-white sm:-left-12"
+              className="absolute -left-8 top-0 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-scrim text-white sm:-left-12"
               aria-hidden="true"
             >
               <step.icon size={18} />
             </span>
-            <div className="border border-borderline bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10">
+            <div className="rounded-md border border-borderline bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <p className="font-display text-sm font-bold tracking-[0.25em] text-brand-red">
-                Step {step.n}
+                Step {step.number}
               </p>
               <h2 className="mt-1 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
                 {step.title}
               </h2>
-              <p className="mt-2 max-w-2xl leading-relaxed text-bodytext">{step.text}</p>
+              <p className="mt-2 max-w-2xl leading-relaxed text-bodytext">{step.description}</p>
             </div>
           </motion.li>
         ))}

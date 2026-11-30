@@ -169,6 +169,14 @@ supports them):
   `index.html` now reference the live domain
   `https://world-sports-islamabad.vercel.app/`. No further change needed
   unless the live domain itself changes.
+- **OG image (2026-11-30, master redesign):** `public/images/og-image.jpg`
+  is a 1200×630 JPEG (verified by PIL), wired to `og:image` /
+  `twitter:image` with `og:image:width/height` — no longer the 3:2
+  hero poster.
+- **Sitemap (2026-11-30, final QA):** 35 URLs — 13 content routes +
+  22 product URLs, all with `lastmod 2026-11-30`. `/wishlist` and
+  `/quote-cart` were deliberately removed: they are user-state pages,
+  not content pages. Do not re-add them.
 
 ## 11. Image audit (2026-11-30, light theme) — photos still needed for cards without images
 

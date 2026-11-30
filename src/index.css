@@ -43,11 +43,10 @@
   --radius: 14px;
   --transition: all 0.3s ease;
 
-  /* Kept from the previous phase — still used by .cta-banner below
-     and by the App shell top bar (style={{ background:
-     'var(--brand-gradient)' }} in App.jsx). */
-  --primary-gradient: linear-gradient(135deg, #1675D1, #082B55);
-  --brand-gradient: linear-gradient(135deg, #1675D1, #22A653, #F5B51B, #E52E26);
+  /* Gradients are built ONLY from the user's :root variables —
+     primary blue #1675D1 → primary-dark #0B4F91. There is no navy
+     hex and no rainbow gradient anywhere in the identity system. */
+  --primary-gradient: linear-gradient(135deg, var(--primary), var(--primary-dark));
 
   /* --- RGB triplet mirrors (for Tailwind <alpha-value> support) ---
      The hex values above are the source of truth; these are exact
@@ -65,44 +64,67 @@
   --color-text-secondary: 100 116 139; /* #64748B */
   --color-text-muted: 148 163 184; /* #94A3B8 */
   --color-border: 226 232 240; /* #E2E8F0 */
+  /* Image scrim ONLY — #071D38, the single navy value left in the
+     system. Used exclusively over photography/video (the hero
+     overlay); never a theme surface, button, card or text colour.
+     Tailwind token: `scrim` (tailwind.config.js). */
+  --color-scrim: 7 29 56; /* #071D38 */
 }
 
 /* Shared presentation classes — single source of truth for the repeated
    buttons, red underline bar, service cards, icon tiles and CTA banners.
-   Radius scale: cards use rounded-md (14px), buttons rounded-sm (8px).
-   Hover lift on cards: -translate-y-1 + shadow-lg. Primary buttons are
-   blue (bg-primary) with a darker blue hover (bg-primary-hover);
-   .btn-dark is dark blue (bg-primary-dark) with a blue hover.
-   .red-rule stays red. */
+   Radius rule (M11): every card/banner uses the token radius 14px via
+   var(--radius); buttons deliberately stay rounded-sm (8px) — they are
+   not cards. Shadows come from the tokens: resting var(--shadow),
+   hover var(--shadow-hover); motion from var(--transition). No ad-hoc
+   shadow-xl / shadow-black utilities anywhere in these classes.
+   Primary buttons are blue (bg-primary) with a darker blue hover
+   (bg-primary-hover); .btn-dark is dark blue (bg-primary-dark) with a
+   blue hover. .red-rule stays red. */
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-sm bg-primary px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover;
+    @apply inline-flex items-center justify-center rounded-sm bg-primary px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white hover:bg-primary-hover;
+    transition: var(--transition);
   }
   .btn-dark {
-    @apply inline-flex items-center justify-center rounded-sm bg-primary-dark px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary;
+    @apply inline-flex items-center justify-center rounded-sm bg-primary-dark px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white hover:bg-primary;
+    transition: var(--transition);
   }
   .btn-outline-light {
-    @apply inline-flex items-center justify-center rounded-sm border border-white px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand;
+    @apply inline-flex items-center justify-center rounded-sm border border-white px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-primary-dark;
+    transition: var(--transition);
   }
   .btn-outline-dark {
-    @apply inline-flex items-center justify-center rounded-sm border border-primary-dark px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-primary-dark transition-colors hover:bg-primary-dark hover:text-white;
+    @apply inline-flex items-center justify-center rounded-sm border border-primary-dark px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-primary-dark hover:bg-primary-dark hover:text-white;
+    transition: var(--transition);
   }
   /* Primary CTA on a dark banner — inverts to white on hover instead of darkening. */
   .btn-primary-inverse {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-primary-dark;
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-primary-dark;
+    transition: var(--transition);
   }
   .red-rule {
     @apply block h-0.5 w-12 bg-brand-red;
   }
   .card-service {
-    @apply flex flex-col rounded-md border border-borderline bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg;
+    @apply flex flex-col border border-borderline bg-white p-6 hover:-translate-y-1 hover:border-primary;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .card-service:hover {
+    box-shadow: var(--shadow-hover);
   }
   .icon-tile {
-    @apply flex h-12 w-12 items-center justify-center bg-primary text-white transition-colors group-hover:bg-primary-dark;
+    @apply flex h-12 w-12 items-center justify-center bg-primary text-white group-hover:bg-primary-dark;
+    border-radius: var(--radius);
+    transition: var(--transition);
   }
   .cta-banner {
     @apply mt-16 px-6 py-12 text-center text-white sm:px-12;
     background: var(--primary-gradient);
+    border-radius: var(--radius);
+    transition: var(--transition);
   }
 }
 

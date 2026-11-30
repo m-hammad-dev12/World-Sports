@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function NotFound() {
-  useDocumentTitle('Page Not Found | AR Sports Islamabad')
+  useDocumentTitle(
+    'Page Not Found | AR Sports Islamabad',
+    'Page not found — AR Sports Islamabad. The page you are looking for does not exist. Browse the shop or design a custom kit instead.',
+  )
   return (
     <section className="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:px-8">
       <p className="text-sm font-bold uppercase tracking-[0.3em] text-brand-red">

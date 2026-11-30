@@ -5,7 +5,7 @@ import ProductCard from '../components/ProductCard.jsx'
 import { PRODUCTS } from '../data/products.js'
 
 function FeaturedProducts() {
-  const featured = PRODUCTS.filter((product) => product.featured).slice(0, 8)
+  const featured = PRODUCTS.filter((product) => product.featured)
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
