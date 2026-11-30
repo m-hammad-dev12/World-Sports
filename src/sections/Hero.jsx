@@ -100,13 +100,13 @@ function Hero() {
         </video>
       )}
 
-      {/* Dark overlay for readable text */}
+      {/* Navy overlay for readable text */}
       <div
-        className="absolute inset-0 bg-black/60"
+        className="absolute inset-0 bg-brand/60"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40"
+        className="absolute inset-0 bg-gradient-to-t from-brand/80 via-brand/20 to-brand/40"
         aria-hidden="true"
       />
 
@@ -146,7 +146,7 @@ function Hero() {
         >
           <Link
             to="/shop"
-            className="btn-red"
+            className="btn-primary"
           >
             Explore Collection
           </Link>

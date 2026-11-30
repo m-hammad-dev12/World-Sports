@@ -79,10 +79,10 @@ function StepHeading({ number, title, hint }) {
         {number}
       </span>
       <div>
-        <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-brand">
+        <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-heading">
           {title}
         </h2>
-        {hint && <p className="mt-0.5 text-sm text-neutral-500">{hint}</p>}
+        {hint && <p className="mt-0.5 text-sm text-slate-500">{hint}</p>}
       </div>
     </div>
   )
@@ -220,10 +220,10 @@ function Customizer() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
-      <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+      <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
         Design Your Kit
       </h1>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+      <p className="mt-3 max-w-2xl text-base leading-relaxed text-bodytext">
         Pick a sport and template, choose your colours, add names and numbers,
         then send the finished design straight to AR Sports Islamabad on
         WhatsApp for a quote. Price on request — confirmed on WhatsApp.
@@ -246,8 +246,8 @@ function Customizer() {
                     onClick={() => handleSportChange(sport)}
                     className={`rounded-sm border-2 px-4 py-3 font-display text-base font-semibold uppercase tracking-wide transition ${
                       selected
-                        ? 'border-brand-red bg-brand-red text-white'
-                        : 'border-neutral-200 bg-white text-brand hover:border-brand'
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-borderline bg-white text-heading hover:border-brand'
                     }`}
                   >
                     {sport}
@@ -275,8 +275,8 @@ function Customizer() {
                     onClick={() => update({ template })}
                     className={`rounded-sm border-2 px-3 py-3 text-center transition ${
                       selected
-                        ? 'border-brand-red bg-brand-red/5'
-                        : 'border-neutral-200 bg-white hover:border-brand'
+                        ? 'border-primary bg-primary/5'
+                        : 'border-borderline bg-white hover:border-brand'
                     }`}
                   >
                     <svg
@@ -311,7 +311,7 @@ function Customizer() {
                         </g>
                       )}
                     </svg>
-                    <span className="mt-2 block font-display text-sm font-semibold uppercase tracking-wide text-brand">
+                    <span className="mt-2 block font-display text-sm font-semibold uppercase tracking-wide text-heading">
                       {template}
                     </span>
                   </button>
@@ -323,7 +323,7 @@ function Customizer() {
           {/* 3 — Colours */}
           <div>
             <StepHeading number="3" title="Customize Colors" />
-            <div className="space-y-5 rounded-sm border border-neutral-200 p-5">
+            <div className="space-y-5 rounded-sm border border-borderline p-5">
               {COLOR_LABELS.map(([key, label]) => (
                 <ColorPicker
                   key={key}
@@ -335,7 +335,7 @@ function Customizer() {
               <button
                 type="button"
                 onClick={resetColors}
-                className="rounded-full border border-neutral-300 px-4 py-3 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
+                className="rounded-full border border-borderline px-4 py-3 text-sm font-semibold text-heading hover:border-primary hover:text-primary"
               >
                 Reset Colors
               </button>
@@ -347,7 +347,7 @@ function Customizer() {
             <StepHeading number="4" title="Player Information" />
             <div className="grid gap-4 sm:grid-cols-3">
               <label className="block">
-                <span className="mb-1 block text-sm font-semibold text-brand">
+                <span className="mb-1 block text-sm font-semibold text-heading">
                   Team Name
                 </span>
                 <input
@@ -358,11 +358,11 @@ function Customizer() {
                     update({ teamName: e.target.value.slice(0, 16) })
                   }
                   placeholder="AR SPORTS"
-                  className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-semibold text-brand">
+                <span className="mb-1 block text-sm font-semibold text-heading">
                   Player Name
                 </span>
                 <input
@@ -371,14 +371,14 @@ function Customizer() {
                   maxLength={12}
                   onChange={(e) => update({ playerName: e.target.value })}
                   placeholder="e.g. KHAN"
-                  className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
-                <span className="mt-1 block text-xs text-neutral-500">
+                <span className="mt-1 block text-xs text-slate-500">
                   Max 12 characters
                 </span>
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-semibold text-brand">
+                <span className="mb-1 block text-sm font-semibold text-heading">
                   Player Number
                 </span>
                 <input
@@ -393,9 +393,9 @@ function Customizer() {
                     const n = Math.max(0, Math.min(99, Number(raw)))
                     update({ playerNumber: Number.isNaN(n) ? '' : n })
                   }}
-                  className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
-                <span className="mt-1 block text-xs text-neutral-500">
+                <span className="mt-1 block text-xs text-slate-500">
                   0–99
                 </span>
               </label>
@@ -443,8 +443,8 @@ function Customizer() {
                     onClick={() => toggleSize(size)}
                     className={`h-12 w-12 rounded-sm border-2 font-display text-lg font-semibold transition ${
                       selected
-                        ? 'border-brand-red bg-brand-red text-white'
-                        : 'border-neutral-300 bg-white text-brand hover:border-brand'
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-borderline bg-white text-heading hover:border-brand'
                     }`}
                   >
                     {size}
@@ -453,7 +453,7 @@ function Customizer() {
               })}
             </div>
             <label className="mt-4 block max-w-[160px]">
-              <span className="mb-1 block text-sm font-semibold text-brand">
+              <span className="mb-1 block text-sm font-semibold text-heading">
                 Quantity
               </span>
               <input
@@ -467,7 +467,7 @@ function Customizer() {
                     quantity: Math.max(1, Math.min(999, Number(e.target.value) || 1)),
                   })
                 }
-                className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
+                className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
               />
             </label>
           </div>
@@ -475,37 +475,37 @@ function Customizer() {
           {/* 7 — Summary + send */}
           <div>
             <StepHeading number="7" title="Send Design Request" />
-            <div className="rounded-sm border border-neutral-200 bg-neutral-50 p-5">
-              <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-brand">
+            <div className="rounded-sm border border-borderline bg-brand-mist p-5">
+              <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-heading">
                 Your Design
               </h3>
               {design.basedOn && (
-                <p className="mt-2 text-sm text-neutral-600">
+                <p className="mt-2 text-sm text-bodytext">
                   Based on:{' '}
-                  <span className="font-semibold text-brand">
+                  <span className="font-semibold text-heading">
                     {design.basedOn}
                   </span>
                 </p>
               )}
               <dl className="mt-3 space-y-2 text-sm">
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Sport</dt>
-                  <dd className="text-neutral-700">{design.sport}</dd>
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Sport</dt>
+                  <dd className="text-bodytext">{design.sport}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Template</dt>
-                  <dd className="text-neutral-700">{design.template}</dd>
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Template</dt>
+                  <dd className="text-bodytext">{design.template}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Colours</dt>
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Colours</dt>
                   <dd className="flex flex-wrap gap-2">
                     {COLOR_LABELS.map(([key, label]) => (
                       <span
                         key={key}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-2 py-0.5 font-mono text-xs"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-borderline bg-white px-2 py-0.5 font-mono text-xs"
                       >
                         <span
-                          className="h-3.5 w-3.5 rounded-full border border-neutral-300"
+                          className="h-3.5 w-3.5 rounded-full border border-borderline"
                           style={{ backgroundColor: design.colors[key] }}
                         />
                         {label} {design.colors[key].toUpperCase()}
@@ -514,32 +514,32 @@ function Customizer() {
                   </dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Team</dt>
-                  <dd className="text-neutral-700">
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Team</dt>
+                  <dd className="text-bodytext">
                     {design.teamName || '—'}
                   </dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Player</dt>
-                  <dd className="text-neutral-700">
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Player</dt>
+                  <dd className="text-bodytext">
                     {design.playerName || '—'}
                     {design.playerNumber !== '' &&
                       ` · #${design.playerNumber}`}
                   </dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Sizes</dt>
-                  <dd className="text-neutral-700">
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Sizes</dt>
+                  <dd className="text-bodytext">
                     {design.sizes.length ? design.sizes.join(', ') : 'Not selected'}
                   </dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Quantity</dt>
-                  <dd className="text-neutral-700">{design.quantity}</dd>
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Quantity</dt>
+                  <dd className="text-bodytext">{design.quantity}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Logos</dt>
-                  <dd className="text-neutral-700">
+                  <dt className="font-semibold text-heading sm:w-28 sm:shrink-0">Logos</dt>
+                  <dd className="text-bodytext">
                     {[
                       design.teamLogoUrl ? 'Team logo' : null,
                       design.sponsorLogoUrl ? 'Sponsor logo' : null,
@@ -553,18 +553,18 @@ function Customizer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-red mt-5 w-full px-6 py-4 text-lg"
+                className="btn-primary mt-5 w-full px-6 py-4 text-lg"
               >
                 Send Design Request on WhatsApp
               </a>
-              <p className="mt-3 text-center text-xs text-neutral-500">
+              <p className="mt-3 text-center text-xs text-slate-500">
                 Opens WhatsApp — review and press Send. Nothing is saved to a
                 server.
               </p>
               <button
                 type="button"
                 onClick={startOver}
-                className="mt-3 w-full rounded-sm border border-neutral-300 px-4 py-3 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
+                className="mt-3 w-full rounded-sm border border-borderline px-4 py-3 text-sm font-semibold text-heading hover:border-primary hover:text-primary"
               >
                 Start Over
               </button>
@@ -576,7 +576,7 @@ function Customizer() {
             while designing; controls follow below with a jump link back. */}
         <div className="order-first lg:order-none lg:sticky lg:top-24">
           <StepHeading number="8" title="Preview" />
-          <div className="rounded-sm border border-neutral-200 bg-white p-4">
+          <div className="rounded-sm border border-borderline bg-white p-4">
             <div className="mb-3 flex gap-2" role="group" aria-label="Preview view">
               {['front', 'back'].map((v) => (
                 <button
@@ -586,15 +586,15 @@ function Customizer() {
                   onClick={() => setView(v)}
                   className={`flex-1 rounded-sm border-2 px-4 py-2.5 font-display text-base font-semibold uppercase tracking-wide transition ${
                     view === v
-                      ? 'border-brand-red bg-brand-red text-white'
-                      : 'border-neutral-200 bg-white text-brand hover:border-brand'
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-borderline bg-white text-heading hover:border-brand'
                   }`}
                 >
                   {v === 'front' ? 'Front' : 'Back'}
                 </button>
               ))}
             </div>
-            <div ref={previewRef} className="flex justify-center bg-neutral-50 py-2">
+            <div ref={previewRef} className="flex justify-center bg-brand-mist py-2">
               <JerseyPreview
                 sport={design.sport}
                 template={design.template}
@@ -610,7 +610,7 @@ function Customizer() {
             <button
               type="button"
               onClick={downloadPreview}
-              className="btn-black mt-4 w-full px-4 py-3"
+              className="btn-dark mt-4 w-full px-4 py-3"
             >
               Download Preview (PNG)
             </button>
@@ -619,13 +619,13 @@ function Customizer() {
                 {downloadError}
               </p>
             )}
-            <p className="mt-3 text-center text-xs text-neutral-500">
+            <p className="mt-3 text-center text-xs text-slate-500">
               {design.sport} · {design.template} template ·{' '}
               {view === 'front' ? 'Front view' : 'Back view'}
             </p>
             <a
               href="#customizer-steps"
-              className="mt-3 block text-center text-sm font-semibold text-brand-red hover:underline lg:hidden"
+              className="mt-3 block text-center text-sm font-semibold text-primary hover:underline lg:hidden"
             >
               Jump to the design steps ↓
             </a>

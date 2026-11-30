@@ -8,17 +8,17 @@ export default function NotFound() {
       <p className="text-sm font-bold uppercase tracking-[0.3em] text-brand-red">
         404 — Page not found
       </p>
-      <h1 className="mt-4 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+      <h1 className="mt-4 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
         This page doesn&apos;t exist
       </h1>
-      <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-neutral-600">
+      <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-bodytext">
         The page you&apos;re looking for isn&apos;t part of the AR Sports website.
         Browse the collection, or design a custom kit instead.
       </p>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Link
           to="/"
-          className="btn-red px-7 py-3"
+          className="btn-primary px-7 py-3"
         >
           Back to Home
         </Link>

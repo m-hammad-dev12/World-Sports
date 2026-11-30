@@ -52,17 +52,17 @@ function HowItWorks() {
                 <span className="icon-tile">
                   <Icon size={24} strokeWidth={1.75} />
                 </span>
-                <span className="font-display text-5xl font-bold text-neutral-200 transition-colors group-hover:text-brand-red/25">
+                <span className="font-display text-5xl font-bold text-slate-200 transition-colors group-hover:text-primary/25">
                   {step.number}
                 </span>
               </span>
-              <h3 className="mt-5 font-display text-xl font-semibold uppercase tracking-wide text-brand">
+              <h3 className="mt-5 font-display text-xl font-semibold uppercase tracking-wide text-heading">
                 {step.title}
               </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-bodytext">
                 {step.description}
               </p>
-              <span className="mt-5 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-brand-red">
+              <span className="mt-5 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-primary">
                 Start designing
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </span>

@@ -127,10 +127,10 @@ function Shop() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
           Catalogue
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
           {heading}
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-bodytext">
           Browse the AR Sports catalogue. Every product is Price on Request — ask on WhatsApp for a quotation.
         </p>
         <span className="mt-4 red-rule" aria-hidden="true" />
@@ -142,24 +142,24 @@ function Shop() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="mt-10 border border-neutral-200 bg-neutral-50 p-8 text-center sm:p-12"
+          className="mt-10 border border-borderline bg-brand-mist p-8 text-center sm:p-12"
         >
-          <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand">
+          <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-heading">
             {customOnlyLabel} isn&rsquo;t in the off-the-shelf catalogue — it&rsquo;s
             available as a custom kit.
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-neutral-600">
+          <p className="mx-auto mt-3 max-w-xl text-bodytext">
             {customOnlyLabel} uniforms and kits are made to order for your team.
             Share your requirements and we will quote on WhatsApp.
           </p>
           <Link
             to={`/customizer?sport=${sportKey}`}
-            className="btn-red mt-6 px-6 py-3"
+            className="btn-primary mt-6 px-6 py-3"
           >
             Design a custom {customOnlyLabel.toLowerCase()} kit
           </Link>
           <p className="mt-4">
-            <Link to="/shop" className="text-sm font-semibold text-brand-red hover:underline">
+            <Link to="/shop" className="text-sm font-semibold text-primary hover:underline">
               Browse all products
             </Link>
           </p>
@@ -180,7 +180,7 @@ function Shop() {
                 className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   !activeSport
                     ? 'border-brand bg-brand text-white'
-                    : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
+                    : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                 }`}
               >
                 All
@@ -192,7 +192,7 @@ function Shop() {
                   className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                     activeSport === c.sport
                       ? 'border-brand bg-brand text-white'
-                      : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
+                      : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                   }`}
                 >
                   {c.label}
@@ -204,20 +204,20 @@ function Shop() {
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <label className="relative block">
                 <span className="sr-only">Search products</span>
-                <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+                <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input
                   type="search"
                   value={q}
                   onChange={(e) => updateParams({ q: e.target.value })}
                   placeholder="Search products…"
-                  className="w-full rounded-sm border border-neutral-300 py-3 pl-10 pr-12 text-base text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red"
+                  className="w-full rounded-sm border border-borderline py-3 pl-10 pr-12 text-base text-heading outline-none placeholder:text-slate-500 focus:border-primary"
                 />
                 {q && (
                   <button
                     type="button"
                     onClick={() => updateParams({ q: '' })}
                     aria-label="Clear search"
-                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-sm p-2.5 text-neutral-400 hover:text-brand-red"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-sm p-2.5 text-slate-500 hover:text-primary"
                   >
                     <X size={16} />
                   </button>
@@ -234,7 +234,7 @@ function Shop() {
                     // invalid — clear it so the list can't zero out.
                     updateParams({ subcategory: '' })
                   }}
-                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-3 text-base text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-borderline bg-white px-3 py-3 text-base text-heading outline-none focus:border-primary"
                 >
                   <option value="all">All categories</option>
                   {categories.map((c) => (
@@ -248,7 +248,7 @@ function Shop() {
                 <select
                   value={effectiveSubcategory}
                   onChange={(e) => updateParams({ subcategory: e.target.value })}
-                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-3 text-base text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-borderline bg-white px-3 py-3 text-base text-heading outline-none focus:border-primary"
                 >
                   <option value="">All subcategories</option>
                   {subcategories.map((s) => (
@@ -262,7 +262,7 @@ function Shop() {
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-3 text-base text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-borderline bg-white px-3 py-3 text-base text-heading outline-none focus:border-primary"
                 >
                   <option value="featured">Sort: Featured</option>
                   <option value="newest">Sort: Newest</option>
@@ -280,7 +280,7 @@ function Shop() {
                 className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   typeFilter === 'all'
                     ? 'border-brand bg-brand text-white'
-                    : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
+                    : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                 }`}
               >
                 All products
@@ -292,7 +292,7 @@ function Shop() {
                 className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   typeFilter === 'customizable'
                     ? 'border-brand bg-brand text-white'
-                    : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
+                    : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                 }`}
               >
                 Customizable only
@@ -301,7 +301,7 @@ function Shop() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="ml-1 px-2 py-3 text-sm font-semibold text-brand-red hover:underline"
+                  className="ml-1 px-2 py-3 text-sm font-semibold text-primary hover:underline"
                 >
                   Clear Filters
                 </button>
@@ -310,31 +310,31 @@ function Shop() {
           </motion.div>
 
           {/* Result count */}
-          <p className="mt-8 text-sm text-neutral-600" aria-live="polite">
+          <p className="mt-8 text-sm text-bodytext" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? 'product' : 'products'}
             {q ? ` matching “${q}”` : ''}
           </p>
 
           {/* Grid / empty state */}
           {filtered.length === 0 ? (
-            <div className="mt-6 border border-neutral-200 bg-neutral-50 p-8 text-center sm:p-12">
-              <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand">
+            <div className="mt-6 border border-borderline bg-brand-mist p-8 text-center sm:p-12">
+              <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-heading">
                 No products match your filters.
               </h2>
-              <p className="mx-auto mt-3 max-w-xl text-neutral-600">
+              <p className="mx-auto mt-3 max-w-xl text-bodytext">
                 Try a different search term or clear the filters to see the full catalogue.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="rounded-sm bg-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red"
+                  className="rounded-sm bg-primary px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
                 >
                   Clear Filters
                 </button>
                 <Link
                   to="/customizer"
-                  className="font-display text-sm font-semibold uppercase tracking-wider text-brand-red hover:underline"
+                  className="font-display text-sm font-semibold uppercase tracking-wider text-primary hover:underline"
                 >
                   Can&rsquo;t find it? Design a custom kit
                 </Link>

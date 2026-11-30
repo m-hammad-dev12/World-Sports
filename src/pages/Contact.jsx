@@ -54,8 +54,8 @@ function Contact() {
   const whatsappUrl = buildWhatsAppUrl(contactMessage(form))
 
   const inputClass = (hasError) =>
-    `w-full rounded-sm border bg-white px-3 py-3 text-base text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red ${
-      hasError ? 'border-brand-red' : 'border-neutral-300'
+    `w-full rounded-sm border bg-white px-3 py-3 text-base text-heading outline-none placeholder:text-slate-500 focus:border-primary ${
+      hasError ? 'border-brand-red' : 'border-borderline'
     }`
 
   return (
@@ -68,10 +68,10 @@ function Contact() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
           Get in touch
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
           Contact Us
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-bodytext">
           Message us on WhatsApp, visit the store, or send an enquiry below — every enquiry is answered on WhatsApp.
         </p>
         <span className="mt-4 red-rule" aria-hidden="true" />
@@ -83,15 +83,15 @@ function Contact() {
           <span className="icon-tile">
             <MessageCircle size={22} />
           </span>
-          <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
+          <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-heading">
             WhatsApp
           </h2>
-          <p className="mt-2 text-neutral-600">{BUSINESS.whatsappDisplay}</p>
+          <p className="mt-2 text-bodytext">{BUSINESS.whatsappDisplay}</p>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="btn-red mt-4 px-5 py-3.5 text-xs"
+            className="btn-primary mt-4 px-5 py-3.5 text-xs"
           >
             Chat on WhatsApp
           </a>
@@ -101,15 +101,15 @@ function Contact() {
           <span className="icon-tile">
             <MapPin size={22} />
           </span>
-          <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
+          <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-heading">
             Visit the store
           </h2>
-          <p className="mt-2 text-neutral-600">{BUSINESS.address}</p>
+          <p className="mt-2 text-bodytext">{BUSINESS.address}</p>
           <a
             href={DIRECTIONS_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-block py-2 font-display text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline"
+            className="mt-4 inline-block py-2 font-display text-xs font-semibold uppercase tracking-wider text-primary hover:underline"
           >
             Get Directions
           </a>
@@ -119,20 +119,20 @@ function Contact() {
           <span className="icon-tile">
             <Clock size={22} />
           </span>
-          <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
+          <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-heading">
             Opening hours
           </h2>
-          <p className="mt-2 text-neutral-600">{BUSINESS.hours}</p>
+          <p className="mt-2 text-bodytext">{BUSINESS.hours}</p>
         </article>
       </div>
 
       {/* Map */}
       <div className="mt-12">
-        <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-heading sm:text-3xl">
           Find us
         </h2>
         <span className="mt-3 red-rule" aria-hidden="true" />
-        <div className="mt-6 border border-neutral-200">
+        <div className="mt-6 border border-borderline">
           <iframe
             title="AR Sports Islamabad location"
             src={MAP_EMBED_URL}
@@ -146,7 +146,7 @@ function Contact() {
           href={DIRECTIONS_URL}
           target="_blank"
           rel="noreferrer"
-          className="btn-black mt-4 gap-2 px-6 py-3"
+          className="btn-dark mt-4 gap-2 px-6 py-3"
         >
           <MapPin size={16} /> Get Directions
         </a>
@@ -166,10 +166,10 @@ function Contact() {
             role="status"
           >
             <CheckCircle2 size={44} className="mx-auto text-brand-red" />
-            <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-brand">
+            <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
               Your enquiry is ready — press Send in WhatsApp to deliver it.
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-neutral-600">
+            <p className="mx-auto mt-3 max-w-xl text-bodytext">
               Your {form.subject.toLowerCase()} enquiry is prepared. Press the button
               below to open WhatsApp and send it to AR Sports.
             </p>
@@ -177,11 +177,11 @@ function Contact() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-red mt-8 gap-2 px-8"
+              className="btn-primary mt-8 gap-2 px-8"
             >
               <MessageCircle size={16} /> Send on WhatsApp
             </a>
-            <p className="mt-6 text-sm text-neutral-500">
+            <p className="mt-6 text-sm text-slate-500">
               This form opens WhatsApp — nothing is stored on a server.
             </p>
             <button
@@ -190,7 +190,7 @@ function Contact() {
                 setSubmitted(false)
                 setForm(EMPTY_FORM)
               }}
-              className="mt-4 inline-block px-3 py-2 text-sm font-semibold text-brand-red hover:underline"
+              className="mt-4 inline-block px-3 py-2 text-sm font-semibold text-primary hover:underline"
             >
               Send another enquiry
             </button>
@@ -200,7 +200,7 @@ function Contact() {
             <div>
               <label
                 htmlFor="contact-name"
-                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-brand"
+                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-heading"
               >
                 Name <span className="text-brand-red">*</span>
               </label>
@@ -220,7 +220,7 @@ function Contact() {
             <div>
               <label
                 htmlFor="contact-contact"
-                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-brand"
+                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-heading"
               >
                 Contact (WhatsApp or Email) <span className="text-brand-red">*</span>
               </label>
@@ -239,7 +239,7 @@ function Contact() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="contact-subject"
-                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-brand"
+                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-heading"
               >
                 Subject <span className="text-brand-red">*</span>
               </label>
@@ -261,7 +261,7 @@ function Contact() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-brand"
+                className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-heading"
               >
                 Message <span className="text-brand-red">*</span>
               </label>
@@ -280,11 +280,11 @@ function Contact() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="btn-red px-8"
+                className="btn-primary px-8"
               >
                 Prepare WhatsApp Message
               </button>
-              <p className="mt-4 text-sm text-neutral-500">
+              <p className="mt-4 text-sm text-slate-500">
                 This form opens WhatsApp — nothing is stored on a server.
               </p>
             </div>
@@ -294,7 +294,7 @@ function Contact() {
 
       {/* Social links */}
       <div className="mt-14">
-        <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-heading sm:text-3xl">
           Follow us
         </h2>
         <span className="mt-3 red-rule" aria-hidden="true" />

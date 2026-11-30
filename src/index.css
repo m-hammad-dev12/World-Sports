@@ -8,70 +8,90 @@
    site, including /opacity utilities (bg-brand-red/5, ring-brand-red/30,
    text-brand-red/25, border-brand-red/40).
 
-   Palette: black/white base + deep red primary. The red and blue were
-   sampled from the official logo (public/images/ar-sports-logo.jpg,
-   1024x1024) with Python PIL — median of saturated pixels per logo
-   element (method + values in the phase report). The logo's own red is a
-   bright scarlet (#E73C32), clearly lighter than the site's established
-   deep red #B51224, so #B51224 stays the primary; the sampled logo red
-   is kept as --color-logo-red for reference only. The logo blue
-   (#4085EF) is the secondary accent, for sparing use only (link hovers,
-   badges) — never a repaint of existing components. Logo yellow
-   (#FDB906) and green (#2C9F52) live inside the logo mark only and are
-   documented here, never used as UI colours.
+   System: primary blue #1675D1, red #E52E26 as the secondary accent,
+   navy #071D38 / #082B55 as the dark surfaces, light blue-grey #F4F8FC
+   section backgrounds. The user's hex variables in :root below are the
+   source of truth, pasted verbatim; the RGB triplet mirrors directly
+   beneath them are exact conversions of those hex values, so Tailwind's
+   <alpha-value> opacity modifiers keep working:
+   rgb(var(--color-primary) / 0.05). Semantic aliases point at the
+   palette variables with var().
 
-   Colour variables hold space-separated RGB triplets (e.g. 181 18 36),
-   NOT hex, so Tailwind's <alpha-value> opacity modifiers keep working:
-   rgb(var(--color-brand-red) / 0.05). Semantic aliases point at the
-   palette variables with var(); --color-primary is the single source
-   for the primary red — --color-brand-red aliases it, so changing
-   --color-primary updates every brand-red utility site-wide. */
+   Reference only (superseded as UI colours): the earlier PIL-measured
+   logo values — blue #4085EF, red #E73C32, green #2C9F52, yellow
+   #FDB906 — sampled from the official logo
+   (public/images/ar-sports-logo.jpg, 1024x1024) with Python PIL, median
+   of saturated pixels per logo element. The logo's own red (#E73C32) is
+   a bright scarlet; the site's red accent is now the user's #E52E26.
+   The logo-sampled values are documented here only and are not used
+   as UI colours. */
 :root {
-  /* --- Palette (raw RGB triplets) --- */
-  --color-brand: 17 17 17; /* #111111 — black base */
+  --primary-color: #1675D1;
+  --secondary-color: #E52E26;
+  --accent-green: #22A653;
+  --accent-yellow: #F5B51B;
+  --dark-color: #082B55;
+  --heading-color: #102A43;
+  --text-color: #475569;
+  --bg-color: #FFFFFF;
+  --bg-light: #F4F8FC;
+  --bg-dark: #071D38;
+  --border-color: #DCE5EF;
+  --card-bg: #FFFFFF;
+  --hover-color: #0D5EAD;
+  --primary-gradient: linear-gradient(135deg, #1675D1, #082B55);
+  --brand-gradient: linear-gradient(135deg, #1675D1, #22A653, #F5B51B, #E52E26);
+  --shadow-sm: 0 2px 8px rgba(8, 43, 85, 0.08);
+  --shadow-lg: 0 10px 30px rgba(8, 43, 85, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* --- RGB triplet mirrors (for Tailwind <alpha-value> support) ---
+     The hex values above are the source of truth; these are exact
+     conversions of them — do not edit a triplet without changing the
+     matching hex value above. */
+  --color-primary: 22 117 209; /* #1675D1 */
+  --color-secondary: 229 46 38; /* #E52E26 */
+  --color-hover: 13 94 173; /* #0D5EAD */
+  --color-accent-green: 34 166 83; /* #22A653 */
+  --color-accent-yellow: 245 181 27; /* #F5B51B */
+  --color-dark: 8 43 85; /* #082B55 */
+  --color-heading: 16 42 67; /* #102A43 */
+  --color-text: 71 85 105; /* #475569 */
+  --color-navy: 7 29 56; /* #071D38 */
+  --color-border: 220 229 239; /* #DCE5EF */
+  --color-bg-light: 244 248 252; /* #F4F8FC */
+
+  /* --- Legacy aliases (keep working) --- */
+  --color-brand: var(--color-navy); /* dark surfaces = navy #071D38 */
   --color-brand-white: 255 255 255; /* #FFFFFF */
-  --color-primary: 181 18 36; /* #B51224 — primary deep red; THE single source for brand red */
-  --color-brand-red: var(--color-primary); /* aliases --color-primary */
-  --color-brand-red-dark: 147 16 31; /* #93101f — dark-red hover */
-  --color-brand-mist: 245 245 245; /* #F5F5F5 — light-grey section background */
-
-  /* --- Logo-sampled accent (PIL medians; see phase report) --- */
-  --color-secondary: 64 133 239; /* logo blue #4085EF — "SPORTS" text / A mark; sparing use only */
-  --color-logo-red: 231 60 50; /* logo scarlet #E73C32 — "ISLAMABAD" text / red slash; reference only */
-  --color-logo-yellow: 253 185 6; /* logo yellow #FDB906 — P mark only; never a UI colour */
-  --color-logo-green: 44 159 82; /* logo green #2C9F52 — P leg / globe land; never a UI colour */
-
-  /* --- Semantic aliases --- */
-  --color-accent: var(--color-primary); /* accent = primary red */
-  --color-background: var(--color-brand-white); /* page background */
-  --color-surface: var(--color-brand-mist); /* section / panel surface */
-  --color-text: var(--color-brand); /* primary text */
-  --color-muted: 82 82 82; /* #525252 — neutral-600, the dominant secondary text in the codebase */
-  --color-border: 229 229 229; /* #E5E5E5 — neutral-200, card borders */
+  --color-brand-red: var(--color-secondary); /* red accent #E52E26 */
+  --color-brand-mist: var(--color-bg-light); /* light section background #F4F8FC */
   --color-button: var(--color-primary); /* primary button fill */
-  --color-button-hover: var(--color-brand-red-dark); /* primary button hover */
+  --color-button-hover: var(--color-hover); /* primary button hover #0D5EAD */
+  --color-accent: var(--color-secondary); /* accent = secondary red */
+  --color-background: 255 255 255; /* page background */
+  --color-surface: var(--color-bg-light); /* section / panel surface */
+  --color-muted: 71 85 105; /* #475569 — secondary text */
 
-  /* --- Radius (matches the Tailwind classes already in use: cards sharp, buttons rounded-sm) --- */
-  --radius-card: 0px;
-  --radius-button: 0.125rem; /* rounded-sm */
-
-  /* --- Motion --- */
-  --transition-fast: 150ms ease-in-out; /* Tailwind transition-colors default */
+  /* --- Radius (matches the Tailwind classes already in use) --- */
+  --radius-card: 14px;
+  --radius-button: 8px;
 }
 
 /* Shared presentation classes — single source of truth for the repeated
    buttons, red underline bar, service cards, icon tiles and CTA banners.
-   Radius/shadow scale (see tailwind tokens): structural cards are sharp
-   (no radius); buttons/inputs/panels use rounded-sm; the white logo chip
-   alone uses rounded-md; circular icon buttons and badges use rounded-full.
-   Hover lift on cards: -translate-y-1 + shadow-lg. One dark-red hover:
-   var(--color-button-hover) (#93101f). */
+   Radius scale: cards use rounded-md (14px), buttons rounded-sm (8px).
+   Hover lift on cards: -translate-y-1 + shadow-lg. Primary buttons are
+   blue (bg-primary) with a darker blue hover (bg-primary-hover);
+   .btn-dark is navy (bg-brand) with a blue hover. .red-rule stays red. */
 @layer components {
-  .btn-red {
-    @apply inline-flex items-center justify-center rounded-sm bg-brand-red px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red-dark;
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-sm bg-primary px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover;
   }
-  .btn-black {
-    @apply inline-flex items-center justify-center rounded-sm bg-brand px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red;
+  .btn-dark {
+    @apply inline-flex items-center justify-center rounded-sm bg-brand px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary;
   }
   .btn-outline-light {
     @apply inline-flex items-center justify-center rounded-sm border border-white px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand;
@@ -79,21 +99,22 @@
   .btn-outline-dark {
     @apply inline-flex items-center justify-center rounded-sm border border-brand px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white;
   }
-  /* Red CTA on a dark banner — inverts to white on hover instead of darkening. */
-  .btn-red-inverse {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-brand-red px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand;
+  /* Primary CTA on a dark banner — inverts to white on hover instead of darkening. */
+  .btn-primary-inverse {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-brand;
   }
   .red-rule {
     @apply block h-0.5 w-12 bg-brand-red;
   }
   .card-service {
-    @apply flex flex-col border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg hover:shadow-black/10;
+    @apply flex flex-col border border-borderline bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg;
   }
   .icon-tile {
-    @apply flex h-12 w-12 items-center justify-center bg-brand text-white transition-colors group-hover:bg-brand-red;
+    @apply flex h-12 w-12 items-center justify-center bg-brand text-white transition-colors group-hover:bg-primary;
   }
   .cta-banner {
-    @apply mt-16 border-t-2 border-brand-red bg-brand px-6 py-12 text-center sm:px-12;
+    @apply mt-16 px-6 py-12 text-center text-white sm:px-12;
+    background: var(--primary-gradient);
   }
 }
 
@@ -101,7 +122,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Visible keyboard focus, brand-consistent (primary red,
+/* Visible keyboard focus, brand-consistent (primary blue,
    var(--color-primary)). Unlayered, so it wins over Tailwind's
    `outline-none` on inputs/buttons. */
 :focus-visible {
@@ -142,5 +163,5 @@ body {
 
 ::selection {
   background: rgb(var(--color-primary));
-  color: rgb(var(--color-background));
+  color: white;
 }

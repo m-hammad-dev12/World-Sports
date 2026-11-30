@@ -42,7 +42,7 @@ function Manufacturing() {
         <SectionHeading eyebrow="How We Work" title="From Design to Delivery" />
         <Link
           to="/manufacturing"
-          className="shrink-0 inline-block py-2 font-display text-sm font-semibold uppercase tracking-wider text-brand-red hover:underline"
+          className="shrink-0 inline-block py-2 font-display text-sm font-semibold uppercase tracking-wider text-primary hover:underline"
         >
           Learn more
         </Link>
@@ -57,19 +57,19 @@ function Manufacturing() {
       >
         {/* Connecting line on desktop */}
         <span
-          className="absolute left-0 right-0 top-6 hidden h-0.5 bg-neutral-200 lg:block"
+          className="absolute left-0 right-0 top-6 hidden h-0.5 bg-borderline lg:block"
           aria-hidden="true"
         />
         {STEPS.map((step) => (
           <li key={step.number} className="group relative flex gap-4 lg:flex-col lg:gap-0">
-            <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold tracking-wider text-white transition-colors duration-300 group-hover:bg-brand-red">
+            <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold tracking-wider text-white transition-colors duration-300 group-hover:bg-primary">
               {step.number}
             </span>
             <div className="lg:mt-4">
-              <h3 className="font-display text-lg font-semibold uppercase leading-snug tracking-wide text-brand">
+              <h3 className="font-display text-lg font-semibold uppercase leading-snug tracking-wide text-heading">
                 {step.title}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
+              <p className="mt-1.5 text-sm leading-relaxed text-bodytext">
                 {step.description}
               </p>
             </div>

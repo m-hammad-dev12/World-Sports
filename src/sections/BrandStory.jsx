@@ -12,7 +12,7 @@ function BrandStory() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="max-w-3xl"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
             Our Story
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold uppercase leading-tight tracking-wide sm:text-4xl lg:text-5xl">
@@ -33,7 +33,7 @@ function BrandStory() {
           </p>
           <Link
             to="/about"
-            className="btn-red mt-8"
+            className="btn-primary mt-8"
           >
             Our Story
           </Link>

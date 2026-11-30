@@ -35,26 +35,26 @@ function QuoteCart() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
           Quotation
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
           Request a Quote
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-bodytext">
           Review the products you added for quotation. Prices are confirmed on WhatsApp — no payment here.
         </p>
         <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {items.length === 0 ? (
-        <div className="mt-10 border border-neutral-200 bg-neutral-50 p-8 text-center sm:p-12">
-          <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-brand">
+        <div className="mt-10 border border-borderline bg-brand-mist p-8 text-center sm:p-12">
+          <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
             Your quote list is empty.
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-neutral-600">
+          <p className="mx-auto mt-3 max-w-xl text-bodytext">
             Add products to your quote list and send them all in one WhatsApp message.
           </p>
           <Link
             to="/shop"
-            className="mt-8 inline-block rounded-sm bg-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-red"
+            className="mt-8 inline-block rounded-sm bg-primary px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
           >
             Browse Products
           </Link>
@@ -66,22 +66,22 @@ function QuoteCart() {
             {items.map((item) => (
               <li
                 key={`${item.id}-${item.size || 'nosize'}`}
-                className="flex flex-col gap-4 border border-neutral-200 bg-white p-4 sm:flex-row sm:items-center"
+                className="flex flex-col gap-4 border border-borderline bg-white p-4 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0 flex-1">
                   <Link
                     to={`/product/${item.product.id}`}
-                    className="font-display text-lg font-semibold uppercase leading-snug tracking-wide text-brand hover:text-brand-red"
+                    className="font-display text-lg font-semibold uppercase leading-snug tracking-wide text-heading hover:text-primary"
                   >
                     {item.product.name}
                   </Link>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     {item.product.category}
                     {item.product.subcategory ? ` · ${item.product.subcategory}` : ''}
                   </p>
                   {item.size && (
-                    <p className="mt-1 text-sm text-neutral-600">
-                      Size requested: <span className="font-semibold text-brand">{item.size}</span>
+                    <p className="mt-1 text-sm text-bodytext">
+                      Size requested: <span className="font-semibold text-heading">{item.size}</span>
                     </p>
                   )}
                   <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-brand-red">
@@ -89,12 +89,12 @@ function QuoteCart() {
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex items-center border border-neutral-300">
+                  <div className="inline-flex items-center border border-borderline">
                     <button
                       type="button"
                       onClick={() => updateQty(item.id, Math.max(1, item.qty - 1), item.size)}
                       aria-label={`Decrease quantity of ${item.product.name}`}
-                      className="p-3.5 text-brand transition-colors hover:text-brand-red"
+                      className="p-3.5 text-heading transition-colors hover:text-primary"
                     >
                       <Minus size={15} />
                     </button>
@@ -105,7 +105,7 @@ function QuoteCart() {
                       type="button"
                       onClick={() => updateQty(item.id, item.qty + 1, item.size)}
                       aria-label={`Increase quantity of ${item.product.name}`}
-                      className="p-3.5 text-brand transition-colors hover:text-brand-red"
+                      className="p-3.5 text-heading transition-colors hover:text-primary"
                     >
                       <Plus size={15} />
                     </button>
@@ -114,7 +114,7 @@ function QuoteCart() {
                     type="button"
                     onClick={() => removeFromQuoteCart(item.id, item.size)}
                     aria-label={`Remove ${item.product.name} from quote list`}
-                    className="rounded-sm border border-neutral-300 p-3.5 text-neutral-500 transition-colors hover:border-brand-red hover:text-brand-red"
+                    className="rounded-sm border border-borderline p-3.5 text-slate-500 transition-colors hover:border-primary hover:text-primary"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -124,18 +124,18 @@ function QuoteCart() {
           </ul>
 
           {/* Summary */}
-          <aside className="h-fit border border-neutral-200 bg-neutral-50 p-6 lg:sticky lg:top-24">
-            <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-brand">
+          <aside className="h-fit border border-borderline bg-brand-mist p-6 lg:sticky lg:top-24">
+            <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-heading">
               Summary
             </h2>
-            <p className="mt-3 text-neutral-600">
+            <p className="mt-3 text-bodytext">
               {items.length} {items.length === 1 ? 'item' : 'items'} ({totalQty} total) — Price on Request
             </p>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-red mt-6 gap-2 px-6"
+              className="btn-primary mt-6 gap-2 px-6"
             >
               <MessageCircle size={16} /> Request Quote on WhatsApp
             </a>
@@ -146,11 +146,11 @@ function QuoteCart() {
                   clearQuoteCart()
                 }
               }}
-              className="mt-3 w-full rounded-sm border border-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white"
+              className="mt-3 w-full rounded-sm border border-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:bg-brand hover:text-white"
             >
               Clear Quote
             </button>
-            <p className="mt-5 text-sm text-neutral-500">
+            <p className="mt-5 text-sm text-slate-500">
               No payment here — quotations only, confirmed on WhatsApp.
             </p>
           </aside>

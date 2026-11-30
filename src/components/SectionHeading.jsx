@@ -4,16 +4,16 @@ function SectionHeading({ eyebrow, title, description, align = 'left' }) {
   return (
     <div className={`flex flex-col ${alignClass}`}>
       {eyebrow && (
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+      <h2 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
         {title}
       </h2>
       {description && (
         <p
-          className={`mt-3 max-w-2xl text-base leading-relaxed text-neutral-600 ${
+          className={`mt-3 max-w-2xl text-base leading-relaxed text-bodytext ${
             align === 'center' ? 'mx-auto' : ''
           }`}
         >

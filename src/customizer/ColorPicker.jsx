@@ -15,7 +15,7 @@ function ColorPicker({ label, value, onChange }) {
   const normalized = (value || '#111111').toUpperCase()
   return (
     <div>
-      <p className="mb-2 text-sm font-semibold text-brand">
+      <p className="mb-2 text-sm font-semibold text-heading">
         {label}{' '}
         <span className="font-mono font-normal text-neutral-500">
           {normalized}

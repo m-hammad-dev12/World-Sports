@@ -20,11 +20,11 @@ const LABELS = [
 ]
 
 const VARIANTS = {
-  // Black surfaces: footer, mobile drawer.
+  // Navy surfaces: footer, mobile drawer.
   dark: 'border-white/20 text-white/70 hover:-translate-y-0.5 hover:border-brand-red hover:text-white',
   // Light surfaces: Contact page.
   light:
-    'border-brand/25 text-brand hover:-translate-y-0.5 hover:border-brand-red hover:bg-brand hover:text-white',
+    'border-brand/25 text-heading hover:-translate-y-0.5 hover:border-brand-red hover:bg-brand hover:text-white',
 }
 
 function SocialLinks({ variant = 'dark', className = '' }) {

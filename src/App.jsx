@@ -27,13 +27,14 @@ function App() {
     // setting — instant instead of sliding/fading — without removing
     // motion for everyone else.
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-brand font-sans">
+      <div className="min-h-screen bg-white text-bodytext font-sans">
+        <div aria-hidden="true" className="h-1 w-full" style={{ background: 'var(--brand-gradient)' }} />
         <Header />
         <main>
           <Suspense
             fallback={
               <div className="flex min-h-[60vh] items-center justify-center">
-                <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-neutral-500">
+                <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-slate-500">
                   Loading…
                 </p>
               </div>

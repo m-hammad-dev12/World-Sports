@@ -90,10 +90,10 @@ function CustomKits() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
           Custom Kits
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
           Customize Your Team Identity
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-bodytext">
           Custom sportswear made for your team — your colours, your names, your logo. Every order is quoted on WhatsApp.
         </p>
         <span className="mt-4 red-rule" aria-hidden="true" />
@@ -112,15 +112,15 @@ function CustomKits() {
             <span className="icon-tile">
               <service.icon size={22} />
             </span>
-            <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
+            <h2 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-heading">
               {service.title}
             </h2>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-bodytext">
               {service.line}
             </p>
             <Link
               to={service.to}
-              className="mt-5 inline-flex items-center gap-1.5 py-2 font-display text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline"
+              className="mt-5 inline-flex items-center gap-1.5 py-2 font-display text-xs font-semibold uppercase tracking-wider text-primary hover:underline"
             >
               Start your order <ArrowRight size={14} />
             </Link>
@@ -139,15 +139,15 @@ function CustomKits() {
           {STEPS.map((step) => (
             <li
               key={step.n}
-              className="relative border border-neutral-200 bg-neutral-50 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10"
+              className="relative border border-borderline bg-brand-mist p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10"
             >
               <span className="font-display text-4xl font-bold text-brand-red">
                 {step.n}
               </span>
-              <h3 className="mt-3 font-display text-lg font-semibold uppercase tracking-wide text-brand">
+              <h3 className="mt-3 font-display text-lg font-semibold uppercase tracking-wide text-heading">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{step.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-bodytext">{step.text}</p>
             </li>
           ))}
         </ol>
@@ -169,7 +169,7 @@ function CustomKits() {
         </p>
         <Link
           to="/customizer"
-          className="btn-red-inverse mt-8"
+          className="btn-primary-inverse mt-8"
         >
           Design your kit <ArrowRight size={16} />
         </Link>

@@ -79,7 +79,7 @@ function FeaturedCollections() {
                 <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-white sm:text-2xl">
                   {collection.title}
                 </h3>
-                <span className="btn-red mt-3 gap-2 px-4 py-3 text-xs group-hover:bg-brand-red-dark">
+                <span className="btn-primary mt-3 gap-2 px-4 py-3 text-xs group-hover:bg-primary-hover">
                   View Collection
                   <ArrowRight size={15} />
                 </span>

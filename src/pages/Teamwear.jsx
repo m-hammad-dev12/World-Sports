@@ -87,15 +87,15 @@ function FileUpload({ label, file, onChange, onRemove, error }) {
 
   return (
     <div>
-      <span className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-brand">
+      <span className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-heading">
         {label}
       </span>
       {file && preview ? (
-        <div className="flex items-start gap-3 border border-neutral-300 bg-neutral-50 p-3">
+        <div className="flex items-start gap-3 border border-borderline bg-brand-mist p-3">
           <img src={preview} alt={`${label} preview`} className="h-16 w-16 object-cover" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-brand">{file.name}</p>
-            <p className="text-xs text-neutral-500">
+            <p className="truncate text-sm font-medium text-heading">{file.name}</p>
+            <p className="text-xs text-slate-500">
               {(file.size / 1024).toFixed(0)} KB — image only, under 2 MB
             </p>
           </div>
@@ -103,15 +103,15 @@ function FileUpload({ label, file, onChange, onRemove, error }) {
             type="button"
             onClick={handleRemove}
             aria-label={`Remove ${label}`}
-            className="rounded-sm border border-neutral-300 p-3.5 text-neutral-500 transition-colors hover:border-brand-red hover:text-brand-red"
+            className="rounded-sm border border-borderline p-3.5 text-slate-500 transition-colors hover:border-primary hover:text-primary"
           >
             <X size={16} />
           </button>
         </div>
       ) : (
-        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-neutral-300 bg-white px-4 py-6 text-center transition-colors hover:border-brand-red">
-          <FileUp size={22} className="text-neutral-400" />
-          <span className="text-sm text-neutral-600">
+        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-borderline bg-white px-4 py-6 text-center transition-colors hover:border-primary">
+          <FileUp size={22} className="text-slate-500" />
+          <span className="text-sm text-bodytext">
             Click to upload an image (JPG/PNG, under 2 MB)
           </span>
           <input
@@ -192,15 +192,15 @@ function Teamwear() {
   )
 
   const inputClass = (hasError) =>
-    `w-full rounded-sm border bg-white px-3 py-3 text-base text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red ${
-      hasError ? 'border-brand-red' : 'border-neutral-300'
+    `w-full rounded-sm border bg-white px-3 py-3 text-base text-heading outline-none placeholder:text-slate-500 focus:border-primary ${
+      hasError ? 'border-brand-red' : 'border-borderline'
     }`
 
   const field = (key, label, required, children) => (
     <div>
       <label
         htmlFor={`bulk-${key}`}
-        className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-brand"
+        className="mb-1.5 block font-display text-sm font-semibold uppercase tracking-wider text-heading"
       >
         {label} {required && <span className="text-brand-red">*</span>}
       </label>
@@ -221,16 +221,16 @@ function Teamwear() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
           Teamwear — Bulk Orders
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
           Your Team. Your Identity. Our Sportswear.
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-bodytext">
           Matching kits and teamwear for whole squads — clubs, academies, schools and organizations. Request one bulk quotation for your full order on WhatsApp.
         </p>
         <span className="mt-4 red-rule" aria-hidden="true" />
         <a
           href="#bulk-quote-form"
-          className="btn-red mt-8 gap-2 px-8"
+          className="btn-primary mt-8 gap-2 px-8"
         >
           Request a Bulk Quotation <ArrowDown size={16} />
         </a>
@@ -238,7 +238,7 @@ function Teamwear() {
 
       {/* Audience grid */}
       <div className="mt-14">
-        <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-brand sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-wide text-heading sm:text-3xl">
           Who we supply
         </h2>
         <span className="mt-3 red-rule" aria-hidden="true" />
@@ -246,12 +246,12 @@ function Teamwear() {
           {AUDIENCES.map((a) => (
             <div
               key={a.label}
-              className="flex items-center gap-3 border border-neutral-200 bg-white p-5"
+              className="flex items-center gap-3 border border-borderline bg-white p-5"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-brand text-white">
                 <a.icon size={20} />
               </span>
-              <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-brand">
+              <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-heading">
                 {a.label}
               </h3>
             </div>
@@ -274,10 +274,10 @@ function Teamwear() {
             role="status"
           >
             <CheckCircle2 size={44} className="mx-auto text-brand-red" />
-            <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-brand">
+            <h2 className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
               Your enquiry is ready — press Send in WhatsApp to deliver it.
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-neutral-600">
+            <p className="mx-auto mt-3 max-w-xl text-bodytext">
               Your bulk quotation request for {form.quantity} × {form.productType} ({form.sport})
               is prepared. Press the button below to open WhatsApp and send it to AR Sports.
             </p>
@@ -285,15 +285,15 @@ function Teamwear() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-red mt-8 gap-2 px-8"
+              className="btn-primary mt-8 gap-2 px-8"
             >
               <MessageCircle size={16} /> Send on WhatsApp
             </a>
-            <p className="mt-6 text-sm text-neutral-500">
+            <p className="mt-6 text-sm text-slate-500">
               This form opens WhatsApp — nothing is stored on a server.
             </p>
             {(logo || design) && (
-              <p className="mx-auto mt-3 max-w-xl text-sm font-semibold text-brand">
+              <p className="mx-auto mt-3 max-w-xl text-sm font-semibold text-heading">
                 Remember to attach your uploaded{' '}
                 {logo && design ? 'team logo and reference design' : logo ? 'team logo' : 'reference design'}{' '}
                 in WhatsApp after it opens — files can&apos;t be sent automatically.
@@ -309,7 +309,7 @@ function Teamwear() {
                 setDesign(null)
                 setDesignError('')
               }}
-              className="mt-4 px-2 py-2 text-sm font-semibold text-brand-red hover:underline"
+              className="mt-4 px-2 py-2 text-sm font-semibold text-primary hover:underline"
             >
               Start a new enquiry
             </button>
@@ -461,11 +461,11 @@ function Teamwear() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="btn-red w-full sm:w-auto"
+                className="btn-primary w-full sm:w-auto"
               >
                 Prepare WhatsApp Enquiry
               </button>
-              <p className="mt-4 text-sm text-neutral-500">
+              <p className="mt-4 text-sm text-slate-500">
                 This form opens WhatsApp — nothing is stored on a server.
               </p>
             </div>

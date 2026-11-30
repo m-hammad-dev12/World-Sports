@@ -70,17 +70,17 @@ function Manufacturing() {
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-red">
           Manufacturing
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-brand sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-heading sm:text-4xl">
           From Design to Delivery
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-bodytext">
           How a custom AR Sports order moves from your first message to the finished kit in your hands.
         </p>
         <span className="mt-4 red-rule" aria-hidden="true" />
       </motion.div>
 
       {/* Vertical timeline */}
-      <ol className="relative ml-5 mt-12 space-y-8 border-l-2 border-neutral-200 pl-8 sm:pl-12">
+      <ol className="relative ml-5 mt-12 space-y-8 border-l-2 border-borderline pl-8 sm:pl-12">
         {STEPS.map((step, i) => (
           <motion.li
             key={step.n}
@@ -96,14 +96,14 @@ function Manufacturing() {
             >
               <step.icon size={18} />
             </span>
-            <div className="border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10">
+            <div className="border border-borderline bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10">
               <p className="font-display text-sm font-bold tracking-[0.25em] text-brand-red">
                 Step {step.n}
               </p>
-              <h2 className="mt-1 font-display text-2xl font-semibold uppercase tracking-wide text-brand">
+              <h2 className="mt-1 font-display text-2xl font-semibold uppercase tracking-wide text-heading">
                 {step.title}
               </h2>
-              <p className="mt-2 max-w-2xl leading-relaxed text-neutral-600">{step.text}</p>
+              <p className="mt-2 max-w-2xl leading-relaxed text-bodytext">{step.text}</p>
             </div>
           </motion.li>
         ))}
@@ -128,7 +128,7 @@ function Manufacturing() {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="btn-red-inverse"
+            className="btn-primary-inverse"
           >
             <MessageCircle size={16} /> WhatsApp Us — {BUSINESS.whatsappDisplay}
           </a>

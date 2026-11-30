@@ -99,13 +99,13 @@ function CustomSportswear() {
                 <span className="icon-tile">
                   <Icon size={24} strokeWidth={1.75} />
                 </span>
-                <h3 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-brand">
+                <h3 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-heading">
                   {service.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-bodytext">
                   {service.description}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-brand-red">
+                <span className="mt-4 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-primary">
                   Enquire
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </span>

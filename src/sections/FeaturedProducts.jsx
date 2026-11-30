@@ -24,7 +24,7 @@ function FeaturedProducts() {
       <div className="mt-10 text-center">
         <Link
           to="/shop"
-          className="btn-black"
+          className="btn-dark"
         >
           View All Products
         </Link>

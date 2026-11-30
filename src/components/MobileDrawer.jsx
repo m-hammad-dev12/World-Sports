@@ -137,7 +137,7 @@ function MobileDrawer({ open, onClose }) {
               <Link
                 to="/"
                 onClick={onClose}
-                className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-primary"
               >
                 Home
               </Link>
@@ -145,14 +145,14 @@ function MobileDrawer({ open, onClose }) {
               <Link
                 to="/shop"
                 onClick={onClose}
-                className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-primary"
               >
                 Shop
               </Link>
 
               {/* Expandable Categories groups */}
               <div className="border-y border-white/10 py-1">
-                <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-brand-red">
+                <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-primary">
                   Categories
                 </p>
                 {SPORTSWEAR_GROUPS.map((group) => {
@@ -163,7 +163,7 @@ function MobileDrawer({ open, onClose }) {
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => toggleGroup(group.label)}
-                        className="flex w-full items-center justify-between py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                        className="flex w-full items-center justify-between py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-primary"
                       >
                         {group.label}
                         <ChevronDown
@@ -204,7 +204,7 @@ function MobileDrawer({ open, onClose }) {
                   key={link.to}
                   to={link.to}
                   onClick={onClose}
-                  className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                  className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-primary"
                 >
                   {link.label}
                 </Link>
@@ -212,7 +212,7 @@ function MobileDrawer({ open, onClose }) {
 
               {/* More — Teamwear & Manufacturing, off the top nav */}
               <div className="border-t border-white/10 pt-1">
-                <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-brand-red">
+                <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-primary">
                   More
                 </p>
                 {MORE_LINKS.map((link) => (
@@ -220,7 +220,7 @@ function MobileDrawer({ open, onClose }) {
                     key={link.to}
                     to={link.to}
                     onClick={onClose}
-                    className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-brand-red"
+                    className="block py-2.5 font-display text-lg font-medium uppercase tracking-wide hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -231,7 +231,7 @@ function MobileDrawer({ open, onClose }) {
                 <Link
                   to="/wishlist"
                   onClick={onClose}
-                  className="flex items-center justify-between py-3 text-sm font-medium hover:text-brand-red"
+                  className="flex items-center justify-between py-3 text-sm font-medium hover:text-primary"
                 >
                   <span className="flex items-center gap-2">
                     <Heart size={18} /> Wishlist
@@ -245,7 +245,7 @@ function MobileDrawer({ open, onClose }) {
                 <Link
                   to="/quote-cart"
                   onClick={onClose}
-                  className="flex items-center justify-between py-3 text-sm font-medium hover:text-brand-red"
+                  className="flex items-center justify-between py-3 text-sm font-medium hover:text-primary"
                 >
                   <span className="flex items-center gap-2">
                     <ClipboardList size={18} /> Quote Cart
@@ -267,7 +267,7 @@ function MobileDrawer({ open, onClose }) {
                 target="_blank"
                 rel="noreferrer"
                 onClick={onClose}
-                className="btn-red w-full py-3"
+                className="btn-primary w-full py-3"
               >
                 Get a Quote
               </a>

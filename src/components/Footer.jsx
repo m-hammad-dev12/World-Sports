@@ -32,7 +32,7 @@ function Footer() {
     <footer className="bg-brand text-white">
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:pb-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-          {/* Brand — official logo in a white rounded chip on the black
+          {/* Brand — official logo in a white rounded chip on the navy
               footer (white-background JPEG; no transparency claimed). */}
           <div>
             <Link to="/" className="inline-block" aria-label="AR Sports — home">
@@ -44,7 +44,7 @@ function Footer() {
                 />
               </span>
             </Link>
-            <p className="mt-3 font-display text-sm font-semibold uppercase tracking-widest text-brand-red">
+            <p className="mt-3 font-display text-sm font-semibold uppercase tracking-widest text-primary">
               {BUSINESS.tagline}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-white/70">
@@ -144,7 +144,7 @@ function Footer() {
                     href={directionsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 inline-block py-2 font-semibold text-white underline decoration-brand-red underline-offset-4 transition-colors hover:text-brand-red"
+                    className="mt-1 inline-block py-2 font-semibold text-white underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
                   >
                     Get Directions
                   </a>

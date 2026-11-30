@@ -43,7 +43,7 @@ function Header() {
   const navRef = useRef(null)
   const searchInputRef = useRef(null)
 
-  // Solid black + shadow + slight shrink once the page scrolls.
+  // Solid navy + shadow + slight shrink once the page scrolls.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -105,9 +105,9 @@ function Header() {
     location.pathname.startsWith('/product')
 
   const linkClass = ({ isActive }) =>
-    `text-sm font-medium uppercase tracking-wide transition-colors hover:text-brand-red ${
+    `text-sm font-medium uppercase tracking-wide transition-colors hover:text-primary ${
       isActive
-        ? 'text-brand-red underline decoration-brand-red decoration-2 underline-offset-8'
+        ? 'text-primary underline decoration-primary decoration-2 underline-offset-8'
         : 'text-white'
     }`
 
@@ -124,7 +124,7 @@ function Header() {
         }`}
       >
         {/* Official logo — white-background JPEG, so it sits in a white
-            rounded chip on the black header (never a raw img on black,
+            rounded chip on the navy header (never a raw img on navy,
             no transparency claimed, no blend modes). */}
         <Link
           to="/"
@@ -163,8 +163,8 @@ function Header() {
               aria-expanded={megaOpen}
               aria-haspopup="true"
               onClick={() => setMegaOpen((v) => !v)}
-              className={`flex items-center gap-1 text-sm font-medium uppercase tracking-wide transition-colors hover:text-brand-red ${
-                categoriesActive ? 'text-brand-red' : 'text-white'
+              className={`flex items-center gap-1 text-sm font-medium uppercase tracking-wide transition-colors hover:text-primary ${
+                categoriesActive ? 'text-primary' : 'text-white'
               }`}
             >
               Categories
@@ -188,7 +188,7 @@ function Header() {
             type="button"
             aria-label="Search products"
             onClick={() => setSearchOpen((v) => !v)}
-            className="rounded-full p-3 transition-colors hover:bg-white/10 hover:text-brand-red"
+            className="rounded-full p-3 transition-colors hover:bg-white/10 hover:text-primary"
           >
             <Search size={20} />
           </button>
@@ -196,7 +196,7 @@ function Header() {
           <Link
             to="/wishlist"
             aria-label={`Wishlist, ${wishlist.length} saved`}
-            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-brand-red"
+            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-primary"
           >
             <Heart size={20} />
             {wishlist.length > 0 && (
@@ -209,7 +209,7 @@ function Header() {
           <Link
             to="/quote-cart"
             aria-label={`Quote cart, ${quoteCart.length} items`}
-            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-brand-red"
+            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-primary"
           >
             <ClipboardList size={20} />
             {quoteCart.length > 0 && (
@@ -223,7 +223,7 @@ function Header() {
             href={buildWhatsAppUrl(QUOTE_MESSAGE)}
             target="_blank"
             rel="noreferrer"
-            className="btn-red ml-1 hidden px-4 py-2 sm:inline-block"
+            className="btn-primary ml-1 hidden px-4 py-2 sm:inline-block"
           >
             Get a Quote
           </a>
@@ -261,7 +261,7 @@ function Header() {
             <div className="mx-auto max-w-7xl px-4 py-5">
               <form onSubmit={submitSearch} role="search">
                 <div className="flex items-center gap-3 border-b border-white/20 pb-3">
-                  <Search size={20} className="shrink-0 text-brand-red" />
+                  <Search size={20} className="shrink-0 text-primary" />
                   <input
                     ref={searchInputRef}
                     type="text"
