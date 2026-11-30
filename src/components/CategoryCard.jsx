@@ -13,10 +13,10 @@ function CategoryCard({ image, title, description, link }) {
           src={image}
           alt={title}
           loading="lazy"
-          className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[3/4]"
+          className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-[3/4]"
         />
       ) : (
-        <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 text-white/40 sm:aspect-[3/4]">
+        <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 text-white/40 sm:aspect-[3/4]">
           <ImageOff size={40} strokeWidth={1.25} />
           <span className="px-4 text-center text-xs font-semibold uppercase tracking-wider">
             Image coming soon

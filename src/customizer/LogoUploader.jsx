@@ -73,7 +73,7 @@ function LogoUploader({ label, value, onChange }) {
         accept="image/*"
         aria-label={label}
         onChange={(e) => handleFile(e.target.files?.[0])}
-        className="mt-3 block w-full text-sm text-neutral-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-brand file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-red"
+        className="mt-3 block w-full text-sm text-neutral-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-brand file:px-4 file:py-3 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-red"
       />
       {error && (
         <p role="alert" className="mt-2 text-sm font-medium text-brand-red">
@@ -93,7 +93,7 @@ function LogoUploader({ label, value, onChange }) {
           <button
             type="button"
             onClick={handleRemove}
-            className="shrink-0 rounded-full border border-neutral-300 px-3 py-1 text-xs font-semibold text-brand hover:border-brand-red hover:text-brand-red"
+            className="shrink-0 rounded-full border border-neutral-300 px-3 py-2.5 text-xs font-semibold text-brand hover:border-brand-red hover:text-brand-red"
           >
             Remove
           </button>

@@ -1,6 +1,6 @@
 # AR Sports Premium — Redesign Report
 
-**Branch:** `redesign/official-logo` · **Date:** 2026-11-30 · **Status: QA gate passed, committed on branch `redesign/official-logo` as `8f4c681`. Awaiting user review. Nothing pushed, merged, or deployed.**
+**Branch:** `redesign/official-logo` · **Date:** 2026-11-30 · **Status: QA gate passed, committed on branch `redesign/official-logo` as `e5bb313`. Awaiting user review. Nothing pushed, merged, or deployed.**
 
 This phase took the Phase 1 build and applied the official logo, a palette/radius polish, shared component classes, footer data wiring, a domain switch, and the user's own hero video. Everything below was verified by build, served HTTP checks, grep audits, and code review (see §7). Nothing in this report is invented: no prices, ratings, reviews, testimonials, or statistics were added anywhere.
 

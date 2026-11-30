@@ -50,7 +50,7 @@ function FeaturedCollections() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
@@ -75,11 +75,11 @@ function FeaturedCollections() {
                 className="absolute inset-0 bg-black/45 transition-colors group-hover:bg-black/55"
                 aria-hidden="true"
               />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <h3 className="font-display text-2xl font-semibold uppercase tracking-wide text-white sm:text-3xl">
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+                <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-white sm:text-2xl">
                   {collection.title}
                 </h3>
-                <span className="btn-red mt-3 gap-2 px-4 py-2 text-xs group-hover:bg-brand-red-dark">
+                <span className="btn-red mt-3 gap-2 px-4 py-3 text-xs group-hover:bg-brand-red-dark">
                   View Collection
                   <ArrowRight size={15} />
                 </span>

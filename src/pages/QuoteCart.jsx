@@ -94,7 +94,7 @@ function QuoteCart() {
                       type="button"
                       onClick={() => updateQty(item.id, Math.max(1, item.qty - 1), item.size)}
                       aria-label={`Decrease quantity of ${item.product.name}`}
-                      className="p-2.5 text-brand transition-colors hover:text-brand-red"
+                      className="p-3.5 text-brand transition-colors hover:text-brand-red"
                     >
                       <Minus size={15} />
                     </button>
@@ -105,7 +105,7 @@ function QuoteCart() {
                       type="button"
                       onClick={() => updateQty(item.id, item.qty + 1, item.size)}
                       aria-label={`Increase quantity of ${item.product.name}`}
-                      className="p-2.5 text-brand transition-colors hover:text-brand-red"
+                      className="p-3.5 text-brand transition-colors hover:text-brand-red"
                     >
                       <Plus size={15} />
                     </button>
@@ -114,7 +114,7 @@ function QuoteCart() {
                     type="button"
                     onClick={() => removeFromQuoteCart(item.id, item.size)}
                     aria-label={`Remove ${item.product.name} from quote list`}
-                    className="rounded-sm border border-neutral-300 p-2.5 text-neutral-500 transition-colors hover:border-brand-red hover:text-brand-red"
+                    className="rounded-sm border border-neutral-300 p-3.5 text-neutral-500 transition-colors hover:border-brand-red hover:text-brand-red"
                   >
                     <Trash2 size={16} />
                   </button>

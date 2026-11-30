@@ -27,10 +27,10 @@ function Contact() {
 
   const validate = () => {
     const next = {}
-    if (!form.name.trim()) next.name = 'Name is required.'
-    if (!form.contact.trim()) next.contact = 'Contact (WhatsApp or email) is required.'
-    if (!form.subject) next.subject = 'Please select a subject.'
-    if (!form.message.trim()) next.message = 'Message is required.'
+    if (!form.name.trim()) next.name = 'Please enter your name.'
+    if (!form.contact.trim()) next.contact = 'Please enter your WhatsApp number or email address so we can reply to you.'
+    if (!form.subject) next.subject = 'Please choose a subject for your enquiry.'
+    if (!form.message.trim()) next.message = 'Please write your message before sending.'
     return next
   }
 
@@ -53,7 +53,7 @@ function Contact() {
   const whatsappUrl = buildWhatsAppUrl(contactMessage(form))
 
   const inputClass = (hasError) =>
-    `w-full rounded-sm border bg-white px-3 py-2.5 text-sm text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red ${
+    `w-full rounded-sm border bg-white px-3 py-3 text-base text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red ${
       hasError ? 'border-brand-red' : 'border-neutral-300'
     }`
 
@@ -90,7 +90,7 @@ function Contact() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="btn-red mt-4 px-5 py-2.5 text-xs"
+            className="btn-red mt-4 px-5 py-3.5 text-xs"
           >
             Chat on WhatsApp
           </a>
@@ -108,7 +108,7 @@ function Contact() {
             href={DIRECTIONS_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-block font-display text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline"
+            className="mt-4 inline-block py-2 font-display text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline"
           >
             Get Directions
           </a>
@@ -189,7 +189,7 @@ function Contact() {
                 setSubmitted(false)
                 setForm(EMPTY_FORM)
               }}
-              className="mt-4 text-sm font-semibold text-brand-red hover:underline"
+              className="mt-4 inline-block px-3 py-2 text-sm font-semibold text-brand-red hover:underline"
             >
               Send another enquiry
             </button>
@@ -206,12 +206,15 @@ function Contact() {
               <input
                 id="contact-name"
                 type="text"
+                autoComplete="name"
                 value={form.name}
                 onChange={(e) => setField('name', e.target.value)}
                 placeholder="Your name"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
                 className={inputClass(errors.name)}
               />
-              {errors.name && <p className="mt-1.5 text-sm text-brand-red" role="alert">{errors.name}</p>}
+              {errors.name && <p id="contact-name-error" className="mt-1.5 text-sm font-medium text-brand-red" role="alert">{errors.name}</p>}
             </div>
             <div>
               <label
@@ -226,9 +229,11 @@ function Contact() {
                 value={form.contact}
                 onChange={(e) => setField('contact', e.target.value)}
                 placeholder="WhatsApp number or email"
+                aria-invalid={!!errors.contact}
+                aria-describedby={errors.contact ? 'contact-contact-error' : undefined}
                 className={inputClass(errors.contact)}
               />
-              {errors.contact && <p className="mt-1.5 text-sm text-brand-red" role="alert">{errors.contact}</p>}
+              {errors.contact && <p id="contact-contact-error" className="mt-1.5 text-sm font-medium text-brand-red" role="alert">{errors.contact}</p>}
             </div>
             <div className="sm:col-span-2">
               <label
@@ -241,6 +246,8 @@ function Contact() {
                 id="contact-subject"
                 value={form.subject}
                 onChange={(e) => setField('subject', e.target.value)}
+                aria-invalid={!!errors.subject}
+                aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                 className={inputClass(errors.subject)}
               >
                 <option value="">Select a subject</option>
@@ -248,7 +255,7 @@ function Contact() {
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
-              {errors.subject && <p className="mt-1.5 text-sm text-brand-red" role="alert">{errors.subject}</p>}
+              {errors.subject && <p id="contact-subject-error" className="mt-1.5 text-sm font-medium text-brand-red" role="alert">{errors.subject}</p>}
             </div>
             <div className="sm:col-span-2">
               <label
@@ -263,9 +270,11 @@ function Contact() {
                 value={form.message}
                 onChange={(e) => setField('message', e.target.value)}
                 placeholder="How can we help?"
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? 'contact-message-error' : undefined}
                 className={`${inputClass(errors.message)} resize-y`}
               />
-              {errors.message && <p className="mt-1.5 text-sm text-brand-red" role="alert">{errors.message}</p>}
+              {errors.message && <p id="contact-message-error" className="mt-1.5 text-sm font-medium text-brand-red" role="alert">{errors.message}</p>}
             </div>
             <div className="sm:col-span-2">
               <button
@@ -300,7 +309,7 @@ function Contact() {
                 href={s.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block rounded-sm border border-brand px-5 py-2.5 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white"
+                className="inline-block rounded-sm border border-brand px-5 py-3 font-display text-sm font-semibold uppercase tracking-wider text-brand transition-colors hover:bg-brand hover:text-white"
               >
                 {s.label}
               </a>

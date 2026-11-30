@@ -80,7 +80,7 @@ function Manufacturing() {
       </motion.div>
 
       {/* Vertical timeline */}
-      <ol className="relative mt-12 space-y-8 border-l-2 border-neutral-200 pl-8 sm:pl-12">
+      <ol className="relative ml-5 mt-12 space-y-8 border-l-2 border-neutral-200 pl-8 sm:pl-12">
         {STEPS.map((step, i) => (
           <motion.li
             key={step.n}

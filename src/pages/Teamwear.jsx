@@ -103,9 +103,9 @@ function FileUpload({ label, file, onChange, onRemove, error }) {
             type="button"
             onClick={handleRemove}
             aria-label={`Remove ${label}`}
-            className="rounded-sm border border-neutral-300 p-1.5 text-neutral-500 transition-colors hover:border-brand-red hover:text-brand-red"
+            className="rounded-sm border border-neutral-300 p-3.5 text-neutral-500 transition-colors hover:border-brand-red hover:text-brand-red"
           >
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
       ) : (
@@ -192,7 +192,7 @@ function Teamwear() {
   )
 
   const inputClass = (hasError) =>
-    `w-full rounded-sm border bg-white px-3 py-2.5 text-sm text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red ${
+    `w-full rounded-sm border bg-white px-3 py-3 text-base text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red ${
       hasError ? 'border-brand-red' : 'border-neutral-300'
     }`
 
@@ -309,7 +309,7 @@ function Teamwear() {
                 setDesign(null)
                 setDesignError('')
               }}
-              className="mt-4 text-sm font-semibold text-brand-red hover:underline"
+              className="mt-4 px-2 py-2 text-sm font-semibold text-brand-red hover:underline"
             >
               Start a new enquiry
             </button>
@@ -320,6 +320,7 @@ function Teamwear() {
               <input
                 id="bulk-name"
                 type="text"
+                autoComplete="name"
                 value={form.name}
                 onChange={(e) => setField('name', e.target.value)}
                 placeholder="Your full name"
@@ -330,6 +331,7 @@ function Teamwear() {
               <input
                 id="bulk-organization"
                 type="text"
+                autoComplete="organization"
                 value={form.organization}
                 onChange={(e) => setField('organization', e.target.value)}
                 placeholder="Club, academy, school or company"
@@ -340,6 +342,7 @@ function Teamwear() {
               <input
                 id="bulk-email"
                 type="email"
+                autoComplete="email"
                 value={form.email}
                 onChange={(e) => setField('email', e.target.value)}
                 placeholder="Your email address"
@@ -350,6 +353,7 @@ function Teamwear() {
               <input
                 id="bulk-whatsapp"
                 type="tel"
+                autoComplete="tel"
                 value={form.whatsapp}
                 onChange={(e) => setField('whatsapp', e.target.value)}
                 placeholder="+92 3XX XXXXXXX"
@@ -360,6 +364,7 @@ function Teamwear() {
               <input
                 id="bulk-country"
                 type="text"
+                autoComplete="country-name"
                 value={form.country}
                 onChange={(e) => setField('country', e.target.value)}
                 placeholder="Pakistan"
@@ -396,6 +401,7 @@ function Teamwear() {
               <input
                 id="bulk-quantity"
                 type="number"
+                inputMode="numeric"
                 min="1"
                 step="1"
                 value={form.quantity}

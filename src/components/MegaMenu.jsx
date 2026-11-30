@@ -23,7 +23,7 @@ function MegaMenu() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-white/80 transition-colors hover:text-white"
+                    className="inline-block py-1 text-sm text-white/80 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>

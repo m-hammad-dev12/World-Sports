@@ -120,7 +120,7 @@ function CustomKits() {
             </p>
             <Link
               to={service.to}
-              className="mt-5 inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline"
+              className="mt-5 inline-flex items-center gap-1.5 py-2 font-display text-xs font-semibold uppercase tracking-wider text-brand-red hover:underline"
             >
               Start your order <ArrowRight size={14} />
             </Link>

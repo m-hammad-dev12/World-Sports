@@ -177,7 +177,7 @@ function Shop() {
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by sport">
               <Link
                 to="/shop"
-                className={`rounded-sm border px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   !activeSport
                     ? 'border-brand bg-brand text-white'
                     : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
@@ -189,7 +189,7 @@ function Shop() {
                 <Link
                   key={c.sport}
                   to={`/shop/${c.sport}`}
-                  className={`rounded-sm border px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                     activeSport === c.sport
                       ? 'border-brand bg-brand text-white'
                       : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
@@ -210,14 +210,14 @@ function Shop() {
                   value={q}
                   onChange={(e) => updateParams({ q: e.target.value })}
                   placeholder="Search products…"
-                  className="w-full rounded-sm border border-neutral-300 py-2.5 pl-10 pr-9 text-sm text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 py-3 pl-10 pr-12 text-base text-brand outline-none placeholder:text-neutral-400 focus:border-brand-red"
                 />
                 {q && (
                   <button
                     type="button"
                     onClick={() => updateParams({ q: '' })}
                     aria-label="Clear search"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-brand-red"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-sm p-2.5 text-neutral-400 hover:text-brand-red"
                   >
                     <X size={16} />
                   </button>
@@ -234,7 +234,7 @@ function Shop() {
                     // invalid — clear it so the list can't zero out.
                     updateParams({ subcategory: '' })
                   }}
-                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-3 text-base text-brand outline-none focus:border-brand-red"
                 >
                   <option value="all">All categories</option>
                   {categories.map((c) => (
@@ -248,7 +248,7 @@ function Shop() {
                 <select
                   value={effectiveSubcategory}
                   onChange={(e) => updateParams({ subcategory: e.target.value })}
-                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-3 text-base text-brand outline-none focus:border-brand-red"
                 >
                   <option value="">All subcategories</option>
                   {subcategories.map((s) => (
@@ -262,7 +262,7 @@ function Shop() {
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-2.5 text-sm text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 bg-white px-3 py-3 text-base text-brand outline-none focus:border-brand-red"
                 >
                   <option value="featured">Sort: Featured</option>
                   <option value="newest">Sort: Newest</option>
@@ -277,7 +277,7 @@ function Shop() {
                 type="button"
                 onClick={() => updateParams({ customizable: '' })}
                 aria-pressed={typeFilter === 'all'}
-                className={`rounded-sm border px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   typeFilter === 'all'
                     ? 'border-brand bg-brand text-white'
                     : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
@@ -289,7 +289,7 @@ function Shop() {
                 type="button"
                 onClick={() => updateParams({ customizable: '1' })}
                 aria-pressed={typeFilter === 'customizable'}
-                className={`rounded-sm border px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   typeFilter === 'customizable'
                     ? 'border-brand bg-brand text-white'
                     : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
@@ -301,7 +301,7 @@ function Shop() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="ml-1 text-sm font-semibold text-brand-red hover:underline"
+                  className="ml-1 px-2 py-3 text-sm font-semibold text-brand-red hover:underline"
                 >
                   Clear Filters
                 </button>

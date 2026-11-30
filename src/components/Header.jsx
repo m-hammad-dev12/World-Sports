@@ -177,12 +177,12 @@ function Header() {
         </nav>
 
         {/* Right actions */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Search products"
             onClick={() => setSearchOpen((v) => !v)}
-            className="rounded-full p-2 transition-colors hover:bg-white/10 hover:text-brand-red"
+            className="rounded-full p-3 transition-colors hover:bg-white/10 hover:text-brand-red"
           >
             <Search size={20} />
           </button>
@@ -190,7 +190,7 @@ function Header() {
           <Link
             to="/wishlist"
             aria-label={`Wishlist, ${wishlist.length} saved`}
-            className="relative rounded-full p-2 transition-colors hover:bg-white/10 hover:text-brand-red"
+            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-brand-red"
           >
             <Heart size={20} />
             {wishlist.length > 0 && (
@@ -203,7 +203,7 @@ function Header() {
           <Link
             to="/quote-cart"
             aria-label={`Quote cart, ${quoteCart.length} items`}
-            className="relative rounded-full p-2 transition-colors hover:bg-white/10 hover:text-brand-red"
+            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-brand-red"
           >
             <ClipboardList size={20} />
             {quoteCart.length > 0 && (
@@ -226,7 +226,7 @@ function Header() {
             type="button"
             aria-label="Open menu"
             onClick={() => setDrawerOpen(true)}
-            className="rounded-full p-2 transition-colors hover:bg-white/10 lg:hidden"
+            className="rounded-full p-3 transition-colors hover:bg-white/10 lg:hidden"
           >
             <Menu size={22} />
           </button>
@@ -269,7 +269,7 @@ function Header() {
                     type="button"
                     aria-label="Close search"
                     onClick={() => setSearchOpen(false)}
-                    className="shrink-0 rounded-full p-1 transition-colors hover:bg-white/10"
+                    className="shrink-0 rounded-full p-3 transition-colors hover:bg-white/10"
                   >
                     <X size={20} />
                   </button>

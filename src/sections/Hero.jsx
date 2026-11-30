@@ -18,7 +18,13 @@ function Hero() {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/videos/hero-sports.mp4', { method: 'HEAD' })
+    // Below `sm` the hero serves the portrait mobile rendition; desktop
+    // keeps the 16:9 file. Check whichever file this viewport will use.
+    const isMobile = window.matchMedia('(max-width: 639px)').matches
+    const url = isMobile
+      ? '/videos/hero-sports-mobile.mp4'
+      : '/videos/hero-sports.mp4'
+    fetch(url, { method: 'HEAD' })
       .then((res) => {
         // NOTE: under SPA fallback (Vite preview / Vercel rewrites) a missing
         // file returns index.html with HTTP 200, so status alone is NOT proof
@@ -36,7 +42,7 @@ function Hero() {
   }, [])
 
   return (
-    <section className="relative flex min-h-[85vh] items-center overflow-hidden bg-brand lg:min-h-screen">
+    <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-brand lg:min-h-svh">
       <style>{`
         @keyframes hero-kenburns {
           from { transform: scale(1); }
@@ -68,19 +74,30 @@ function Hero() {
 
       {/* Video replaces the still only when real footage exists.
           onError is the second line of defence: if the file turns out not
-          to be playable video, fall back to the poster + coming-soon badge. */}
+          to be playable video, fall back to the poster + coming-soon badge.
+          Below `sm` the browser picks the portrait mobile rendition
+          (540x960, ~2.1 MB); desktop keeps the 16:9 file. `preload`
+          stays at metadata so the poster + overlay render first and the
+          video never blocks the hero text. */}
       {videoStatus === 'available' && (
         <video
           className="absolute inset-0 h-full w-full object-cover"
-          src="/videos/hero-sports.mp4"
           poster="/videos/hero-poster.jpg"
+          preload="metadata"
           autoPlay
           muted
           loop
           playsInline
           aria-hidden="true"
           onError={() => setVideoStatus('unavailable')}
-        />
+        >
+          <source
+            src="/videos/hero-sports-mobile.mp4"
+            type="video/mp4"
+            media="(max-width: 639px)"
+          />
+          <source src="/videos/hero-sports.mp4" type="video/mp4" />
+        </video>
       )}
 
       {/* Dark overlay for readable text */}

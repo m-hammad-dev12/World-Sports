@@ -44,6 +44,32 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Visible keyboard focus, brand-consistent (deep red #B51224). Unlayered,
+   so it wins over Tailwind's `outline-none` on inputs/buttons. */
+:focus-visible {
+  outline: 2px solid #b51224;
+  outline-offset: 2px;
+}
+
+/* Respect the OS Reduce Motion setting for everything CSS owns:
+   smooth scrolling becomes instant, and any CSS animation/transition
+   (hover lifts, etc.) collapses to near-instant. Framer-motion
+   animations are handled separately by <MotionConfig reducedMotion="user">
+   in App.jsx; the Hero's own keyframes already opt out inline. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 html,
 body {
   overflow-x: clip;

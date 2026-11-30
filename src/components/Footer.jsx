@@ -33,7 +33,7 @@ function Footer() {
 
   return (
     <footer className="bg-brand text-white">
-      <div className="mx-auto max-w-7xl px-4 pb-8 pt-14">
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:pb-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand — official logo in a white rounded chip on the black
               footer (white-background JPEG; no transparency claimed). */}
@@ -61,7 +61,7 @@ function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`AR Sports on ${social.label}`}
-                  className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/70 transition-colors hover:border-brand-red hover:text-white"
+                  className="rounded-full border border-white/20 px-3 py-3 text-xs font-semibold uppercase tracking-wider text-white/70 transition-colors hover:border-brand-red hover:text-white"
                 >
                   {social.label}
                 </a>
@@ -80,7 +80,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
+                    className="inline-block py-2 text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -100,7 +100,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
+                    className="inline-block py-2 text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -140,7 +140,7 @@ function Footer() {
                     href={directionsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 block font-semibold text-white underline decoration-brand-red underline-offset-4 transition-colors hover:text-brand-red"
+                    className="mt-1 inline-block py-2 font-semibold text-white underline decoration-brand-red underline-offset-4 transition-colors hover:text-brand-red"
                   >
                     Get Directions
                   </a>

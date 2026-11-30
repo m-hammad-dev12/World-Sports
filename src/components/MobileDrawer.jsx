@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -32,19 +32,55 @@ const SOCIALS = [
 function MobileDrawer({ open, onClose }) {
   const { wishlist, quoteCart } = useShop()
   const [expanded, setExpanded] = useState(null)
+  const panelRef = useRef(null)
+  const closeBtnRef = useRef(null)
 
-  // Escape closes the drawer while it is open; whenever it closes, any
-  // expanded mega-menu group is reset so it doesn't reopen stale.
+  // While open: lock body scroll, move focus into the drawer, trap Tab
+  // inside it, and close on Escape. On close, restore scroll and return
+  // focus to the header hamburger that opened the drawer. Whenever the
+  // drawer closes, any expanded mega-menu group is reset so it doesn't
+  // reopen stale.
   useEffect(() => {
     if (!open) {
       setExpanded(null)
       return
     }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const previouslyFocused = document.activeElement
+    // Focus the close button once the panel is mounted.
+    closeBtnRef.current?.focus()
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return
+      const focusables = panelRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      )
+      if (focusables.length === 0) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+      const trigger = document.querySelector('button[aria-label="Open menu"]')
+      if (trigger instanceof HTMLElement) {
+        trigger.focus()
+      } else if (previouslyFocused instanceof HTMLElement) {
+        previouslyFocused.focus()
+      }
+    }
   }, [open, onClose])
 
   const toggleGroup = (label) =>
@@ -68,6 +104,7 @@ function MobileDrawer({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
+            ref={panelRef}
             className="fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-sm flex-col bg-brand text-white shadow-2xl shadow-black/60 lg:hidden"
             role="dialog"
             aria-label="Menu"
@@ -88,10 +125,11 @@ function MobileDrawer({ open, onClose }) {
                 </span>
               </Link>
               <button
+                ref={closeBtnRef}
                 type="button"
                 aria-label="Close menu"
                 onClick={onClose}
-                className="rounded-full p-2 transition-colors hover:bg-white/10"
+                className="rounded-full p-3 transition-colors hover:bg-white/10"
               >
                 <X size={22} />
               </button>
@@ -141,7 +179,7 @@ function MobileDrawer({ open, onClose }) {
                                 <Link
                                   to={link.to}
                                   onClick={onClose}
-                                  className="block py-2 pl-3 text-sm text-white/75 hover:text-white"
+                                  className="block py-3 pl-3 text-sm text-white/75 hover:text-white"
                                 >
                                   {link.label}
                                 </Link>
@@ -170,7 +208,7 @@ function MobileDrawer({ open, onClose }) {
                 <Link
                   to="/wishlist"
                   onClick={onClose}
-                  className="flex items-center justify-between py-2 text-sm font-medium hover:text-brand-red"
+                  className="flex items-center justify-between py-3 text-sm font-medium hover:text-brand-red"
                 >
                   <span className="flex items-center gap-2">
                     <Heart size={18} /> Wishlist
@@ -184,7 +222,7 @@ function MobileDrawer({ open, onClose }) {
                 <Link
                   to="/quote-cart"
                   onClick={onClose}
-                  className="flex items-center justify-between py-2 text-sm font-medium hover:text-brand-red"
+                  className="flex items-center justify-between py-3 text-sm font-medium hover:text-brand-red"
                 >
                   <span className="flex items-center gap-2">
                     <ClipboardList size={18} /> Quote Cart
@@ -228,7 +266,7 @@ function MobileDrawer({ open, onClose }) {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/70 transition-colors hover:border-brand-red hover:text-white"
+                    className="rounded-full border border-white/20 px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-white/70 transition-colors hover:border-brand-red hover:text-white"
                   >
                     {social.label}
                   </a>

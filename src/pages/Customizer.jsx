@@ -231,7 +231,7 @@ function Customizer() {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
         {/* Controls */}
-        <div className="space-y-10">
+        <div id="customizer-steps" className="order-2 scroll-mt-24 space-y-10 lg:order-none">
           {/* 1 — Sport */}
           <div>
             <StepHeading number="1" title="Choose Sport" />
@@ -335,7 +335,7 @@ function Customizer() {
               <button
                 type="button"
                 onClick={resetColors}
-                className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
+                className="rounded-full border border-neutral-300 px-4 py-3 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
               >
                 Reset Colors
               </button>
@@ -358,7 +358,7 @@ function Customizer() {
                     update({ teamName: e.target.value.slice(0, 16) })
                   }
                   placeholder="AR SPORTS"
-                  className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
                 />
               </label>
               <label className="block">
@@ -371,7 +371,7 @@ function Customizer() {
                   maxLength={12}
                   onChange={(e) => update({ playerName: e.target.value })}
                   placeholder="e.g. KHAN"
-                  className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
                 />
                 <span className="mt-1 block text-xs text-neutral-500">
                   Max 12 characters
@@ -383,6 +383,7 @@ function Customizer() {
                 </span>
                 <input
                   type="number"
+                  inputMode="numeric"
                   min="0"
                   max="99"
                   value={numberValue}
@@ -392,7 +393,7 @@ function Customizer() {
                     const n = Math.max(0, Math.min(99, Number(raw)))
                     update({ playerNumber: Number.isNaN(n) ? '' : n })
                   }}
-                  className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                  className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
                 />
                 <span className="mt-1 block text-xs text-neutral-500">
                   0–99
@@ -457,6 +458,7 @@ function Customizer() {
               </span>
               <input
                 type="number"
+                inputMode="numeric"
                 min="1"
                 max="999"
                 value={design.quantity}
@@ -465,7 +467,7 @@ function Customizer() {
                     quantity: Math.max(1, Math.min(999, Number(e.target.value) || 1)),
                   })
                 }
-                className="w-full rounded-sm border border-neutral-300 px-3 py-2 text-brand outline-none focus:border-brand-red"
+                className="w-full rounded-sm border border-neutral-300 px-3 py-2.5 text-brand outline-none focus:border-brand-red"
               />
             </label>
           </div>
@@ -486,16 +488,16 @@ function Customizer() {
                 </p>
               )}
               <dl className="mt-3 space-y-2 text-sm">
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Sport</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Sport</dt>
                   <dd className="text-neutral-700">{design.sport}</dd>
                 </div>
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Template</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Template</dt>
                   <dd className="text-neutral-700">{design.template}</dd>
                 </div>
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Colours</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Colours</dt>
                   <dd className="flex flex-wrap gap-2">
                     {COLOR_LABELS.map(([key, label]) => (
                       <span
@@ -511,32 +513,32 @@ function Customizer() {
                     ))}
                   </dd>
                 </div>
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Team</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Team</dt>
                   <dd className="text-neutral-700">
                     {design.teamName || '—'}
                   </dd>
                 </div>
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Player</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Player</dt>
                   <dd className="text-neutral-700">
                     {design.playerName || '—'}
                     {design.playerNumber !== '' &&
                       ` · #${design.playerNumber}`}
                   </dd>
                 </div>
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Sizes</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Sizes</dt>
                   <dd className="text-neutral-700">
                     {design.sizes.length ? design.sizes.join(', ') : 'Not selected'}
                   </dd>
                 </div>
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Quantity</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Quantity</dt>
                   <dd className="text-neutral-700">{design.quantity}</dd>
                 </div>
-                <div className="flex gap-2">
-                  <dt className="w-28 shrink-0 font-semibold text-brand">Logos</dt>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                  <dt className="font-semibold text-brand sm:w-28 sm:shrink-0">Logos</dt>
                   <dd className="text-neutral-700">
                     {[
                       design.teamLogoUrl ? 'Team logo' : null,
@@ -562,7 +564,7 @@ function Customizer() {
               <button
                 type="button"
                 onClick={startOver}
-                className="mt-3 w-full rounded-sm border border-neutral-300 px-4 py-2 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
+                className="mt-3 w-full rounded-sm border border-neutral-300 px-4 py-3 text-sm font-semibold text-brand hover:border-brand-red hover:text-brand-red"
               >
                 Start Over
               </button>
@@ -570,8 +572,9 @@ function Customizer() {
           </div>
         </div>
 
-        {/* Sticky preview */}
-        <div className="lg:sticky lg:top-24">
+        {/* Sticky preview — first on mobile so every change is visible
+            while designing; controls follow below with a jump link back. */}
+        <div className="order-first lg:order-none lg:sticky lg:top-24">
           <StepHeading number="8" title="Preview" />
           <div className="rounded-sm border border-neutral-200 bg-white p-4">
             <div className="mb-3 flex gap-2" role="group" aria-label="Preview view">
@@ -581,7 +584,7 @@ function Customizer() {
                   type="button"
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
-                  className={`flex-1 rounded-sm border-2 px-4 py-2 font-display text-base font-semibold uppercase tracking-wide transition ${
+                  className={`flex-1 rounded-sm border-2 px-4 py-2.5 font-display text-base font-semibold uppercase tracking-wide transition ${
                     view === v
                       ? 'border-brand-red bg-brand-red text-white'
                       : 'border-neutral-200 bg-white text-brand hover:border-brand'
@@ -620,6 +623,12 @@ function Customizer() {
               {design.sport} · {design.template} template ·{' '}
               {view === 'front' ? 'Front view' : 'Back view'}
             </p>
+            <a
+              href="#customizer-steps"
+              className="mt-3 block text-center text-sm font-semibold text-brand-red hover:underline lg:hidden"
+            >
+              Jump to the design steps ↓
+            </a>
           </div>
         </div>
       </div>

@@ -42,7 +42,7 @@ function Manufacturing() {
         <SectionHeading eyebrow="How We Work" title="From Design to Delivery" />
         <Link
           to="/manufacturing"
-          className="shrink-0 font-display text-sm font-semibold uppercase tracking-wider text-brand-red hover:underline"
+          className="shrink-0 inline-block py-2 font-display text-sm font-semibold uppercase tracking-wider text-brand-red hover:underline"
         >
           Learn more
         </Link>
@@ -51,7 +51,7 @@ function Manufacturing() {
       <motion.ol
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, margin: '-40px' }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className="relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5"
       >

@@ -125,7 +125,7 @@ function ProductDetails() {
                 }`}
               >
                 <Shirt size={28} className="text-white/25" strokeWidth={1.25} />
-                <span className="px-1 text-center text-[11px] font-semibold uppercase tracking-wider">
+                <span className="px-1 text-center text-xs font-semibold uppercase tracking-wider">
                   Photo {i + 1} — coming soon
                 </span>
               </button>
@@ -176,7 +176,7 @@ function ProductDetails() {
                 {product.sizes.map((size) => (
                   <label
                     key={size}
-                    className={`cursor-pointer rounded-sm border px-4 py-2.5 font-display text-sm font-semibold uppercase tracking-wider transition-colors ${
+                    className={`cursor-pointer rounded-sm border px-4 py-3 font-display text-sm font-semibold uppercase tracking-wider transition-colors ${
                       sizes.includes(size)
                         ? 'border-brand bg-brand text-white'
                         : 'border-neutral-300 bg-white text-brand hover:border-brand-red hover:text-brand-red'
@@ -208,7 +208,7 @@ function ProductDetails() {
                 type="button"
                 onClick={() => setQty((v) => Math.max(1, v - 1))}
                 aria-label="Decrease quantity"
-                className="p-3 text-brand transition-colors hover:text-brand-red"
+                className="p-3.5 text-brand transition-colors hover:text-brand-red"
               >
                 <Minus size={16} />
               </button>
@@ -219,7 +219,7 @@ function ProductDetails() {
                 type="button"
                 onClick={() => setQty((v) => v + 1)}
                 aria-label="Increase quantity"
-                className="p-3 text-brand transition-colors hover:text-brand-red"
+                className="p-3.5 text-brand transition-colors hover:text-brand-red"
               >
                 <Plus size={16} />
               </button>
@@ -258,7 +258,7 @@ function ProductDetails() {
           {product.customizable && (
             <Link
               to={`/customizer?product=${product.id}`}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-brand-red hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 py-2 text-sm font-semibold uppercase tracking-wider text-brand-red hover:underline"
             >
               <Palette size={15} /> Customize this product
             </Link>
@@ -287,7 +287,7 @@ function ProductDetails() {
                 type="button"
                 onClick={() => setZoomOpen(false)}
                 aria-label="Close enlarged view"
-                className="rounded-sm border border-white/30 p-2 text-white transition-colors hover:border-brand-red hover:text-brand-red"
+                className="rounded-sm border border-white/30 p-3.5 text-white transition-colors hover:border-brand-red hover:text-brand-red"
               >
                 <X size={18} />
               </button>
