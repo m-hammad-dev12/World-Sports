@@ -29,33 +29,31 @@ function Footer() {
   const directionsUrl = `https://www.google.com/maps?q=${BUSINESS.maps.lat},${BUSINESS.maps.lng}`
 
   return (
-    <footer className="bg-brand text-white">
+    <footer className="border-t border-borderline bg-white text-heading">
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:pb-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-          {/* Brand — official logo in a white rounded chip on the navy
-              footer (white-background JPEG; no transparency claimed). */}
+          {/* Brand — the footer is white, so the white-background JPEG
+              sits directly on it, no chip needed. */}
           <div>
             <Link to="/" className="inline-block" aria-label="AR Sports — home">
-              <span className="inline-flex items-center rounded-md bg-white p-2 shadow-md shadow-black/40">
-                <img
-                  src="/images/ar-sports-logo.jpg"
-                  alt="AR Sports Islamabad"
-                  className="h-20 w-auto"
-                />
-              </span>
+              <img
+                src="/images/ar-sports-logo.jpg"
+                alt="AR Sports Islamabad"
+                className="h-20 w-auto"
+              />
             </Link>
             <p className="mt-3 font-display text-sm font-semibold uppercase tracking-widest text-primary">
               {BUSINESS.tagline}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">
+            <p className="mt-3 text-sm leading-relaxed text-bodytext">
               Custom sportswear &amp; teamwear from Rawalpindi — {BUSINESS.established.toLowerCase()}.
             </p>
-            <SocialLinks variant="dark" className="mt-5" />
+            <SocialLinks variant="light" className="mt-5" />
           </div>
 
           {/* Categories — real catalogue categories */}
           <nav aria-label="Product categories">
-            <p className="font-display text-sm font-semibold uppercase tracking-widest text-white">
+            <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
               Categories
             </p>
             <span className="mt-2 block h-0.5 w-8 bg-brand-red" aria-hidden="true" />
@@ -64,7 +62,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-2 text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
+                    className="inline-block py-2 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -75,7 +73,7 @@ function Footer() {
 
           {/* Shop */}
           <nav aria-label="Shop">
-            <p className="font-display text-sm font-semibold uppercase tracking-widest text-white">
+            <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
               Shop
             </p>
             <span className="mt-2 block h-0.5 w-8 bg-brand-red" aria-hidden="true" />
@@ -84,7 +82,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-2 text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
+                    className="inline-block py-2 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -95,7 +93,7 @@ function Footer() {
 
           {/* Company */}
           <nav aria-label="Company">
-            <p className="font-display text-sm font-semibold uppercase tracking-widest text-white">
+            <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
               Company
             </p>
             <span className="mt-2 block h-0.5 w-8 bg-brand-red" aria-hidden="true" />
@@ -104,7 +102,7 @@ function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="inline-block py-2 text-sm text-white/70 transition-all hover:translate-x-0.5 hover:text-white"
+                    className="inline-block py-2 text-sm text-bodytext transition-all hover:translate-x-0.5 hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -115,11 +113,11 @@ function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="font-display text-sm font-semibold uppercase tracking-widest text-white">
+            <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
               Contact
             </p>
             <span className="mt-2 block h-0.5 w-8 bg-brand-red" aria-hidden="true" />
-            <ul className="mt-4 space-y-3 text-sm text-white/70">
+            <ul className="mt-4 space-y-3 text-sm text-bodytext">
               <li>
                 <a
                   href={buildWhatsAppUrl(
@@ -127,12 +125,12 @@ function Footer() {
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-start gap-2.5 transition-colors hover:text-white"
+                  className="flex items-start gap-2.5 transition-colors hover:text-primary"
                 >
                   <MessageCircle size={17} className="mt-0.5 shrink-0 text-brand-red" />
                   <span>
                     WhatsApp
-                    <span className="block text-white">{BUSINESS.whatsappDisplay}</span>
+                    <span className="block text-heading">{BUSINESS.whatsappDisplay}</span>
                   </span>
                 </a>
               </li>
@@ -144,7 +142,7 @@ function Footer() {
                     href={directionsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 inline-block py-2 font-semibold text-white underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
+                    className="mt-1 inline-block py-2 font-semibold text-heading underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
                   >
                     Get Directions
                   </a>
@@ -159,7 +157,7 @@ function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-borderline pt-6 text-xs text-slate-500 sm:flex-row">
           <p>© AR Sports Islamabad. All Rights Reserved.</p>
           <p>Price on Request — quotations via WhatsApp</p>
         </div>

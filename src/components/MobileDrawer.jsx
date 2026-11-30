@@ -100,31 +100,29 @@ function MobileDrawer({ open, onClose }) {
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
             ref={panelRef}
-            className="fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-sm flex-col bg-brand text-white shadow-2xl shadow-black/60 lg:hidden"
+            className="fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-sm flex-col bg-white text-heading shadow-lg lg:hidden"
             role="dialog"
             aria-label="Menu"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-borderline px-5 py-4">
               <Link
                 to="/"
                 onClick={onClose}
                 aria-label="AR Sports — home"
                 className="shrink-0"
               >
-                <span className="inline-flex items-center rounded-md bg-white px-2 py-1 shadow-md shadow-black/40">
-                  <img
-                    src="/images/ar-sports-logo.jpg"
-                    alt="AR Sports Islamabad"
-                    className="h-10 w-auto"
-                  />
-                </span>
+                <img
+                  src="/images/ar-sports-logo.jpg"
+                  alt="AR Sports Islamabad"
+                  className="h-10 w-auto"
+                />
               </Link>
               <button
                 ref={closeBtnRef}
                 type="button"
                 aria-label="Close menu"
                 onClick={onClose}
-                className="rounded-full p-3 transition-colors hover:bg-white/10"
+                className="rounded-full p-3 transition-colors hover:bg-brand-mist"
               >
                 <X size={22} />
               </button>
@@ -151,7 +149,7 @@ function MobileDrawer({ open, onClose }) {
               </Link>
 
               {/* Expandable Categories groups */}
-              <div className="border-y border-white/10 py-1">
+              <div className="border-y border-borderline py-1">
                 <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-primary">
                   Categories
                 </p>
@@ -185,7 +183,7 @@ function MobileDrawer({ open, onClose }) {
                                 <Link
                                   to={link.to}
                                   onClick={onClose}
-                                  className="block py-3 pl-3 text-sm text-white/75 hover:text-white"
+                                  className="block py-3 pl-3 text-sm text-bodytext hover:text-heading"
                                 >
                                   {link.label}
                                 </Link>
@@ -211,7 +209,7 @@ function MobileDrawer({ open, onClose }) {
               ))}
 
               {/* More — Teamwear & Manufacturing, off the top nav */}
-              <div className="border-t border-white/10 pt-1">
+              <div className="border-t border-borderline pt-1">
                 <p className="pt-2 text-xs font-semibold uppercase tracking-widest text-primary">
                   More
                 </p>
@@ -227,7 +225,7 @@ function MobileDrawer({ open, onClose }) {
                 ))}
               </div>
 
-              <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
+              <div className="mt-4 space-y-2 border-t border-borderline pt-4">
                 <Link
                   to="/wishlist"
                   onClick={onClose}
@@ -237,7 +235,7 @@ function MobileDrawer({ open, onClose }) {
                     <Heart size={18} /> Wishlist
                   </span>
                   {wishlist.length > 0 && (
-                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red px-1.5 text-[11px] font-bold">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red px-1.5 text-[11px] font-bold text-white">
                       {wishlist.length}
                     </span>
                   )}
@@ -251,7 +249,7 @@ function MobileDrawer({ open, onClose }) {
                     <ClipboardList size={18} /> Quote Cart
                   </span>
                   {quoteCart.length > 0 && (
-                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red px-1.5 text-[11px] font-bold">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red px-1.5 text-[11px] font-bold text-white">
                       {quoteCart.length}
                     </span>
                   )}
@@ -259,7 +257,7 @@ function MobileDrawer({ open, onClose }) {
               </div>
             </nav>
 
-            <div className="border-t border-white/10 px-5 py-4">
+            <div className="border-t border-borderline px-5 py-4">
               <a
                 href={buildWhatsAppUrl(
                   "Hi AR Sports Islamabad! I'd like a quote for custom sportswear / teamwear. Please share the details.",
@@ -278,11 +276,11 @@ function MobileDrawer({ open, onClose }) {
                 target="_blank"
                 rel="noreferrer"
                 onClick={onClose}
-                className="mt-2 flex items-center justify-center gap-2 rounded-sm border border-white/25 py-3 text-center font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:border-brand-red hover:text-brand-red"
+                className="mt-2 flex items-center justify-center gap-2 rounded-sm border border-borderline py-3 text-center font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:border-brand-red hover:text-brand-red"
               >
                 <MessageCircle size={17} /> WhatsApp Us
               </a>
-              <SocialLinks variant="dark" className="mt-4 justify-center" />
+              <SocialLinks variant="light" className="mt-4 justify-center" />
             </div>
           </motion.aside>
         </>

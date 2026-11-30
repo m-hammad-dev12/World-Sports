@@ -146,7 +146,7 @@ function QuoteCart() {
                   clearQuoteCart()
                 }
               }}
-              className="mt-3 w-full rounded-sm border border-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:bg-brand hover:text-white"
+              className="mt-3 w-full rounded-sm border border-primary-dark px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:bg-primary-dark hover:text-white"
             >
               Clear Quote
             </button>

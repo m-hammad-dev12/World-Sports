@@ -102,13 +102,13 @@ function ProductDetails() {
             type="button"
             onClick={() => setZoomOpen(true)}
             aria-label={`Enlarge product photo placeholder for ${product.name}`}
-            className="relative flex aspect-[4/3] w-full items-center justify-center bg-brand transition-opacity hover:opacity-95"
+            className="relative flex aspect-[4/3] w-full items-center justify-center bg-brand-mist transition-opacity hover:opacity-95"
           >
-            <Shirt size={96} className="text-white/25" strokeWidth={1} />
-            <span className="absolute bottom-4 left-4 rounded-sm bg-black/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90">
+            <Shirt size={96} className="text-slate-400" strokeWidth={1} />
+            <span className="absolute bottom-4 left-4 rounded-sm border border-borderline bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-heading">
               Product photo coming soon — Photo {activePhoto + 1} of 3
             </span>
-            <span className="absolute right-4 top-4 rounded-sm bg-black/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90">
+            <span className="absolute right-4 top-4 rounded-sm border border-borderline bg-white/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-heading">
               Click to enlarge
             </span>
           </button>
@@ -120,11 +120,11 @@ function ProductDetails() {
                 onClick={() => setActivePhoto(i)}
                 aria-pressed={activePhoto === i}
                 aria-label={`Photo ${i + 1} — coming soon`}
-                className={`flex aspect-[4/3] flex-col items-center justify-center gap-1 border bg-brand text-white/70 transition-colors ${
-                  activePhoto === i ? 'border-primary ring-2 ring-primary' : 'border-borderline hover:border-brand'
+                className={`flex aspect-[4/3] flex-col items-center justify-center gap-1 border bg-brand-mist text-bodytext transition-colors ${
+                  activePhoto === i ? 'border-primary ring-2 ring-primary' : 'border-borderline hover:border-primary-dark'
                 }`}
               >
-                <Shirt size={28} className="text-white/25" strokeWidth={1.25} />
+                <Shirt size={28} className="text-slate-400" strokeWidth={1.25} />
                 <span className="px-1 text-center text-xs font-semibold uppercase tracking-wider">
                   Photo {i + 1} — coming soon
                 </span>
@@ -199,7 +199,7 @@ function ProductDetails() {
                     key={size}
                     className={`cursor-pointer rounded-sm border px-4 py-3 font-display text-sm font-semibold uppercase tracking-wider transition-colors ${
                       sizes.includes(size)
-                        ? 'border-brand bg-brand text-white'
+                        ? 'border-primary-dark bg-primary-dark text-white'
                         : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                     }`}
                   >
@@ -271,7 +271,7 @@ function ProductDetails() {
               href={inquiryUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-center gap-2 rounded-sm border border-brand px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:bg-brand hover:text-white"
+              className="flex items-center justify-center gap-2 rounded-sm border border-primary-dark px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-heading transition-colors hover:bg-primary-dark hover:text-white"
             >
               <MessageCircle size={16} /> WhatsApp Inquiry
             </a>
@@ -310,26 +310,26 @@ function ProductDetails() {
           onClick={() => setZoomOpen(false)}
         >
           <div
-            className="w-full max-w-2xl bg-brand p-6 text-center"
+            className="w-full max-w-2xl border border-borderline bg-white p-6 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
-              <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-white">
+              <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-heading">
                 {product.name}
               </h2>
               <button
                 type="button"
                 onClick={() => setZoomOpen(false)}
                 aria-label="Close enlarged view"
-                className="rounded-sm border border-white/30 p-3.5 text-white transition-colors hover:border-primary hover:text-primary"
+                className="rounded-sm border border-borderline p-3.5 text-heading transition-colors hover:border-primary hover:text-primary"
               >
                 <X size={18} />
               </button>
             </div>
-            <div className="mt-6 flex aspect-[4/3] items-center justify-center">
-              <Shirt size={140} className="text-white/25" strokeWidth={1} />
+            <div className="mt-6 flex aspect-[4/3] items-center justify-center bg-brand-mist">
+              <Shirt size={140} className="text-slate-400" strokeWidth={1} />
             </div>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-white/80">
+            <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-bodytext">
               Product photo coming soon — Photo {activePhoto + 1} of 3
             </p>
           </div>

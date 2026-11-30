@@ -58,7 +58,7 @@ function FeaturedCollections() {
             <Link
               key={collection.title}
               to={collection.link}
-              className={`group relative block overflow-hidden bg-brand transition-shadow duration-300 hover:shadow-xl hover:shadow-black/20 ${
+              className={`group relative block overflow-hidden bg-brand-mist transition-shadow duration-300 hover:shadow-xl hover:shadow-black/20 ${
                 collection.featured ? 'sm:col-span-2 lg:row-span-1' : ''
               }`}
               aria-label={`View ${collection.title}`}

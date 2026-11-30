@@ -20,11 +20,14 @@ const LABELS = [
 ]
 
 const VARIANTS = {
-  // Navy surfaces: footer, mobile drawer.
+  // Dark surfaces — currently unused: no dark surface uses SocialLinks
+  // after the light theme (footer and drawer are white now). Kept so a
+  // future dark context can opt in without re-creating the variant.
   dark: 'border-white/20 text-white/70 hover:-translate-y-0.5 hover:border-brand-red hover:text-white',
-  // Light surfaces: Contact page.
+  // Light surfaces: footer, mobile drawer, Contact page. Secondary
+  // (bodytext) labels, primary on hover — no dark fill.
   light:
-    'border-brand/25 text-heading hover:-translate-y-0.5 hover:border-brand-red hover:bg-brand hover:text-white',
+    'border-borderline text-bodytext hover:-translate-y-0.5 hover:border-primary hover:text-primary',
 }
 
 function SocialLinks({ variant = 'dark', className = '' }) {

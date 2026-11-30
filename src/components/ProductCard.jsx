@@ -35,14 +35,14 @@ function ProductCard({ product }) {
           Fixed 4/3 area; the icon zooms subtly on hover without distortion. */}
       <Link
         to={`/product/${product.id}`}
-        className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+        className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden bg-brand-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         aria-label={`View details for ${product.name}`}
       >
-        <Shirt size={64} className="text-white/25 transition-transform duration-500 ease-out group-hover:scale-110" strokeWidth={1.25} />
-        <span className="absolute bottom-3 left-3 rounded-sm bg-black/70 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/90">
+        <Shirt size={64} className="text-slate-400 transition-transform duration-500 ease-out group-hover:scale-110" strokeWidth={1.25} />
+        <span className="absolute bottom-3 left-3 rounded-sm border border-borderline bg-white/90 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-heading">
           Product photo coming soon
         </span>
-        <span className="absolute right-3 top-3 rounded-sm border border-brand-red bg-black/70 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
+        <span className="absolute right-3 top-3 rounded-sm border border-brand-red bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
           Price on Request
         </span>
         {/* Red accent line sweeps in on hover */}
@@ -117,7 +117,7 @@ function ProductCard({ product }) {
             className={`mt-2 flex w-full items-center justify-center gap-2 rounded-sm border py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
               added
                 ? 'border-primary bg-primary text-white'
-                : 'border-brand bg-white text-heading hover:bg-brand hover:text-white'
+                : 'border-primary-dark bg-white text-heading hover:bg-primary-dark hover:text-white'
             }`}
           >
             {added && <Check size={15} />}

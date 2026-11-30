@@ -43,7 +43,7 @@ function Header() {
   const navRef = useRef(null)
   const searchInputRef = useRef(null)
 
-  // Solid navy + shadow + slight shrink once the page scrolls.
+  // Solid white + shadow + slight shrink once the page scrolls.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -108,13 +108,13 @@ function Header() {
     `text-sm font-medium uppercase tracking-wide transition-colors hover:text-primary ${
       isActive
         ? 'text-primary underline decoration-primary decoration-2 underline-offset-8'
-        : 'text-white'
+        : 'text-heading'
     }`
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-brand text-white transition-shadow ${
-        scrolled ? 'shadow-lg shadow-black/50' : ''
+      className={`sticky top-0 z-50 border-b border-borderline bg-white text-heading transition-shadow ${
+        scrolled ? 'shadow-lg shadow-black/10' : ''
       }`}
       onMouseLeave={() => setMegaOpen(false)}
     >
@@ -123,21 +123,18 @@ function Header() {
           scrolled ? 'py-2.5' : 'py-4'
         }`}
       >
-        {/* Official logo — white-background JPEG, so it sits in a white
-            rounded chip on the navy header (never a raw img on navy,
-            no transparency claimed, no blend modes). */}
+        {/* Official logo — the header is white, so the white-background
+            JPEG sits directly on it, no chip needed. */}
         <Link
           to="/"
           className="shrink-0"
           aria-label="AR Sports — home"
         >
-          <span className="inline-flex items-center rounded-md bg-white px-2 py-1 shadow-md shadow-black/40 transition-shadow hover:shadow-lg hover:shadow-black/50">
-            <img
-              src="/images/ar-sports-logo.jpg"
-              alt="AR Sports Islamabad"
-              className="h-10 w-auto"
-            />
-          </span>
+          <img
+            src="/images/ar-sports-logo.jpg"
+            alt="AR Sports Islamabad"
+            className="h-10 w-auto"
+          />
         </Link>
 
         {/* Desktop nav */}
@@ -164,7 +161,7 @@ function Header() {
               aria-haspopup="true"
               onClick={() => setMegaOpen((v) => !v)}
               className={`flex items-center gap-1 text-sm font-medium uppercase tracking-wide transition-colors hover:text-primary ${
-                categoriesActive ? 'text-primary' : 'text-white'
+                categoriesActive ? 'text-primary' : 'text-heading'
               }`}
             >
               Categories
@@ -188,7 +185,7 @@ function Header() {
             type="button"
             aria-label="Search products"
             onClick={() => setSearchOpen((v) => !v)}
-            className="rounded-full p-3 transition-colors hover:bg-white/10 hover:text-primary"
+            className="rounded-full p-3 transition-colors hover:bg-brand-mist hover:text-primary"
           >
             <Search size={20} />
           </button>
@@ -196,7 +193,7 @@ function Header() {
           <Link
             to="/wishlist"
             aria-label={`Wishlist, ${wishlist.length} saved`}
-            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-primary"
+            className="relative rounded-full p-3 transition-colors hover:bg-brand-mist hover:text-primary"
           >
             <Heart size={20} />
             {wishlist.length > 0 && (
@@ -209,7 +206,7 @@ function Header() {
           <Link
             to="/quote-cart"
             aria-label={`Quote cart, ${quoteCart.length} items`}
-            className="relative rounded-full p-3 transition-colors hover:bg-white/10 hover:text-primary"
+            className="relative rounded-full p-3 transition-colors hover:bg-brand-mist hover:text-primary"
           >
             <ClipboardList size={20} />
             {quoteCart.length > 0 && (
@@ -232,7 +229,7 @@ function Header() {
             type="button"
             aria-label="Open menu"
             onClick={() => setDrawerOpen(true)}
-            className="rounded-full p-3 transition-colors hover:bg-white/10 lg:hidden"
+            className="rounded-full p-3 transition-colors hover:bg-brand-mist lg:hidden"
           >
             <Menu size={22} />
           </button>
@@ -256,11 +253,11 @@ function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute inset-x-0 top-full border-t border-white/10 bg-brand shadow-2xl shadow-black/60"
+            className="absolute inset-x-0 top-full border-t border-borderline bg-white shadow-lg"
           >
             <div className="mx-auto max-w-7xl px-4 py-5">
               <form onSubmit={submitSearch} role="search">
-                <div className="flex items-center gap-3 border-b border-white/20 pb-3">
+                <div className="flex items-center gap-3 border-b border-borderline pb-3">
                   <Search size={20} className="shrink-0 text-primary" />
                   <input
                     ref={searchInputRef}
@@ -269,13 +266,13 @@ function Header() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search jerseys, bats, rackets, kits…"
                     aria-label="Search products"
-                    className="w-full bg-transparent text-base text-white placeholder:text-white/40 focus:outline-none"
+                    className="w-full bg-transparent text-base text-heading placeholder:text-slate-500 focus:outline-none"
                   />
                   <button
                     type="button"
                     aria-label="Close search"
                     onClick={() => setSearchOpen(false)}
-                    className="shrink-0 rounded-full p-3 transition-colors hover:bg-white/10"
+                    className="shrink-0 rounded-full p-3 transition-colors hover:bg-brand-mist"
                   >
                     <X size={20} />
                   </button>
@@ -291,13 +288,13 @@ function Header() {
                           <Link
                             to={`/product/${product.id}`}
                             onClick={() => setSearchOpen(false)}
-                            className="flex items-center justify-between gap-4 rounded-sm px-2 py-2.5 transition-colors hover:bg-white/5"
+                            className="flex items-center justify-between gap-4 rounded-sm px-2 py-2.5 transition-colors hover:bg-brand-mist"
                           >
                             <span>
-                              <span className="block text-sm font-medium text-white">
+                              <span className="block text-sm font-medium text-heading">
                                 {product.name}
                               </span>
-                              <span className="block text-xs text-white/50">
+                              <span className="block text-xs text-slate-500">
                                 {product.category}
                                 {product.subcategory ? ` · ${product.subcategory}` : ''}
                               </span>
@@ -310,11 +307,11 @@ function Header() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="px-2 py-3 text-sm text-white/60">
+                    <p className="px-2 py-3 text-sm text-bodytext">
                       No products match &ldquo;{query.trim()}&rdquo;.
                     </p>
                   )}
-                  <p className="mt-2 px-2 text-xs text-white/40">
+                  <p className="mt-2 px-2 text-xs text-slate-500">
                     Press Enter to search the full shop for &ldquo;{query.trim()}&rdquo;.
                   </p>
                 </div>

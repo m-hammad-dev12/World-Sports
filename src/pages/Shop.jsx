@@ -179,7 +179,7 @@ function Shop() {
                 to="/shop"
                 className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   !activeSport
-                    ? 'border-brand bg-brand text-white'
+                    ? 'border-primary-dark bg-primary-dark text-white'
                     : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                 }`}
               >
@@ -191,7 +191,7 @@ function Shop() {
                   to={`/shop/${c.sport}`}
                   className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                     activeSport === c.sport
-                      ? 'border-brand bg-brand text-white'
+                      ? 'border-primary-dark bg-primary-dark text-white'
                       : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                   }`}
                 >
@@ -279,7 +279,7 @@ function Shop() {
                 aria-pressed={typeFilter === 'all'}
                 className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   typeFilter === 'all'
-                    ? 'border-brand bg-brand text-white'
+                    ? 'border-primary-dark bg-primary-dark text-white'
                     : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                 }`}
               >
@@ -291,7 +291,7 @@ function Shop() {
                 aria-pressed={typeFilter === 'customizable'}
                 className={`rounded-sm border px-4 py-3.5 font-display text-xs font-semibold uppercase tracking-wider transition-colors ${
                   typeFilter === 'customizable'
-                    ? 'border-brand bg-brand text-white'
+                    ? 'border-primary-dark bg-primary-dark text-white'
                     : 'border-borderline bg-white text-heading hover:border-primary hover:text-primary'
                 }`}
               >

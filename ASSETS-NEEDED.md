@@ -92,12 +92,14 @@ supports them):
   Stylised "AR" mark (blue A, red slash, yellow/green P) + globe, with
   "SPORTS" in blue and "ISLAMABAD" in red underneath.
 - **Limitation:** because it is a white-background JPEG, on the black
-  header/footer it is displayed inside a clean white rounded chip (white
-  background, rounded corners, padding, subtle shadow) so it looks
-  intentional. On light surfaces (About page) it sits directly on white.
-  No transparency is claimed and no blend modes are used. A transparent
-  PNG/SVG version would remove the need for the chip — supply one if it
-  ever exists.
+  header/footer it used to be displayed inside a clean white rounded
+  chip. **Update (2026-11-30, light theme): the header, footer and
+  drawer are now white, so the chip has been removed everywhere and the
+  logo sits directly on white** (`h-10` header/drawer, `h-20` footer,
+  `h-28` About). No transparency is claimed and no blend modes are
+  used. A transparent PNG/SVG version would still be a nice-to-have
+  (crisper edges, usable on any future coloured surface) but is no
+  longer needed to avoid the white box.
 - **Favicon (derived from the same logo — not a replacement):**
   `public/favicon.ico` (16/32/48) and `public/apple-touch-icon.png`
   (180×180) were generated from the logo file with Python PIL. At icon
@@ -167,3 +169,35 @@ supports them):
   `index.html` now reference the live domain
   `https://world-sports-islamabad.vercel.app/`. No further change needed
   unless the live domain itself changes.
+
+## 11. Image audit (2026-11-30, light theme) — photos still needed for cards without images
+
+Audit method: SHA-256 of every image file + grep of all `images/` /
+`videos/` references in `src/`. Result: **zero duplicates** — the 14
+real photo files are each used exactly once (8 category images in
+`src/sections/Categories.jsx`, 6 collection images in
+`src/sections/FeaturedCollections.jsx`; see LIGHT-THEME-REPORT.md §4
+for the full card→image map). There are no spare images to reassign —
+reassigning one would create the duplication the brief forbids — and no
+photo was generated, downloaded, or faked.
+
+Cards that currently carry NO photo (icon tiles / numbered circles /
+labelled placeholders instead). Supply real photos if every card must
+carry an image:
+
+- **9 service cards** (`src/sections/CustomSportswear.jsx`): Custom
+  Sublimation Printing, Custom Football Kits, Custom Cricket Kits,
+  Basketball Uniforms, Volleyball Uniforms, Team Tracksuits, Custom
+  Logos, Sportswear Branding, Bulk Team Orders — one relevant
+  lifestyle or product photo each.
+- **6 manufacturing steps** (`src/sections/Manufacturing.jsx` — Share
+  Your Requirements, Design and Quotation, Sample Approval, Production,
+  Quality Inspection, Packaging and Delivery) and **3 How It Works
+  steps** (`src/sections/HowItWorks.jsx` — Choose your sport, Design it
+  your way, Request your quote): one process photo each.
+- **CustomKits / Teamwear audience cards:** one photo per audience
+  (cricket, football, badminton, gym/fitness, schools, corporate).
+- **About page:** beyond the logo — a workshop / team / storefront
+  photo if wanted (owner portraits are §3).
+- **22 product photos:** still §2 — the highest priority; nothing else
+  on the product cards can substitute for them.

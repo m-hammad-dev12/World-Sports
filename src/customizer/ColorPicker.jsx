@@ -36,14 +36,14 @@ function ColorPicker({ label, value, onChange }) {
               className={`h-11 w-11 rounded-full border-2 transition ${
                 selected
                   ? 'scale-110 border-brand-red ring-2 ring-brand-red/30'
-                  : 'border-neutral-300 hover:scale-110 hover:border-brand'
+                  : 'border-neutral-300 hover:scale-110 hover:border-primary-dark'
               }`}
               style={{ backgroundColor: preset.hex }}
             />
           )
         })}
         <label
-          className="relative flex h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-full border-2 border-dashed border-neutral-400 px-3 text-xs font-semibold text-neutral-600 hover:border-brand"
+          className="relative flex h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-full border-2 border-dashed border-neutral-400 px-3 text-xs font-semibold text-neutral-600 hover:border-primary-dark"
           title="Pick a custom colour"
         >
           <span

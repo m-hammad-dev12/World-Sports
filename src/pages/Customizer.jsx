@@ -247,7 +247,7 @@ function Customizer() {
                     className={`rounded-sm border-2 px-4 py-3 font-display text-base font-semibold uppercase tracking-wide transition ${
                       selected
                         ? 'border-primary bg-primary text-white'
-                        : 'border-borderline bg-white text-heading hover:border-brand'
+                        : 'border-borderline bg-white text-heading hover:border-primary-dark'
                     }`}
                   >
                     {sport}
@@ -276,7 +276,7 @@ function Customizer() {
                     className={`rounded-sm border-2 px-3 py-3 text-center transition ${
                       selected
                         ? 'border-primary bg-primary/5'
-                        : 'border-borderline bg-white hover:border-brand'
+                        : 'border-borderline bg-white hover:border-primary-dark'
                     }`}
                   >
                     <svg
@@ -358,7 +358,7 @@ function Customizer() {
                     update({ teamName: e.target.value.slice(0, 16) })
                   }
                   placeholder="AR SPORTS"
-                  className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
+                  className="w-full rounded-sm border border-borderline bg-white px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
               </label>
               <label className="block">
@@ -371,7 +371,7 @@ function Customizer() {
                   maxLength={12}
                   onChange={(e) => update({ playerName: e.target.value })}
                   placeholder="e.g. KHAN"
-                  className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
+                  className="w-full rounded-sm border border-borderline bg-white px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
                 <span className="mt-1 block text-xs text-slate-500">
                   Max 12 characters
@@ -393,7 +393,7 @@ function Customizer() {
                     const n = Math.max(0, Math.min(99, Number(raw)))
                     update({ playerNumber: Number.isNaN(n) ? '' : n })
                   }}
-                  className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
+                  className="w-full rounded-sm border border-borderline bg-white px-3 py-2.5 text-heading outline-none focus:border-primary"
                 />
                 <span className="mt-1 block text-xs text-slate-500">
                   0–99
@@ -444,7 +444,7 @@ function Customizer() {
                     className={`h-12 w-12 rounded-sm border-2 font-display text-lg font-semibold transition ${
                       selected
                         ? 'border-primary bg-primary text-white'
-                        : 'border-borderline bg-white text-heading hover:border-brand'
+                        : 'border-borderline bg-white text-heading hover:border-primary-dark'
                     }`}
                   >
                     {size}
@@ -467,7 +467,7 @@ function Customizer() {
                     quantity: Math.max(1, Math.min(999, Number(e.target.value) || 1)),
                   })
                 }
-                className="w-full rounded-sm border border-borderline px-3 py-2.5 text-heading outline-none focus:border-primary"
+                className="w-full rounded-sm border border-borderline bg-white px-3 py-2.5 text-heading outline-none focus:border-primary"
               />
             </label>
           </div>
@@ -587,7 +587,7 @@ function Customizer() {
                   className={`flex-1 rounded-sm border-2 px-4 py-2.5 font-display text-base font-semibold uppercase tracking-wide transition ${
                     view === v
                       ? 'border-primary bg-primary text-white'
-                      : 'border-borderline bg-white text-heading hover:border-brand'
+                      : 'border-borderline bg-white text-heading hover:border-primary-dark'
                   }`}
                 >
                   {v === 'front' ? 'Front' : 'Back'}
